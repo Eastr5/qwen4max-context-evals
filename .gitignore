@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 
 # 注意：按 export-session skill 要求，.session-export/ 不加入 .gitignore
+
+# 生成的填充物缓存（可重建，seed 固定）
+evals/cache/

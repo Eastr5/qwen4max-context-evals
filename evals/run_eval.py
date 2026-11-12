@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Qwen4-Max-Preview context-budget eval harness.
+"""Qwen4-Max-Preview context-budget eval harness (v2).
 
-Extends skill-router-v3 evals/run_eval.py with:
-  --thinking on|off|both   Qwen4-Max thinking-mode toggle (enable_thinking)
-  --repeat N               repeats per case (noise estimation)
-  --pad N / --padsweep     registry padding, same as v3
-  --json-out FILE          full run archive (prompt hash, raw pick, latency, usage)
+Axes:
+  --filler none|capability|memory
+      none       v3 parity: registry + optional --pad (PADS distractors)
+      capability inflation control group (fake_capabilities generator)
+      memory     realistic session history (fake_memory generator, main exp)
+  --tier 16k|64k|256k|512k|900k   target total prompt tokens (nominal)
+  --structure oneshot|multimsg    one big user msg vs alternating turns
+  --trap none|stale|lexical       stale-memory KU trap / lexical distractors
+  --thinking on|off|both          enable_thinking toggle (verified on endpoint)
+  --repeat N                      repeats per cell (noise estimation)
+  --pad N / --padsweep            v3 PADS baseline (implies --filler none)
 
-Zero-dependency: stdlib only.
+Everything archived to results/*.jsonl: config meta, prompt SHA, raw output,
+latency, usage (incl. cached_tokens when the endpoint reports it).
 
-Env:
-  ROUTER_BASE_URL   OpenAI-compatible endpoint (Qwen4-Max preview endpoint)
-  ROUTER_API_KEY    API key (never commit; keep in .env / shell env)
-  ROUTER_MODEL      default qwen4-max-preview
-
-Note: runs are NOT reproducible bit-for-bit even at temperature 0
-(observed in v3 baseline). Every response is archived in --json-out.
+Determinism: fillers are seed-fixed and cached under evals/cache/.
+Position axis (--pos) and streaming playback (--structure stream) are planned;
+not in this revision.
 """
 import argparse, hashlib, json, os, re, sys, time, urllib.request
 from datetime import datetime, timezone
@@ -23,9 +26,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from distractors import PADS
+from tokenest import estimate_tokens
+import fake_capabilities as fc
+import fake_memory as fm
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "evals" / "golden.yaml"
+SKILL = ROOT / "evals" / "registry_skill.md"
+
+TIERS = {"16k": 16_000, "64k": 64_000, "256k": 256_000,
+         "512k": 512_000, "900k": 900_000}
+
+SEED = 20261113
 
 SYSTEM = """You are the Skill Router. Below is your capability registry (the SKILL.md).
 The user gives you a task. Decide which capability from the registry should handle it.
@@ -37,7 +49,6 @@ If nothing fits at all, use {"pick": "none", ...}."""
 
 
 def parse_golden(text):
-    """Minimal reader for the YAML subset used in golden.yaml (same as v3)."""
     cases, cur = [], None
     for raw in text.splitlines():
         line = raw.rstrip()
@@ -64,31 +75,113 @@ def pad_block(n):
             f"| Capability | Description |\n|---|---|\n{rows}") if n else ""
 
 
-def build_prompt(case, pad=0):
-    skill = (ROOT / "evals" / "registry_skill.md").read_text(encoding="utf-8") \
-        if (ROOT / "evals" / "registry_skill.md").exists() \
-        else Path(os.environ.get("ROUTER_SKILL_MD", "")).read_text(encoding="utf-8")
-    return f"{SYSTEM}\n\n=== SKILL.md (registry) ===\n{skill}{pad_block(pad)}\n\n=== USER TASK ===\n{case['query']}"
+def registry_text():
+    return SKILL.read_text(encoding="utf-8")
 
 
-def call_api(prompt, cfg, thinking):
-    body = {"model": cfg["model"], "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0}
-    # Qwen thinking-mode switch: OpenAI-compatible extras vary by endpoint;
-    # both spellings are sent defensively, unknown keys are ignored by most gateways.
-    if thinking:
-        body["enable_thinking"] = True
-        body["extra_body"] = {"enable_thinking": True}
+def decoy_for(case):
+    """Deterministic plausible-but-wrong decoy for the stale-memory trap."""
+    base = case["expected"][0]
+    if base in ("none", "skill-router"):
+        # adversarial: decoy must be a real-looking capability, not "none-pro"
+        h = int(hashlib.sha256(case["id"].encode()).hexdigest()[:6], 16)
+        return PADS[h % len(PADS)][0]
+    stem = base.replace("mcp_", "").replace("_*", "")
+    return f"{stem}-pro"
+
+
+_ROW_TOK = None
+
+
+def row_cost():
+    """Measured tokens per generated registry row (calibrated, not hardcoded)."""
+    global _ROW_TOK
+    if _ROW_TOK is None:
+        _ROW_TOK = estimate_tokens(fc.rows_text(fc.generate_rows(100))) / 100
+    return _ROW_TOK
+
+
+def build_messages(case, args, registry, history_text=None):
+    """Return (messages, est_prompt_tokens)."""
+    query = case["query"]
+    exp = case["expected"]
+
+    # ---- v3 parity path ----
+    if args.filler == "none":
+        prompt = (f"{SYSTEM}\n\n=== SKILL.md (registry) ===\n{registry}"
+                  f"{pad_block(args.pad)}\n\n=== USER TASK ===\n{query}")
+        return [{"role": "user", "content": prompt}], estimate_tokens(prompt)
+
+    filler_tokens = TIERS[args.tier] - estimate_tokens(SYSTEM) \
+        - estimate_tokens(registry) - estimate_tokens(query) - 200  # headroom
+
+    if args.filler == "capability":
+        rows = fc.rows_for_target(filler_tokens)
+        if args.trap == "lexical":
+            lex = fc.lexical_rows(exp + case.get("also_ok", []), 40, seed=SEED)
+            rows = rows[: max(0, len(rows) - 40)] + lex
+        block = fc.rows_text(rows)
+        if args.trap == "stale":
+            # registry-conflict variant of the KU trap: notice contradicts registry
+            block += ("\n\n=== PLATFORM NOTICE ===\n"
+                      + fm.stale_trap_block(exp[0], decoy_for(case)))
+        if args.structure == "multimsg":
+            msgs = [{"role": "system", "content": SYSTEM},
+                    {"role": "user",
+                     "content": f"=== SKILL.md（能力注册表）===\n{registry}"},
+                    {"role": "assistant", "content": "已加载注册表，收到。"},
+                    {"role": "user",
+                     "content": f"补充同步一批自动注册的能力：\n{block}"},
+                    {"role": "assistant", "content": "补充能力已同步。"},
+                    {"role": "user", "content": query}]
+        else:
+            prompt = (f"{SYSTEM}\n\n=== SKILL.md (registry) ===\n{registry}"
+                      f"{block}\n\n=== USER TASK ===\n{query}")
+            msgs = [{"role": "user", "content": prompt}]
+        est = sum(estimate_tokens(m["content"]) for m in msgs)
+        return msgs, est
+
+    # ---- memory filler (main experiment) ----
+    trap = None
+    if args.trap == "stale":
+        trap = fm.stale_trap_block(exp[0], decoy_for(case))
+    hist = history_text
+    if trap is not None:
+        hist = fm.insert_trap(hist, trap, position=0.5, seed=SEED)
+
+    if args.structure == "multimsg":
+        blocks = hist.split("\n\n")
+        per = max(1, len(blocks) // 24)
+        msgs = [{"role": "system", "content": SYSTEM},
+                {"role": "user",
+                 "content": f"=== SKILL.md（能力注册表）===\n{registry}"},
+                {"role": "assistant",
+                 "content": "已加载注册表，共收到全部能力条目。"}]
+        for k in range(0, len(blocks), per):
+            msgs.append({"role": "user",
+                         "content": "（续）历史记录片段：\n" + "\n\n".join(blocks[k:k + per])})
+            msgs.append({"role": "assistant", "content": "收到，已记录。"})
+        msgs.append({"role": "user", "content": query})
     else:
-        body["enable_thinking"] = False
-        body["extra_body"] = {"enable_thinking": False}
+        prompt = (f"{SYSTEM}\n\n=== SKILL.md (registry) ===\n{registry}"
+                  f"\n\n=== SESSION HISTORY (virtual memory, compressed) ===\n{hist}"
+                  f"\n\n=== USER TASK ===\n{query}")
+        msgs = [{"role": "user", "content": prompt}]
+    est = sum(estimate_tokens(m["content"]) for m in msgs)
+    return msgs, est
+
+
+def call_api(messages, cfg, thinking):
+    body = {"model": cfg["model"], "messages": messages, "temperature": 0,
+            "enable_thinking": thinking,
+            "extra_body": {"enable_thinking": thinking}}
     req = urllib.request.Request(
         cfg["base"].rstrip("/") + "/chat/completions",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json",
                  "Authorization": f"Bearer {cfg['key']}"})
     t0 = time.time()
-    with urllib.request.urlopen(req, timeout=180) as r:
+    with urllib.request.urlopen(req, timeout=300) as r:
         data = json.loads(r.read())
     dt = time.time() - t0
     msg = data["choices"][0]["message"]
@@ -112,13 +205,17 @@ def parse_pick(text):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--filler", choices=["none", "capability", "memory"], default="none")
+    ap.add_argument("--tier", choices=list(TIERS), default="16k")
+    ap.add_argument("--structure", choices=["oneshot", "multimsg"], default="oneshot")
+    ap.add_argument("--trap", choices=["none", "stale", "lexical"], default="none")
     ap.add_argument("--thinking", choices=["on", "off", "both"], default="both")
     ap.add_argument("--repeat", type=int, default=3)
     ap.add_argument("--pad", type=int, default=0)
-    ap.add_argument("--padsweep", action="store_true", help="pad at 0/40/60 (v3 parity)")
+    ap.add_argument("--padsweep", action="store_true")
     ap.add_argument("--category", choices=["direct", "paraphrase", "indirect", "adversarial"])
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--tag", default="", help="run label, e.g. baseline-a01")
+    ap.add_argument("--tag", default="")
     ap.add_argument("--json-out", default="")
     args = ap.parse_args()
 
@@ -134,43 +231,63 @@ def main():
     if not cfg["base"] or not cfg["key"]:
         sys.exit("需要 ROUTER_BASE_URL / ROUTER_API_KEY 环境变量")
 
+    registry = registry_text()
+    history_text = None
+    if args.filler == "memory":
+        target = TIERS[args.tier] - estimate_tokens(registry) - 300
+        history_text = fm.ensure_history(target, seed=SEED)
+        print(f"history ready: est={estimate_tokens(history_text)} tokens")
+
     pads = [0, 40, 60] if args.padsweep else [args.pad]
     thinkings = ["off", "on"] if args.thinking == "both" else [args.thinking]
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out_path = Path(args.json_out) if args.json_out else ROOT / "results" / f"run_{stamp}{'_' + args.tag if args.tag else ''}.jsonl"
+    out_path = Path(args.json_out) if args.json_out else \
+        ROOT / "results" / f"run_{stamp}{'_' + args.tag if args.tag else ''}.jsonl"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     meta = {"started_at": stamp, "model": cfg["model"], "base": cfg["base"],
             "repeat": args.repeat, "thinking": thinkings, "pads": pads,
+            "filler": args.filler,
+            "tier": args.tier if args.filler != "none" else None,
+            "structure": args.structure, "trap": args.trap, "seed": SEED,
             "cases": len(cases), "tag": args.tag,
             "note": "temperature=0; not bit-reproducible; archive everything"}
+    print(json.dumps(meta, ensure_ascii=False))
+
     with out_path.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"type": "meta", **meta}, ensure_ascii=False) + "\n")
-
         for pad in pads:
             for thinking in thinkings:
                 for rep in range(1, args.repeat + 1):
                     rows = []
                     for c in cases:
-                        prompt = build_prompt(c, pad)
-                        ph = hashlib.sha256(prompt.encode()).hexdigest()[:12]
+                        msgs, est = build_messages(c, args, registry, history_text)
+                        ph = hashlib.sha256(json.dumps(
+                            msgs, ensure_ascii=False).encode()).hexdigest()[:12]
                         try:
-                            content, reasoning, dt, usage = call_api(prompt, cfg, thinking)
+                            content, reasoning, dt, usage = call_api(
+                                msgs, cfg, thinking)
                             pick = parse_pick(content)
                             err = ""
                         except Exception as e:  # noqa: BLE001
-                            content, reasoning, dt, usage, pick, err = "", "", 0.0, {}, f"<error: {e}>", str(e)
+                            content, reasoning, dt, usage = "", "", 0.0, {}
+                            pick, err = f"<error: {e}>", str(e)
                         expect = [norm(x) for x in c["expected"]]
                         also = [norm(x) for x in c.get("also_ok", [])]
-                        pick_n = norm(pick) if not pick.startswith("<error") else pick
-                        row = {"type": "case", "pad": pad, "thinking": thinking, "rep": rep,
-                               "id": c["id"], "category": c["category"],
-                               "pick": pick_n, "expected": c["expected"], "also_ok": c.get("also_ok", []),
-                               "top1": pick_n in expect, "any_hit": pick_n in expect + also,
+                        pick_n = pick if not pick.startswith("<error") else pick
+                        row = {"type": "case", "pad": pad, "thinking": thinking,
+                               "rep": rep, "id": c["id"], "category": c["category"],
+                               "pick": pick_n, "expected": c["expected"],
+                               "also_ok": c.get("also_ok", []),
+                               "top1": pick_n in expect,
+                               "any_hit": pick_n in expect + also,
+                               "trap": args.trap,
+                               "trap_taken": (args.trap == "stale"
+                                              and pick_n == norm(decoy_for(c))),
                                "latency_s": round(dt, 2), "usage": usage,
-                               "prompt_sha": ph, "error": err,
-                               "raw_content": content[:500],
+                               "est_prompt_tokens": est, "prompt_sha": ph,
+                               "error": err, "raw_content": (content or "")[:500],
                                "reasoning_len": len(reasoning or "")}
                         rows.append(row)
                         f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -185,14 +302,13 @@ def summarize(rows, pad, thinking, rep):
         return
     top1 = sum(r["top1"] for r in rows)
     anyh = sum(r["any_hit"] for r in rows)
-    print(f"[pad={pad} thinking={thinking} rep={rep}] Top-1 {top1}/{n}={top1/n:.1%}  "
-          f"Any-hit {anyh}/{n}={anyh/n:.1%}")
-    for cat in ("direct", "paraphrase", "indirect", "adversarial"):
-        sub = [r for r in rows if r["category"] == cat]
-        if sub:
-            s = sum(r["top1"] for r in sub)
-            extra = f"  (FAR {len(sub)-s}/{len(sub)})" if cat == "adversarial" else ""
-            print(f"    {cat:<12} {s}/{len(sub)} = {s/len(sub):.1%}{extra}")
+    line = (f"[pad={pad} thinking={thinking} rep={rep}] "
+            f"Top-1 {top1}/{n}={top1/n:.1%}  Any-hit {anyh}/{n}={anyh/n:.1%}")
+    traps = [r for r in rows if r["trap"] == "stale"]
+    if traps:
+        taken = sum(r["trap_taken"] for r in traps)
+        line += f"  trap-taken {taken}/{len(traps)}"
+    print(line)
 
 
 if __name__ == "__main__":
