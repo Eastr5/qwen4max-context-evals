@@ -1,0 +1,10 @@
+# API 密钥不入库
+.env
+*.env
+
+# 运行中间产物（保留 results/ 存档，忽略临时缓存）
+runs/tmp/
+__pycache__/
+*.pyc
+
+# 注意：按 export-session skill 要求，.session-export/ 不加入 .gitignore
