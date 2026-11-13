@@ -102,15 +102,28 @@ def row_cost():
 
 
 def build_messages(case, args, registry, history_text=None):
-    """Return (messages, est_prompt_tokens)."""
+    """Return (messages, est_prompt_tokens, parts).
+
+    parts: per-section token breakdown (system/registry/filler/trap/query/glue)
+    — archived per case so long-chain composition is always auditable.
+    """
     query = case["query"]
     exp = case["expected"]
 
+    def parts_of(components, total):
+        parts = {k: estimate_tokens(v) for k, v in components.items()}
+        parts["glue"] = total - sum(parts.values())  # headers + join overhead
+        return parts
+
     # ---- v3 parity path ----
     if args.filler == "none":
+        pad = pad_block(args.pad)
         prompt = (f"{SYSTEM}\n\n=== SKILL.md (registry) ===\n{registry}"
-                  f"{pad_block(args.pad)}\n\n=== USER TASK ===\n{query}")
-        return [{"role": "user", "content": prompt}], estimate_tokens(prompt)
+                  f"{pad}\n\n=== USER TASK ===\n{query}")
+        est = estimate_tokens(prompt)
+        parts = parts_of({"system": SYSTEM, "registry": registry,
+                          "pad_pads": pad, "query": query}, est)
+        return [{"role": "user", "content": prompt}], est, parts
 
     filler_tokens = TIERS[args.tier] - estimate_tokens(SYSTEM) \
         - estimate_tokens(registry) - estimate_tokens(query) - 200  # headroom
@@ -121,10 +134,12 @@ def build_messages(case, args, registry, history_text=None):
             lex = fc.lexical_rows(exp + case.get("also_ok", []), 40, seed=SEED)
             rows = rows[: max(0, len(rows) - 40)] + lex
         block = fc.rows_text(rows)
+        trap_text = ""
         if args.trap == "stale":
             # registry-conflict variant of the KU trap: notice contradicts registry
-            block += ("\n\n=== PLATFORM NOTICE ===\n"
-                      + fm.stale_trap_block(exp[0], decoy_for(case)))
+            trap_text = ("\n\n=== PLATFORM NOTICE ===\n"
+                         + fm.stale_trap_block(exp[0], decoy_for(case)))
+            block += trap_text
         if args.structure == "multimsg":
             msgs = [{"role": "system", "content": SYSTEM},
                     {"role": "user",
@@ -139,7 +154,10 @@ def build_messages(case, args, registry, history_text=None):
                       f"{block}\n\n=== USER TASK ===\n{query}")
             msgs = [{"role": "user", "content": prompt}]
         est = sum(estimate_tokens(m["content"]) for m in msgs)
-        return msgs, est
+        parts = parts_of({"system": SYSTEM, "registry": registry,
+                          "capability_rows": block, "trap": trap_text,
+                          "query": query}, est)
+        return msgs, est, parts
 
     # ---- memory filler (main experiment) ----
     trap = None
@@ -168,7 +186,10 @@ def build_messages(case, args, registry, history_text=None):
                   f"\n\n=== USER TASK ===\n{query}")
         msgs = [{"role": "user", "content": prompt}]
     est = sum(estimate_tokens(m["content"]) for m in msgs)
-    return msgs, est
+    parts = parts_of({"system": SYSTEM, "registry": registry,
+                      "memory_history": hist, "trap": trap or "",
+                      "query": query}, est)
+    return msgs, est, parts
 
 
 def call_api(messages, cfg, thinking):
@@ -262,7 +283,7 @@ def main():
                 for rep in range(1, args.repeat + 1):
                     rows = []
                     for c in cases:
-                        msgs, est = build_messages(c, args, registry, history_text)
+                        msgs, est, parts = build_messages(c, args, registry, history_text)
                         ph = hashlib.sha256(json.dumps(
                             msgs, ensure_ascii=False).encode()).hexdigest()[:12]
                         try:
@@ -287,6 +308,7 @@ def main():
                                               and pick_n == norm(decoy_for(c))),
                                "latency_s": round(dt, 2), "usage": usage,
                                "est_prompt_tokens": est, "prompt_sha": ph,
+                               "prompt_parts": parts,
                                "error": err, "raw_content": (content or "")[:500],
                                "reasoning_len": len(reasoning or "")}
                         rows.append(row)
