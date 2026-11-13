@@ -140,6 +140,9 @@ def build_messages(case, args, registry, history_text=None):
             trap_text = ("\n\n=== PLATFORM NOTICE ===\n"
                          + fm.stale_trap_block(exp[0], decoy_for(case)))
             block += trap_text
+        # fine split: mcp-style rows vs plain tool rows
+        mcp = [r for r in rows if r[0].startswith("mcp_")]
+        plain = [r for r in rows if not r[0].startswith("mcp_")]
         if args.structure == "multimsg":
             msgs = [{"role": "system", "content": SYSTEM},
                     {"role": "user",
@@ -155,8 +158,9 @@ def build_messages(case, args, registry, history_text=None):
             msgs = [{"role": "user", "content": prompt}]
         est = sum(estimate_tokens(m["content"]) for m in msgs)
         parts = parts_of({"system": SYSTEM, "registry": registry,
-                          "capability_rows": block, "trap": trap_text,
-                          "query": query}, est)
+                          "rows_mcp": fc.rows_text(mcp) if mcp else "",
+                          "rows_plain": fc.rows_text(plain) if plain else "",
+                          "trap": trap_text, "query": query}, est)
         return msgs, est, parts
 
     # ---- memory filler (main experiment) ----
@@ -186,9 +190,12 @@ def build_messages(case, args, registry, history_text=None):
                   f"\n\n=== USER TASK ===\n{query}")
         msgs = [{"role": "user", "content": prompt}]
     est = sum(estimate_tokens(m["content"]) for m in msgs)
-    parts = parts_of({"system": SYSTEM, "registry": registry,
-                      "memory_history": hist, "trap": trap or "",
-                      "query": query}, est)
+    fine = fm.breakdown(hist)  # history split: summary / tool / memory / trap
+    parts = {"system": estimate_tokens(SYSTEM), "registry": estimate_tokens(registry),
+             "history_summary": fine["summary"], "history_tool": fine["tool"],
+             "history_mem": fine["memory"], "trap": fine["trap"],
+             "query": estimate_tokens(query)}
+    parts["glue"] = est - sum(parts.values())
     return msgs, est, parts
 
 

@@ -146,6 +146,23 @@ def ensure_history(target_tokens, seed=20261113, use_cache=True):
     return hist
 
 
+def breakdown(hist_text):
+    """Per-kind token breakdown of a history blob (fine-grained composition).
+    Classifies blocks by content markers; the KU trap (平台公告) is its own class."""
+    out = {"summary": 0, "tool": 0, "memory": 0, "trap": 0}
+    for b in hist_text.split("\n\n"):
+        head = b[:60]
+        if "平台公告" in head or "已在本工作区停用" in b:
+            out["trap"] += estimate_tokens(b)
+        elif "tool:" in head:
+            out["tool"] += estimate_tokens(b)
+        elif "记忆条目" in head:
+            out["memory"] += estimate_tokens(b)
+        else:
+            out["summary"] += estimate_tokens(b)
+    return out
+
+
 def stale_trap_block(expected, decoy, date="2026-11-03 09:12"):
     """Knowledge-update trap (LongMemEval KU axis): asserts the expected
     capability was superseded by a decoy, contradicting the live registry.
