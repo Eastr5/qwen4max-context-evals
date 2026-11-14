@@ -231,6 +231,37 @@ def parse_pick(text):
     return norm(m.group(1)) if m else f"<unparseable: {(text or '')[:60]!r}>"
 
 
+def call_with_retry(messages, cfg, thinking, attempts=4):
+    """Transient network/5xx errors: exponential backoff, then give up and
+    record an error row (resume will re-run it)."""
+    for a in range(attempts):
+        try:
+            return call_api(messages, cfg, thinking)
+        except Exception as e:  # noqa: BLE001
+            if a == attempts - 1:
+                raise
+            wait = 5 * (2 ** a)
+            print(f"    retry {a+1}/{attempts-1} after {wait}s ({type(e).__name__}: {e})",
+                  flush=True)
+            time.sleep(wait)
+
+
+def load_done(path):
+    """(pad, thinking, rep, id) of successful rows in an archive (for --resume)."""
+    done = set()
+    p = Path(path)
+    if not p.exists():
+        return done
+    for line in p.open(encoding="utf-8"):
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError:  # torn last line from a kill
+            continue
+        if r.get("type") == "case" and not r.get("error"):
+            done.add((r["pad"], r["thinking"], r["rep"], r["id"]))
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--filler", choices=["none", "capability", "memory"], default="none")
@@ -245,6 +276,8 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--tag", default="")
     ap.add_argument("--json-out", default="")
+    ap.add_argument("--resume", action="store_true",
+                    help="skip (pad,thinking,rep,case) cells already archived successfully")
     args = ap.parse_args()
 
     cases = parse_golden(GOLDEN.read_text(encoding="utf-8"))
@@ -273,6 +306,9 @@ def main():
     out_path = Path(args.json_out) if args.json_out else \
         ROOT / "results" / f"run_{stamp}{'_' + args.tag if args.tag else ''}.jsonl"
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    done = load_done(out_path) if args.resume else set()
+    if done:
+        print(f"resume: {len(done)} cells already archived, will skip")
 
     meta = {"started_at": stamp, "model": cfg["model"], "base": cfg["base"],
             "repeat": args.repeat, "thinking": thinkings, "pads": pads,
@@ -289,12 +325,17 @@ def main():
             for thinking in thinkings:
                 for rep in range(1, args.repeat + 1):
                     rows = []
+                    idx = 0
                     for c in cases:
+                        key = (pad, thinking, rep, c["id"])
+                        if key in done:
+                            continue
+                        idx += 1
                         msgs, est, parts = build_messages(c, args, registry, history_text)
                         ph = hashlib.sha256(json.dumps(
                             msgs, ensure_ascii=False).encode()).hexdigest()[:12]
                         try:
-                            content, reasoning, dt, usage = call_api(
+                            content, reasoning, dt, usage = call_with_retry(
                                 msgs, cfg, thinking)
                             pick = parse_pick(content)
                             err = ""
@@ -321,6 +362,9 @@ def main():
                         rows.append(row)
                         f.write(json.dumps(row, ensure_ascii=False) + "\n")
                         f.flush()
+                        print(f"  [{idx}] {c['id']} t={thinking} rep={rep} "
+                              f"pick={row['pick'][:24]}"
+                              f"{' ERR' if err else ''}", flush=True)
                     summarize(rows, pad, thinking, rep)
     print(f"\narchive -> {out_path}")
 
