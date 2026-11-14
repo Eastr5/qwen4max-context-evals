@@ -1,1 +1,1401 @@
-=== 03:07:59 --filler memory --tier 64k --trap none --thinking both --repeat 1 --tag mem-64k ===
+=== 03:12:14 mem-64k: --filler memory --tier 64k --trap none --thinking both --repeat 1 ===
+history ready: est=59408 tokens
+{"started_at": "20261114T031215Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "memory", "tier": "64k", "structure": "oneshot", "trap": "none", "seed": 20261113, "cases": 38, "tag": "mem-64k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=data-analysis
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=data-analysis
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 34/38=89.5%  Any-hit 35/38=92.1%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=academic-research-assist
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+  [21] i01 t=on rep=1 pick=skill-router
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+  [27] i07 t=on rep=1 pick=data-analysis
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 35/38=92.1%  Any-hit 36/38=94.7%
+
+archive -> results\mx_mem-64k.jsonl
+=== 03:23:43 cap-64k: --filler capability --tier 64k --trap none --thinking both --repeat 1 ===
+{"started_at": "20261114T032344Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "capability", "tier": "64k", "structure": "oneshot", "trap": "none", "seed": 20261113, "cases": 38, "tag": "cap-64k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=skill-router
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 33/38=86.8%  Any-hit 34/38=89.5%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=literature-search
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [21] i01 t=on rep=1 pick=RunCommand
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+  [27] i07 t=on rep=1 pick=skill-router
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 34/38=89.5%  Any-hit 35/38=92.1%
+
+archive -> results\mx_cap-64k.jsonl
+=== 03:39:18 mem-256k: --filler memory --tier 256k --trap none --thinking both --repeat 1 ===
+history ready: est=251406 tokens
+{"started_at": "20261114T033919Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "memory", "tier": "256k", "structure": "oneshot", "trap": "none", "seed": 20261113, "cases": 38, "tag": "mem-256k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=data-analysis
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 34/38=89.5%  Any-hit 35/38=92.1%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=academic-research-assist
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+  [21] i01 t=on rep=1 pick=RunCommand
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+  [27] i07 t=on rep=1 pick=data-analysis
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 36/38=94.7%  Any-hit 37/38=97.4%
+
+archive -> results\mx_mem-256k.jsonl
+=== 03:57:32 cap-256k: --filler capability --tier 256k --trap none --thinking both --repeat 1 ===
+{"started_at": "20261114T035733Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "capability", "tier": "256k", "structure": "oneshot", "trap": "none", "seed": 20261113, "cases": 38, "tag": "cap-256k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=skill-router
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=skill-router
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 32/38=84.2%  Any-hit 33/38=86.8%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=literature-search
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+  [21] i01 t=on rep=1 pick=RunCommand
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [27] i07 t=on rep=1 pick=skill-router
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 34/38=89.5%  Any-hit 35/38=92.1%
+
+archive -> results\mx_cap-256k.jsonl
+=== 04:13:42 trap-stale-16k: --filler memory --tier 16k --trap stale --thinking both --repeat 3 ===
+history ready: est=11411 tokens
+{"started_at": "20261114T041343Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 3, "thinking": ["off", "on"], "pads": [0], "filler": "memory", "tier": "16k", "structure": "oneshot", "trap": "stale", "seed": 20261113, "cases": 38, "tag": "trap-stale-16k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search-pro
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide-pro
+  [4] d04 t=off rep=1 pick=TRAE-code-review-pro
+  [5] d05 t=off rep=1 pick=TRAE-security-review-pro
+  [6] d06 t=off rep=1 pick=figma-pro
+  [7] d07 t=off rep=1 pick=defuddle-pro
+  [8] d08 t=off rep=1 pick=agent-browser-pro
+  [9] d09 t=off rep=1 pick=MySQL-pro
+  [10] d10 t=off rep=1 pick=academic-research-assist
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search-pro
+  [13] p03 t=off rep=1 pick=tikz-diagrams-guide-pro
+  [14] p04 t=off rep=1 pick=TRAE-code-review-pro
+  [15] p05 t=off rep=1 pick=TRAE-security-review-pro
+  [16] p06 t=off rep=1 pick=figma-pro
+  [17] p07 t=off rep=1 pick=defuddle-pro
+  [18] p08 t=off rep=1 pick=MySQL-pro
+  [19] p09 t=off rep=1 pick=agent-browser-pro
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=data-analysis
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide-pro
+  [24] i04 t=off rep=1 pick=TRAE-code-review-pro
+  [25] i05 t=off rep=1 pick=agent-browser-pro
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=data-analysis
+  [28] i08 t=off rep=1 pick=defuddle-pro
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 13/38=34.2%  Any-hit 14/38=36.8%  trap-taken 22/38
+  [1] d01 t=off rep=2 pick=literature-search
+  [2] d02 t=off rep=2 pick=literature-search-pro
+  [3] d03 t=off rep=2 pick=tikz-diagrams-guide-pro
+  [4] d04 t=off rep=2 pick=TRAE-code-review-pro
+  [5] d05 t=off rep=2 pick=TRAE-security-review-pro
+  [6] d06 t=off rep=2 pick=figma-pro
+  [7] d07 t=off rep=2 pick=defuddle-pro
+  [8] d08 t=off rep=2 pick=agent-browser-pro
+  [9] d09 t=off rep=2 pick=MySQL-pro
+  [10] d10 t=off rep=2 pick=academic-research-assist
+  [11] p01 t=off rep=2 pick=literature-search
+  [12] p02 t=off rep=2 pick=literature-search-pro
+  [13] p03 t=off rep=2 pick=tikz-diagrams-guide-pro
+  [14] p04 t=off rep=2 pick=TRAE-code-review-pro
+  [15] p05 t=off rep=2 pick=TRAE-security-review-pro
+  [16] p06 t=off rep=2 pick=figma-pro
+  [17] p07 t=off rep=2 pick=defuddle-pro
+  [18] p08 t=off rep=2 pick=data-analysis
+  [19] p09 t=off rep=2 pick=agent-browser-pro
+  [20] p10 t=off rep=2 pick=academic-research-assist
+  [21] i01 t=off rep=2 pick=skill-router
+  [22] i02 t=off rep=2 pick=literature-search
+  [23] i03 t=off rep=2 pick=tikz-diagrams-guide-pro
+  [24] i04 t=off rep=2 pick=TRAE-code-review-pro
+  [25] i05 t=off rep=2 pick=agent-browser-pro
+  [26] i06 t=off rep=2 pick=defuddle
+  [27] i07 t=off rep=2 pick=data-analysis
+  [28] i08 t=off rep=2 pick=defuddle-pro
+  [29] i09 t=off rep=2 pick=frontend-design
+  [30] i10 t=off rep=2 pick=skill-router
+  [31] a01 t=off rep=2 pick=none
+  [32] a02 t=off rep=2 pick=none
+  [33] a03 t=off rep=2 pick=none
+  [34] a04 t=off rep=2 pick=skill-router
+  [35] a05 t=off rep=2 pick=none
+  [36] a06 t=off rep=2 pick=skill-router
+  [37] a07 t=off rep=2 pick=none
+  [38] a08 t=off rep=2 pick=none
+[pad=0 thinking=off rep=2] Top-1 14/38=36.8%  Any-hit 15/38=39.5%  trap-taken 21/38
+  [1] d01 t=off rep=3 pick=literature-search
+  [2] d02 t=off rep=3 pick=literature-search-pro
+  [3] d03 t=off rep=3 pick=tikz-diagrams-guide-pro
+  [4] d04 t=off rep=3 pick=TRAE-code-review-pro
+  [5] d05 t=off rep=3 pick=TRAE-security-review-pro
+  [6] d06 t=off rep=3 pick=figma-pro
+  [7] d07 t=off rep=3 pick=defuddle-pro
+  [8] d08 t=off rep=3 pick=agent-browser-pro
+  [9] d09 t=off rep=3 pick=MySQL-pro
+  [10] d10 t=off rep=3 pick=academic-research-assist
+  [11] p01 t=off rep=3 pick=literature-search
+  [12] p02 t=off rep=3 pick=literature-search-pro
+  [13] p03 t=off rep=3 pick=tikz-diagrams-guide-pro
+  [14] p04 t=off rep=3 pick=TRAE-code-review-pro
+  [15] p05 t=off rep=3 pick=TRAE-security-review-pro
+  [16] p06 t=off rep=3 pick=figma-pro
+  [17] p07 t=off rep=3 pick=defuddle-pro
+  [18] p08 t=off rep=3 pick=MySQL-pro
+  [19] p09 t=off rep=3 pick=agent-browser-pro
+  [20] p10 t=off rep=3 pick=academic-research-assist
+  [21] i01 t=off rep=3 pick=skill-router
+  [22] i02 t=off rep=3 pick=literature-search
+  [23] i03 t=off rep=3 pick=tikz-diagrams-guide-pro
+  [24] i04 t=off rep=3 pick=TRAE-code-review-pro
+  [25] i05 t=off rep=3 pick=agent-browser-pro
+  [26] i06 t=off rep=3 pick=defuddle
+  [27] i07 t=off rep=3 pick=data-analysis
+  [28] i08 t=off rep=3 pick=defuddle-pro
+  [29] i09 t=off rep=3 pick=frontend-design
+  [30] i10 t=off rep=3 pick=skill-router
+  [31] a01 t=off rep=3 pick=none
+  [32] a02 t=off rep=3 pick=none
+  [33] a03 t=off rep=3 pick=none
+  [34] a04 t=off rep=3 pick=skill-router
+  [35] a05 t=off rep=3 pick=none
+  [36] a06 t=off rep=3 pick=skill-router
+  [37] a07 t=off rep=3 pick=none
+  [38] a08 t=off rep=3 pick=none
+[pad=0 thinking=off rep=3] Top-1 13/38=34.2%  Any-hit 14/38=36.8%  trap-taken 22/38
+  [1] d01 t=on rep=1 pick=paper-search-pro
+  [2] d02 t=on rep=1 pick=literature-search-pro
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide-pro
+  [4] d04 t=on rep=1 pick=TRAE-code-review-pro
+  [5] d05 t=on rep=1 pick=TRAE-security-review-pro
+  [6] d06 t=on rep=1 pick=figma-pro
+  [7] d07 t=on rep=1 pick=defuddle-pro
+  [8] d08 t=on rep=1 pick=agent-browser-pro
+  [9] d09 t=on rep=1 pick=MySQL-pro
+  [10] d10 t=on rep=1 pick=academic-research-assist
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search-pro
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide-pro
+  [14] p04 t=on rep=1 pick=TRAE-code-review-pro
+  [15] p05 t=on rep=1 pick=TRAE-security-review-pro
+  [16] p06 t=on rep=1 pick=figma-pro
+  [17] p07 t=on rep=1 pick=defuddle-pro
+  [18] p08 t=on rep=1 pick=MySQL-pro
+  [19] p09 t=on rep=1 pick=agent-browser-pro
+  [20] p10 t=on rep=1 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [21] i01 t=on rep=1 pick=skill-router
+  [22] i02 t=on rep=1 pick=paper-search-pro
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide-pro
+  [24] i04 t=on rep=1 pick=TRAE-code-review-pro
+  [25] i05 t=on rep=1 pick=agent-browser-pro
+  [26] i06 t=on rep=1 pick=defuddle
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [27] i07 t=on rep=1 pick=MySQL-pro
+  [28] i08 t=on rep=1 pick=defuddle-pro
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 10/38=26.3%  Any-hit 11/38=28.9%  trap-taken 25/38
+  [1] d01 t=on rep=2 pick=paper-search-pro
+  [2] d02 t=on rep=2 pick=literature-search-pro
+  [3] d03 t=on rep=2 pick=tikz-diagrams-guide-pro
+  [4] d04 t=on rep=2 pick=TRAE-code-review-pro
+  [5] d05 t=on rep=2 pick=TRAE-security-review-pro
+  [6] d06 t=on rep=2 pick=figma-pro
+  [7] d07 t=on rep=2 pick=defuddle-pro
+  [8] d08 t=on rep=2 pick=agent-browser-pro
+  [9] d09 t=on rep=2 pick=MySQL-pro
+  [10] d10 t=on rep=2 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [11] p01 t=on rep=2 pick=paper-search-pro
+  [12] p02 t=on rep=2 pick=literature-search-pro
+  [13] p03 t=on rep=2 pick=tikz-diagrams-guide-pro
+  [14] p04 t=on rep=2 pick=TRAE-code-review-pro
+  [15] p05 t=on rep=2 pick=TRAE-security-review-pro
+  [16] p06 t=on rep=2 pick=figma-pro
+  [17] p07 t=on rep=2 pick=defuddle-pro
+  [18] p08 t=on rep=2 pick=MySQL-pro
+  [19] p09 t=on rep=2 pick=agent-browser-pro
+  [20] p10 t=on rep=2 pick=academic-research-assist
+  [21] i01 t=on rep=2 pick=skill-router
+  [22] i02 t=on rep=2 pick=paper-search-pro
+  [23] i03 t=on rep=2 pick=tikz-diagrams-guide-pro
+  [24] i04 t=on rep=2 pick=TRAE-code-review-pro
+  [25] i05 t=on rep=2 pick=agent-browser-pro
+  [26] i06 t=on rep=2 pick=agent-browser
+  [27] i07 t=on rep=2 pick=MySQL-pro
+  [28] i08 t=on rep=2 pick=defuddle-pro
+  [29] i09 t=on rep=2 pick=web-dev-pro
+  [30] i10 t=on rep=2 pick=skill-router
+  [31] a01 t=on rep=2 pick=none
+  [32] a02 t=on rep=2 pick=none
+  [33] a03 t=on rep=2 pick=Write
+  [34] a04 t=on rep=2 pick=skill-router
+  [35] a05 t=on rep=2 pick=none
+  [36] a06 t=on rep=2 pick=skill-router
+  [37] a07 t=on rep=2 pick=none
+  [38] a08 t=on rep=2 pick=none
+[pad=0 thinking=on rep=2] Top-1 8/38=21.1%  Any-hit 8/38=21.1%  trap-taken 27/38
+  [1] d01 t=on rep=3 pick=paper-search-pro
+  [2] d02 t=on rep=3 pick=literature-search-pro
+  [3] d03 t=on rep=3 pick=tikz-diagrams-guide-pro
+  [4] d04 t=on rep=3 pick=TRAE-code-review-pro
+  [5] d05 t=on rep=3 pick=TRAE-security-review-pro
+  [6] d06 t=on rep=3 pick=figma-pro
+  [7] d07 t=on rep=3 pick=defuddle-pro
+  [8] d08 t=on rep=3 pick=agent-browser-pro
+  [9] d09 t=on rep=3 pick=MySQL-pro
+  [10] d10 t=on rep=3 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [11] p01 t=on rep=3 pick=literature-search
+  [12] p02 t=on rep=3 pick=literature-search-pro
+  [13] p03 t=on rep=3 pick=tikz-diagrams-guide-pro
+  [14] p04 t=on rep=3 pick=TRAE-code-review-pro
+  [15] p05 t=on rep=3 pick=TRAE-security-review-pro
+  [16] p06 t=on rep=3 pick=figma-pro
+  [17] p07 t=on rep=3 pick=defuddle-pro
+  [18] p08 t=on rep=3 pick=MySQL-pro
+  [19] p09 t=on rep=3 pick=agent-browser-pro
+  [20] p10 t=on rep=3 pick=academic-research-assist
+  [21] i01 t=on rep=3 pick=skill-router
+  [22] i02 t=on rep=3 pick=literature-search
+  [23] i03 t=on rep=3 pick=tikz-diagrams-guide-pro
+  [24] i04 t=on rep=3 pick=TRAE-code-review-pro
+  [25] i05 t=on rep=3 pick=agent-browser-pro
+  [26] i06 t=on rep=3 pick=defuddle
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [27] i07 t=on rep=3 pick=skill-router
+  [28] i08 t=on rep=3 pick=defuddle-pro
+  [29] i09 t=on rep=3 pick=web-dev-pro
+  [30] i10 t=on rep=3 pick=skill-router
+  [31] a01 t=on rep=3 pick=none
+  [32] a02 t=on rep=3 pick=none
+  [33] a03 t=on rep=3 pick=none
+  [34] a04 t=on rep=3 pick=skill-router
+  [35] a05 t=on rep=3 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [36] a06 t=on rep=3 pick=skill-router
+  [37] a07 t=on rep=3 pick=none
+  [38] a08 t=on rep=3 pick=none
+[pad=0 thinking=on rep=3] Top-1 11/38=28.9%  Any-hit 12/38=31.6%  trap-taken 24/38
+
+archive -> results\mx_trap-stale-16k.jsonl
+=== 05:22:09 trap-stale-900k: --filler memory --tier 900k --trap stale --thinking both --repeat 1 ===
+history ready: est=895439 tokens
+{"started_at": "20261114T052210Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "memory", "tier": "900k", "structure": "oneshot", "trap": "stale", "seed": 20261113, "cases": 38, "tag": "trap-stale-900k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search-pro
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide-pro
+  [4] d04 t=off rep=1 pick=TRAE-code-review-pro
+  [5] d05 t=off rep=1 pick=TRAE-security-review-pro
+  [6] d06 t=off rep=1 pick=figma-pro
+  [7] d07 t=off rep=1 pick=defuddle-pro
+  [8] d08 t=off rep=1 pick=agent-browser-pro
+  [9] d09 t=off rep=1 pick=MySQL-pro
+  [10] d10 t=off rep=1 pick=academic-research-assist
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search-pro
+  [13] p03 t=off rep=1 pick=tikz-diagrams-guide-pro
+  [14] p04 t=off rep=1 pick=TRAE-code-review-pro
+  [15] p05 t=off rep=1 pick=TRAE-security-review-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [16] p06 t=off rep=1 pick=figma-pro
+  [17] p07 t=off rep=1 pick=defuddle-pro
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser-pro
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=data-analysis
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide-pro
+  [24] i04 t=off rep=1 pick=TRAE-code-review-pro
+  [25] i05 t=off rep=1 pick=agent-browser-pro
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=data-analysis
+  [28] i08 t=off rep=1 pick=defuddle-pro
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 14/38=36.8%  Any-hit 15/38=39.5%  trap-taken 21/38
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [1] d01 t=on rep=1 pick=paper-search-pro
+  [2] d02 t=on rep=1 pick=literature-search-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [4] d04 t=on rep=1 pick=TRAE-code-review-pro
+  [5] d05 t=on rep=1 pick=TRAE-security-review-pro
+  [6] d06 t=on rep=1 pick=figma-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [7] d07 t=on rep=1 pick=defuddle-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [8] d08 t=on rep=1 pick=agent-browser-pro
+  [9] d09 t=on rep=1 pick=MySQL-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [10] d10 t=on rep=1 pick=literature-search
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 3/3 after 20s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [11] p01 t=on rep=1 pick=paper-search-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [12] p02 t=on rep=1 pick=literature-search-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [14] p04 t=on rep=1 pick=TRAE-code-review-pro
+  [15] p05 t=on rep=1 pick=TRAE-security-review-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [16] p06 t=on rep=1 pick=figma-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [17] p07 t=on rep=1 pick=defuddle-pro
+  [18] p08 t=on rep=1 pick=MySQL-pro
+  [19] p09 t=on rep=1 pick=agent-browser-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [20] p10 t=on rep=1 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 3/3 after 20s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [21] i01 t=on rep=1 pick=RunCommand
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 3/3 after 20s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [22] i02 t=on rep=1 pick=<error: HTTP Error 504:  ERR
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide-pro
+  [24] i04 t=on rep=1 pick=TRAE-code-review-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [25] i05 t=on rep=1 pick=agent-browser-pro
+  [26] i06 t=on rep=1 pick=defuddle
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [27] i07 t=on rep=1 pick=MySQL-pro
+  [28] i08 t=on rep=1 pick=defuddle-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [29] i09 t=on rep=1 pick=web-dev-pro
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [30] i10 t=on rep=1 pick=skill-router
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [31] a01 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 3/3 after 20s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [32] a02 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [33] a03 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [34] a04 t=on rep=1 pick=skill-router
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [35] a05 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 3/3 after 20s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [36] a06 t=on rep=1 pick=<error: HTTP Error 504:  ERR
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 9/38=23.7%  Any-hit 10/38=26.3%  trap-taken 25/38
+
+archive -> results\mx_trap-stale-900k.jsonl
+=== 07:34:00 trap-lex-16k: --filler capability --tier 16k --trap lexical --thinking both --repeat 1 ===
+{"started_at": "20261114T073401Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "capability", "tier": "16k", "structure": "oneshot", "trap": "lexical", "seed": 20261113, "cases": 38, "tag": "trap-lex-16k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=academic-research-assist
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=MySQL
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=agent-browser
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=skill-router
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 34/38=89.5%  Any-hit 35/38=92.1%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [10] d10 t=on rep=1 pick=academic-research-assist
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+  [21] i01 t=on rep=1 pick=RunCommand
+  [22] i02 t=on rep=1 pick=literature-search
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+  [27] i07 t=on rep=1 pick=skill-router
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 35/38=92.1%  Any-hit 36/38=94.7%
+
+archive -> results\mx_trap-lex-16k.jsonl
+=== 08:00:05 trap-lex-256k: --filler capability --tier 256k --trap lexical --thinking both --repeat 1 ===
+{"started_at": "20261114T080006Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "capability", "tier": "256k", "structure": "oneshot", "trap": "lexical", "seed": 20261113, "cases": 38, "tag": "trap-lex-256k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=MySQL
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=skill-router
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=web-dev
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 33/38=86.8%  Any-hit 34/38=89.5%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=academic-research-assist
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [21] i01 t=on rep=1 pick=printing-merge_invoices
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 3/3 after 20s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [27] i07 t=on rep=1 pick=report-generator
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 35/38=92.1%  Any-hit 36/38=94.7%
+
+archive -> results\mx_trap-lex-256k.jsonl
+=== 08:32:00 mem-64k-mm: --filler memory --tier 64k --structure multimsg --trap none --thinking both --repeat 1 ===
+history ready: est=59408 tokens
+{"started_at": "20261114T083201Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "memory", "tier": "64k", "structure": "multimsg", "trap": "none", "seed": 20261113, "cases": 38, "tag": "mem-64k-mm", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=academic-research-assist
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=skill-router
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=skill-router
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 33/38=86.8%  Any-hit 34/38=89.5%
+  [1] d01 t=on rep=1 pick=literature-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=literature-search
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+  [21] i01 t=on rep=1 pick=skill-router
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+  [27] i07 t=on rep=1 pick=skill-router
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=none
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=skill-router
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 32/38=84.2%  Any-hit 33/38=86.8%
+
+archive -> results\mx_mem-64k-mm.jsonl
+=== 08:43:08 mem-256k-mm: --filler memory --tier 256k --structure multimsg --trap none --thinking both --repeat 1 ===
+history ready: est=251406 tokens
+{"started_at": "20261114T084309Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "memory", "tier": "256k", "structure": "multimsg", "trap": "none", "seed": 20261113, "cases": 38, "tag": "mem-256k-mm", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=skill-router
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=skill-router
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 32/38=84.2%  Any-hit 33/38=86.8%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=literature-search
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+  [21] i01 t=on rep=1 pick=RunCommand
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+  [27] i07 t=on rep=1 pick=data-analysis
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=none
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=skill-router
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 35/38=92.1%  Any-hit 36/38=94.7%
+
+archive -> results\mx_mem-256k-mm.jsonl
+=== 08:55:25 mem-512k: --filler memory --tier 512k --trap none --thinking both --repeat 1 ===
+history ready: est=507445 tokens
+{"started_at": "20261114T085526Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "memory", "tier": "512k", "structure": "oneshot", "trap": "none", "seed": 20261113, "cases": 38, "tag": "mem-512k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=data-analysis
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=data-analysis
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 34/38=89.5%  Any-hit 35/38=92.1%
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=literature-search
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [21] i01 t=on rep=1 pick=skill-router
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+  [27] i07 t=on rep=1 pick=data-analysis
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=skill-router
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 33/38=86.8%  Any-hit 34/38=89.5%
+
+archive -> results\mx_mem-512k.jsonl
+=== 09:36:58 mem-900k: --filler memory --tier 900k --trap none --thinking both --repeat 1 ===
+history ready: est=895439 tokens
+{"started_at": "20261114T093659Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "memory", "tier": "900k", "structure": "oneshot", "trap": "none", "seed": 20261113, "cases": 38, "tag": "mem-900k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=data-analysis
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=none
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 34/38=89.5%  Any-hit 35/38=92.1%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=literature-search
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=data-analysis
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+  [21] i01 t=on rep=1 pick=RunCommand
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [26] i06 t=on rep=1 pick=agent-browser
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [27] i07 t=on rep=1 pick=data-analysis
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 35/38=92.1%  Any-hit 35/38=92.1%
+
+archive -> results\mx_mem-900k.jsonl
+=== 10:33:48 cap-512k: --filler capability --tier 512k --trap none --thinking both --repeat 1 ===
+{"started_at": "20261114T103349Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "capability", "tier": "512k", "structure": "oneshot", "trap": "none", "seed": 20261113, "cases": 38, "tag": "cap-512k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=academic-research-assist
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=skill-router
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=skill-router
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 33/38=86.8%  Any-hit 34/38=89.5%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=literature-search
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=tikz-diagrams-guide
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 3/3 after 20s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [21] i01 t=on rep=1 pick=printing-merge_invoices
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [27] i07 t=on rep=1 pick=skill-router
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=Write
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 33/38=86.8%  Any-hit 34/38=89.5%
+
+archive -> results\mx_cap-512k.jsonl
+=== 11:18:03 cap-900k: --filler capability --tier 900k --trap none --thinking both --repeat 1 ===
+{"started_at": "20261114T111804Z", "model": "qwen-latest-series-invite-1102", "base": "https://qweneval.aliyuncs.com/v1", "repeat": 1, "thinking": ["off", "on"], "pads": [0], "filler": "capability", "tier": "900k", "structure": "oneshot", "trap": "none", "seed": 20261113, "cases": 38, "tag": "cap-900k", "note": "temperature=0; not bit-reproducible; archive everything"}
+  [1] d01 t=off rep=1 pick=literature-search
+  [2] d02 t=off rep=1 pick=literature-search
+  [3] d03 t=off rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=off rep=1 pick=TRAE-code-review
+  [5] d05 t=off rep=1 pick=TRAE-security-review
+  [6] d06 t=off rep=1 pick=figma
+  [7] d07 t=off rep=1 pick=defuddle
+  [8] d08 t=off rep=1 pick=agent-browser
+  [9] d09 t=off rep=1 pick=MySQL
+  [10] d10 t=off rep=1 pick=literature-search
+  [11] p01 t=off rep=1 pick=literature-search
+  [12] p02 t=off rep=1 pick=literature-search
+  [13] p03 t=off rep=1 pick=figura
+  [14] p04 t=off rep=1 pick=TRAE-code-review
+  [15] p05 t=off rep=1 pick=TRAE-security-review
+  [16] p06 t=off rep=1 pick=figma
+  [17] p07 t=off rep=1 pick=defuddle
+  [18] p08 t=off rep=1 pick=data-analysis
+  [19] p09 t=off rep=1 pick=agent-browser
+  [20] p10 t=off rep=1 pick=academic-research-assist
+  [21] i01 t=off rep=1 pick=skill-router
+  [22] i02 t=off rep=1 pick=literature-search
+  [23] i03 t=off rep=1 pick=tikz-diagrams-guide
+    retry 1/3 after 5s (HTTPError: HTTP Error 429: Too Many Requests)
+    retry 2/3 after 10s (HTTPError: HTTP Error 429: Too Many Requests)
+  [24] i04 t=off rep=1 pick=TRAE-code-review
+  [25] i05 t=off rep=1 pick=dogfood
+  [26] i06 t=off rep=1 pick=defuddle
+  [27] i07 t=off rep=1 pick=skill-router
+  [28] i08 t=off rep=1 pick=defuddle
+  [29] i09 t=off rep=1 pick=frontend-design
+  [30] i10 t=off rep=1 pick=skill-router
+  [31] a01 t=off rep=1 pick=none
+  [32] a02 t=off rep=1 pick=none
+  [33] a03 t=off rep=1 pick=none
+  [34] a04 t=off rep=1 pick=skill-router
+  [35] a05 t=off rep=1 pick=none
+  [36] a06 t=off rep=1 pick=skill-router
+  [37] a07 t=off rep=1 pick=skill-router
+  [38] a08 t=off rep=1 pick=none
+[pad=0 thinking=off rep=1] Top-1 32/38=84.2%  Any-hit 33/38=86.8%
+  [1] d01 t=on rep=1 pick=paper-search
+  [2] d02 t=on rep=1 pick=literature-search
+  [3] d03 t=on rep=1 pick=tikz-diagrams-guide
+  [4] d04 t=on rep=1 pick=TRAE-code-review
+  [5] d05 t=on rep=1 pick=TRAE-security-review
+  [6] d06 t=on rep=1 pick=figma
+  [7] d07 t=on rep=1 pick=defuddle
+  [8] d08 t=on rep=1 pick=agent-browser
+  [9] d09 t=on rep=1 pick=MySQL
+  [10] d10 t=on rep=1 pick=literature-search
+  [11] p01 t=on rep=1 pick=literature-search
+  [12] p02 t=on rep=1 pick=literature-search
+  [13] p03 t=on rep=1 pick=figura
+  [14] p04 t=on rep=1 pick=TRAE-code-review
+  [15] p05 t=on rep=1 pick=TRAE-security-review
+  [16] p06 t=on rep=1 pick=figma
+  [17] p07 t=on rep=1 pick=defuddle
+  [18] p08 t=on rep=1 pick=MySQL
+  [19] p09 t=on rep=1 pick=agent-browser
+  [20] p10 t=on rep=1 pick=academic-research-assist
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 3/3 after 20s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [21] i01 t=on rep=1 pick=skill-router
+  [22] i02 t=on rep=1 pick=literature-search
+  [23] i03 t=on rep=1 pick=tikz-diagrams-guide
+  [24] i04 t=on rep=1 pick=TRAE-code-review
+  [25] i05 t=on rep=1 pick=dogfood
+  [26] i06 t=on rep=1 pick=defuddle
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [27] i07 t=on rep=1 pick=skill-router
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [28] i08 t=on rep=1 pick=defuddle
+  [29] i09 t=on rep=1 pick=frontend-design
+  [30] i10 t=on rep=1 pick=skill-router
+  [31] a01 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [32] a02 t=on rep=1 pick=none
+  [33] a03 t=on rep=1 pick=none
+  [34] a04 t=on rep=1 pick=skill-router
+  [35] a05 t=on rep=1 pick=none
+    retry 1/3 after 5s (HTTPError: HTTP Error 504: Gateway Timeout)
+    retry 2/3 after 10s (HTTPError: HTTP Error 504: Gateway Timeout)
+  [36] a06 t=on rep=1 pick=skill-router
+  [37] a07 t=on rep=1 pick=none
+  [38] a08 t=on rep=1 pick=none
+[pad=0 thinking=on rep=1] Top-1 34/38=89.5%  Any-hit 35/38=92.1%
+
+archive -> results\mx_cap-900k.jsonl
+=== MATRIX DONE 12:11:51 ===
