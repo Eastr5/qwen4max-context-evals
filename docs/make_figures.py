@@ -90,9 +90,9 @@ cap = {(t, th): (acc(ROOT / "results" / f"mx_cap-{t}.jsonl", th) if t != "16k" e
 base = {th: acc(ROOT / "results" / "run_20261114T030622Z_v3-parity.jsonl", th)
         for th in ("off", "on")}
 
-W, H = 640, 330
+W, H = 680, 330
 s = [svg_open(W, H, "图1 干净上下文：准确率不随长度衰减（84–95% 区间）")]
-x0, x1, y0, y1 = 60, 600, 60, 260
+x0, x1, y0, y1 = 60, 640, 60, 260
 s.append(axes(y0, y1, x0, x1))
 bw, gap, xs = 22, 4, [x0 + 50 + i * 108 for i in range(5)]
 series = [("会话史·关", [mem[(t, "off")] for t in tiers]),
@@ -111,7 +111,7 @@ s.append("</svg>")
 (OUT / "fig1_length_ladder.svg").write_text("\n".join(s), encoding="utf-8")
 
 # ---------- fig2 陷阱崩溃 ----------
-W, H = 640, 330
+W, H = 680, 330
 s = [svg_open(W, H, "图2 记忆陷阱：74 token 假公告使准确率崩溃（与长度无关）")]
 s.append(axes(y0, y1, x0, x1))
 groups = ["基线", "陷阱 16K", "陷阱 900K"]
@@ -136,7 +136,7 @@ s.append("</svg>")
 (OUT / "fig2_trap_collapse.svg").write_text("\n".join(s), encoding="utf-8")
 
 # ---------- fig3 构成堆叠 ----------
-W, H = 640, 300
+W, H = 680, 300
 s = [svg_open(W, H, "图3 各档位 prompt 构成（会话史填充，% of prompt tokens）")]
 segs = [("history_summary", "会话摘要", "#EF9F27"), ("history_tool", "工具日志", "#40C4FF"),
         ("history_mem", "记忆条目", "#AA78FF"), ("registry", "能力注册表", "#50C878"),
@@ -149,7 +149,7 @@ for i, t in enumerate(tiers):
     cx = 150
     s.append(f'<text x="130" y="{rows_y+14+i*36:.0f}" text-anchor="end" font-size="12" fill="{INK}">{t.upper()}</text>')
     for k, label, color in segs:
-        w = (600 - 150) * p[k] / total
+        w = (640 - 150) * p[k] / total
         if w < 0.5:
             continue
         s.append(f'<rect x="{cx:.0f}" y="{rows_y+i*36:.0f}" width="{w:.0f}" height="24" fill="{color}"/>')
