@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="Segoe UI, Microsoft YaHei, sans-serif"><text x="340" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#26215C">图3 各档位 prompt 构成（会话史填充，% of prompt tokens）</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="Segoe UI, Microsoft YaHei, sans-serif"><text x="340" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#26215C">图3 各长度档的请求内容构成（会话记录形态）</text>
 <text x="130" y="84" text-anchor="end" font-size="12" fill="#26215C">16K</text>
 <rect x="150" y="70" width="246" height="24" fill="#EF9F27"/>
 <text x="273" y="86" text-anchor="middle" font-size="10" fill="#fff">50.2%</text>
@@ -41,15 +41,15 @@
 <rect x="628" y="214" width="2" height="24" fill="#50C878"/>
 <rect x="630" y="214" width="10" height="24" fill="#B4B2A9"/>
 <rect x="150" y="266" width="10" height="10" fill="#EF9F27" rx="2"/>
-<text x="164" y="276" font-size="11" fill="#5F5E5A">会话摘要</text>
+<text x="164" y="276" font-size="11" fill="#5F5E5A">对话摘要</text>
 <rect x="235" y="266" width="10" height="10" fill="#40C4FF" rx="2"/>
 <text x="249" y="276" font-size="11" fill="#5F5E5A">工具日志</text>
 <rect x="320" y="266" width="10" height="10" fill="#AA78FF" rx="2"/>
 <text x="334" y="276" font-size="11" fill="#5F5E5A">记忆条目</text>
 <rect x="405" y="266" width="10" height="10" fill="#50C878" rx="2"/>
-<text x="419" y="276" font-size="11" fill="#5F5E5A">能力注册表</text>
-<rect x="501" y="266" width="10" height="10" fill="#B4B2A9" rx="2"/>
-<text x="515" y="276" font-size="11" fill="#5F5E5A">接缝开销</text>
-<rect x="586" y="266" width="10" height="10" fill="#E24B4A" rx="2"/>
-<text x="600" y="276" font-size="11" fill="#5F5E5A">陷阱</text>
+<text x="419" y="276" font-size="11" fill="#5F5E5A">能力清单</text>
+<rect x="490" y="266" width="10" height="10" fill="#B4B2A9" rx="2"/>
+<text x="504" y="276" font-size="11" fill="#5F5E5A">结构开销</text>
+<rect x="575" y="266" width="10" height="10" fill="#E24B4A" rx="2"/>
+<text x="589" y="276" font-size="11" fill="#5F5E5A">过时公告</text>
 </svg>

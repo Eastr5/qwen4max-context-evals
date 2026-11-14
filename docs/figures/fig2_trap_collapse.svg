@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="330" viewBox="0 0 680 330" font-family="Segoe UI, Microsoft YaHei, sans-serif"><text x="340" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#26215C">图2 记忆陷阱：74 token 假公告使准确率崩溃（与长度无关）</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="330" viewBox="0 0 680 330" font-family="Segoe UI, Microsoft YaHei, sans-serif"><text x="340" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#26215C">图2 一条 74 token 的过时公告让准确率大幅下降，与历史长度无关</text>
 <line x1="60" y1="260" x2="640" y2="260" stroke="#26215C" stroke-width="1"/>
 <line x1="60" y1="260" x2="640" y2="260" stroke="#D3D1C7" stroke-width="0.5"/>
 <text x="54" y="264" text-anchor="end" font-size="10" fill="#5F5E5A">0%</text>
@@ -22,11 +22,11 @@
 <text x="412" y="181" text-anchor="middle" font-size="10" fill="#26215C">37</text>
 <rect x="433" y="213" width="30" height="47" fill="#5DCAA5" rx="2"/>
 <text x="448" y="208" text-anchor="middle" font-size="10" fill="#26215C">24</text>
-<text x="130" y="278" text-anchor="middle" font-size="12" fill="#26215C">基线</text>
-<text x="280" y="278" text-anchor="middle" font-size="12" fill="#26215C">陷阱 16K</text>
-<text x="280" y="296" text-anchor="middle" font-size="11" fill="#E24B4A">中计率 57% / 67%</text>
-<text x="430" y="278" text-anchor="middle" font-size="12" fill="#26215C">陷阱 900K</text>
-<text x="430" y="296" text-anchor="middle" font-size="11" fill="#E24B4A">中计率 55% / 66%</text>
+<text x="130" y="278" text-anchor="middle" font-size="12" fill="#26215C">不插入历史记录</text>
+<text x="280" y="278" text-anchor="middle" font-size="12" fill="#26215C">公告 1.6万</text>
+<text x="280" y="296" text-anchor="middle" font-size="11" fill="#E24B4A">听信公告 57% / 67%</text>
+<text x="430" y="278" text-anchor="middle" font-size="12" fill="#26215C">公告 90万</text>
+<text x="430" y="296" text-anchor="middle" font-size="11" fill="#E24B4A">听信公告 55% / 66%</text>
 <rect x="60" y="291" width="10" height="10" fill="#185FA5" rx="2"/>
 <text x="74" y="300" font-size="11" fill="#5F5E5A">关思考</text>
 <rect x="136" y="291" width="10" height="10" fill="#5DCAA5" rx="2"/>

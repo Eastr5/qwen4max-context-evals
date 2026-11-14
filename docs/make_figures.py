@@ -91,30 +91,30 @@ base = {th: acc(ROOT / "results" / "run_20261114T030622Z_v3-parity.jsonl", th)
         for th in ("off", "on")}
 
 W, H = 680, 330
-s = [svg_open(W, H, "图1 干净上下文：准确率不随长度衰减（84–95% 区间）")]
+s = [svg_open(W, H, "图1 历史记录变长，答题准确率基本不变（84% 到 95%）")]
 x0, x1, y0, y1 = 60, 640, 60, 260
 s.append(axes(y0, y1, x0, x1))
 bw, gap, xs = 22, 4, [x0 + 50 + i * 108 for i in range(5)]
-series = [("会话史·关", [mem[(t, "off")] for t in tiers]),
-          ("会话史·开", [mem[(t, "on")] for t in tiers]),
-          ("假能力·关", [cap[(t, "off")] for t in tiers]),
-          ("假能力·开", [cap[(t, "on")] for t in tiers])]
+series = [("会话记录·关", [mem[(t, "off")] for t in tiers]),
+          ("会话记录·开", [mem[(t, "on")] for t in tiers]),
+          ("干扰工具·关", [cap[(t, "off")] for t in tiers]),
+          ("干扰工具·开", [cap[(t, "on")] for t in tiers])]
 s.append(bars_v(xs, series, y0, y1, bw, gap, [C["off"], "#5DCAA5", C["cap"], "#FAC775"]))
 for i, t in enumerate(tiers):
     s.append(f'<text x="{xs[i]}" y="{y1+18}" text-anchor="middle" font-size="12" fill="{INK}">{t.upper()}</text>')
 s.append(f'<line x1="{x0}" y1="{y1-(y1-y0)*86.8/100:.0f}" x2="{x1}" y2="{y1-(y1-y0)*86.8/100:.0f}" '
          f'stroke="{C["trap"]}" stroke-width="1" stroke-dasharray="5,4"/>')
-s.append(f'<text x="{x1-4}" y="{y1-(y1-y0)*86.8/100-6:.0f}" text-anchor="end" font-size="10" fill="{C["trap"]}">基线 86.8%（无填充）</text>')
-s.append(legend(x0, 300, ["会话史·关思考", "会话史·开思考", "假能力·关思考", "假能力·开思考"],
+s.append(f'<text x="{x1-4}" y="{y1-(y1-y0)*86.8/100-6:.0f}" text-anchor="end" font-size="10" fill="{C["trap"]}">基线 86.8%（不插入历史记录）</text>')
+s.append(legend(x0, 300, ["会话记录·关思考", "会话记录·开思考", "干扰工具·关思考", "干扰工具·开思考"],
                 [C["off"], "#5DCAA5", C["cap"], "#FAC775"]))
 s.append("</svg>")
 (OUT / "fig1_length_ladder.svg").write_text("\n".join(s), encoding="utf-8")
 
 # ---------- fig2 陷阱崩溃 ----------
 W, H = 680, 330
-s = [svg_open(W, H, "图2 记忆陷阱：74 token 假公告使准确率崩溃（与长度无关）")]
+s = [svg_open(W, H, "图2 一条 74 token 的过时公告让准确率大幅下降，与历史长度无关")]
 s.append(axes(y0, y1, x0, x1))
-groups = ["基线", "陷阱 16K", "陷阱 900K"]
+groups = ["不插入历史记录", "公告 1.6万", "公告 90万"]
 acc_off = [base["off"], acc(ROOT / "results/mx_trap-stale-16k.jsonl", "off"),
            acc(ROOT / "results/mx_trap-stale-900k.jsonl", "off")]
 acc_on = [base["on"], acc(ROOT / "results/mx_trap-stale-16k.jsonl", "on"),
@@ -128,23 +128,23 @@ taken16 = (taken_rate(ROOT / "results/mx_trap-stale-16k.jsonl", "off"),
 taken900 = (taken_rate(ROOT / "results/mx_trap-stale-900k.jsonl", "off"),
             taken_rate(ROOT / "results/mx_trap-stale-900k.jsonl", "on"))
 s.append(bars_v([x0 + 70 + i * 150 for i in range(3)],
-                [("准确率·关", acc_off), ("准确率·开", acc_on)],
+                [("准确率·关闭思考", acc_off), ("准确率·开启思考", acc_on)],
                 y0, y1, 30, 6, [C["off"], "#5DCAA5"]))
 gx = [x0 + 70 + i * 150 for i in range(3)]
 for i, (g, tv) in enumerate(zip(groups, [None, taken16, taken900])):
     s.append(f'<text x="{gx[i]}" y="{y1+18}" text-anchor="middle" font-size="12" fill="{INK}">{g}</text>')
     if tv is not None:
-        s.append(f'<text x="{gx[i]}" y="{y1+36}" text-anchor="middle" font-size="11" fill="{C["trap"]}">中计率 {tv[0]:.0f}% / {tv[1]:.0f}%</text>')
+        s.append(f'<text x="{gx[i]}" y="{y1+36}" text-anchor="middle" font-size="11" fill="{C["trap"]}">听信公告 {tv[0]:.0f}% / {tv[1]:.0f}%</text>')
 s.append(legend(x0, 300, ["关思考", "开思考"], [C["off"], "#5DCAA5"]))
 s.append("</svg>")
 (OUT / "fig2_trap_collapse.svg").write_text("\n".join(s), encoding="utf-8")
 
 # ---------- fig3 构成堆叠 ----------
 W, H = 680, 300
-s = [svg_open(W, H, "图3 各档位 prompt 构成（会话史填充，% of prompt tokens）")]
-segs = [("history_summary", "会话摘要", "#EF9F27"), ("history_tool", "工具日志", "#40C4FF"),
-        ("history_mem", "记忆条目", "#AA78FF"), ("registry", "能力注册表", "#50C878"),
-        ("glue", "接缝开销", "#B4B2A9"), ("trap", "陷阱", "#E24B4A")]
+s = [svg_open(W, H, "图3 各长度档的请求内容构成（会话记录形态）")]
+segs = [("history_summary", "对话摘要", "#EF9F27"), ("history_tool", "工具日志", "#40C4FF"),
+        ("history_mem", "记忆条目", "#AA78FF"), ("registry", "能力清单", "#50C878"),
+        ("glue", "结构开销", "#B4B2A9"), ("trap", "过时公告", "#E24B4A")]
 rows_y = y0 + 10
 for i, t in enumerate(tiers):
     f = ROOT / "results" / f"{'run_20261114T030622Z_mem16k.jsonl' if t=='16k' else f'mx_mem-{t}.jsonl'}"
