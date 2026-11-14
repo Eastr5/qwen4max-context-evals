@@ -119,10 +119,14 @@ acc_off = [base["off"], acc(ROOT / "results/mx_trap-stale-16k.jsonl", "off"),
            acc(ROOT / "results/mx_trap-stale-900k.jsonl", "off")]
 acc_on = [base["on"], acc(ROOT / "results/mx_trap-stale-16k.jsonl", "on"),
           acc(ROOT / "results/mx_trap-stale-900k.jsonl", "on")]
-taken16 = 100 * sum(r["trap_taken"] for r in rows_of(ROOT / "results/mx_trap-stale-16k.jsonl")
-                    if r.get("type") == "case") / 76
-taken900 = 100 * sum(r["trap_taken"] for r in rows_of(ROOT / "results/mx_trap-stale-900k.jsonl")
-                     if r.get("type") == "case") / 76
+def taken_rate(f, th):
+    cs = [r for r in rows_of(f) if r.get("type") == "case" and r["thinking"] == th]
+    return 100 * sum(r["trap_taken"] for r in cs) / len(cs)
+
+taken16 = (taken_rate(ROOT / "results/mx_trap-stale-16k.jsonl", "off"),
+           taken_rate(ROOT / "results/mx_trap-stale-16k.jsonl", "on"))
+taken900 = (taken_rate(ROOT / "results/mx_trap-stale-900k.jsonl", "off"),
+            taken_rate(ROOT / "results/mx_trap-stale-900k.jsonl", "on"))
 s.append(bars_v([x0 + 70 + i * 150 for i in range(3)],
                 [("准确率·关", acc_off), ("准确率·开", acc_on)],
                 y0, y1, 30, 6, [C["off"], "#5DCAA5"]))
@@ -130,7 +134,7 @@ gx = [x0 + 70 + i * 150 for i in range(3)]
 for i, (g, tv) in enumerate(zip(groups, [None, taken16, taken900])):
     s.append(f'<text x="{gx[i]}" y="{y1+18}" text-anchor="middle" font-size="12" fill="{INK}">{g}</text>')
     if tv is not None:
-        s.append(f'<text x="{gx[i]}" y="{y1+36}" text-anchor="middle" font-size="11" fill="{C["trap"]}">中计率 {tv:.0f}%</text>')
+        s.append(f'<text x="{gx[i]}" y="{y1+36}" text-anchor="middle" font-size="11" fill="{C["trap"]}">中计率 {tv[0]:.0f}% / {tv[1]:.0f}%</text>')
 s.append(legend(x0, 300, ["关思考", "开思考"], [C["off"], "#5DCAA5"]))
 s.append("</svg>")
 (OUT / "fig2_trap_collapse.svg").write_text("\n".join(s), encoding="utf-8")
