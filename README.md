@@ -1,51 +1,48 @@
 # qwen4max-context-evals
 
-Qwen4-Max-Preview 评测工作区（千问 2026-11 评测活动）。私有仓库，Benchmark 自建，非开源。
+千问 2026 年 11 月评测活动的评测工作区。私有仓库，评测集自建，非开源。
 
-## 核心问题
+## 想搞清楚的一件事
 
-上下文是预算，不是容器。Qwen4-Max-Preview 给了三个可测的变量：
+上下文是预算，不是容器。这句话在 blog 里写过，当时是个从榜单数据推出来的猜想，没有实验支撑。这次有 1M 窗口可以实测，就顺手把它变成一组能跑的实验。
 
-1. **1M 上下文窗口** —— 把注册表一点点喂满，准确率怎么掉？
-2. **思考模式开关** —— 开和关，在长清单路由任务上差多少？（skill-router-v3 上的待验证猜想：思考挤占上下文预算）
-3. **图片/视频输入** —— 多模态附件会不会把清单挤掉？
+具体问三件事。窗口开到 90 万 token 之后，选工具的准确率会不会掉。思考模式开和关，在这个任务上差多少。如果历史里出现一条和当前清单矛盾的信息，模型信谁。
 
-任务本身固定（技能路由），当尺子用。差异归因到模型特性，不归因到任务。
+任务固定成「从清单里选一个工具」，只改输入条件。这样差异只能来自模型，不会混进任务难度的变化。
 
-## 评测集
+## 目录里有什么
 
-- `evals/golden.yaml`：38 条（direct 10 / paraphrase 10 / indirect 10 / adversarial 8），标注固化，规则写在跑分之前。沿用 skill-router-v3，i06 有一处修订记录。
-- `evals/distractors.py`：60 条拟真干扰能力，`--pad N` 注入模拟注册表膨胀。
-- `evals/run_eval_v3_baseline.py`：v3 原版 harness，作为方法基线留档。
+`evals/golden.yaml` 是 38 道题，四类问法各 10、10、10、8。标注在跑分前写死，只改过 i06 一处，带日期记录。
 
-## 实验矩阵
+`evals/distractors.py` 是 60 条拟真干扰工具，按数量插进清单，用来模拟工具列表变长。
 
-| 组 | 变量 | 设置 |
-|---|---|---|
-| A 膨胀曲线 | pad | 0 / 40 / 60（v3 对齐），1M 窗口下另设大 pad 档 |
-| B 思考开关 | thinking × pad | off/on × 低/中/高负载，全因子 |
-| C 噪声 | repeat | 每格 ≥3 次，报均值与波动 |
+`evals/fake_memory.py` 造模拟历史会话记录，带时间戳的摘要、工具日志、记忆条目，也能插一条过时公告。`evals/fake_capabilities.py` 造干扰工具，能按目标 token 数自动生成到几万条。两个都固定种子，同一参数每次产出一致，生成结果缓存在 `evals/cache/`。
 
-指标：Top-1 / Any-hit / FAR（adversarial 误触发率），同 v3。
+`evals/run_eval.py` 是跑分脚本，纯标准库，支持按长度档、历史形态、思考开关、陷阱类型组合。`run_eval_v3_baseline.py` 是 v3 原版，留档用。
 
-## 已知限制（写在前面）
+`results/` 存每次运行的 JSONL，一行一次请求，含配置、请求指纹、原始输出、耗时、token 用量。`docs/` 里是报告、评测体系说明、Case 和表单填写对照。
 
-- temperature=0 也不保证逐位复现（v3 实测），所以每条响应都存档到 `results/*.jsonl`。
-- 单次跑分数字不与其他项目互比。
-- 38 条样本量小，结论只谈方向不谈精度。
+## 怎么跑
 
-## 目录
+```bash
+cp .env.example .env        # 填端点和 key
+python evals/run_eval.py --filler memory --tier 900k --trap stale --thinking both --repeat 1
+```
 
-- `evals/` 评测集与 harness
-- `results/` 每次运行的 JSONL 存档（prompt sha、原始输出、latency、usage）
-- `runs/` 大 pad 档的运行记录
-- `cases/` good/bad case 整理（报告用）
-- `docs/` benchmark 说明文档、评测分析报告
+`run_matrix.sh` 是跑完整个矩阵的脚本，每段固定存档名，断了重跑同一条命令会跳过已完成的格子。
+
+## 几个写在前面的事实
+
+温度设成 0 也不保证复现。v3 上实测过，同一个请求跑三遍，分数能差 5 到 7 个点。所以每条响应都存档，报告里不给单次跑分。
+
+38 道题只够谈方向。置信区间会很宽，90 万那档能宽到 [13, 68]，这不是缺陷，是样本量决定的。
+
+自建评测集的数字不跟公开榜单比。口径不一样，比了没意义。
 
 ## 环境变量
 
 ```
-ROUTER_BASE_URL=   # Qwen4-Max-Preview endpoint
-ROUTER_API_KEY=    # 不入库、不入对话
-ROUTER_MODEL=qwen4-max-preview
+ROUTER_BASE_URL=   # 评测端点
+ROUTER_API_KEY=    # 不入库，也别贴在对话里
+ROUTER_MODEL=qwen-latest-series-invite-1102
 ```
