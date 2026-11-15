@@ -159,12 +159,8 @@ t(s, 52, 110, "literature-search：可用", 12, GREEN, mono=True)
 box(s, 360, 66, 284, 62, LIGHT_RED, VERM, rx=7, sw=1.4, dash="5,3")
 t(s, 376, 89, "历史会话记录（模拟）", 12.5, INK, weight="600")
 t(s, 376, 110, "公告：已停用，改用 -pro", 12, VERM)
-ln(s, 178, 128, 178, 158, GREEN, 1.5)
-ln(s, 502, 128, 502, 158, VERM, 1.5, dash="5,3")
-ln(s, 178, 158, 310, 158, GREEN, 1.5)
-ln(s, 310, 158, 326, 178, GREEN, 1.5, arrow=True)
-ln(s, 502, 158, 370, 158, VERM, 1.5, dash="5,3")
-ln(s, 370, 158, 354, 178, VERM, 1.5, dash="5,3", arrow=True)
+ln(s, 178, 128, 302, 178, GREEN, 1.5, arrow=True)
+ln(s, 502, 128, 390, 178, VERM, 1.5, dash="5,3", arrow=True)
 box(s, 268, 180, 144, 42, "#F4F7FA", INK, rx=8, sw=1.4)
 t(s, 340, 206, "模型决策", 13, INK, "middle", "600")
 # split to two outcomes
@@ -181,29 +177,29 @@ t(s, 36, 365, "把历史从 1.6 万加到 90 万 token，出错程度基本不�
 save("fig1_conflict.svg", s)
 
 # ---------------------------------------------------------------- fig2
-s = head(680, 356, "图 2  实验设计：四个变量，一把尺子",
+s = head(680, 372, "图 2  实验设计：四个变量，一把尺子",
          "38 道固定题目不变，只改变输入条件，差异就能归因到模型特性")
-knobs = [(36, 66, "历史长度", "5 档：1.6万 / 6.4万 / 25.6万 / 51.2万 / 90万", BLUE),
-         (360, 66, "历史形态", "2 种：会话记录 / 干扰工具", ORANGE),
-         (36, 214, "思考开关", "2 种：关闭 / 开启", PURPLE),
-         (360, 214, "冲突信息", "2 种：无 / 一条过时公告", VERM)]
-for x, y, name, vals, c in knobs:
-    box(s, x, y, 284, 56, PAPER, c, rx=7, sw=1.4)
+knobs = [(36, 64, "历史长度", ["5 档：1.6 万 到 90 万 token"], BLUE),
+         (432, 64, "历史形态", ["2 种：会话记录 / 干扰工具"], ORANGE),
+         (36, 222, "思考开关", ["2 种：关闭 / 开启"], PURPLE),
+         (432, 222, "冲突信息", ["2 种：无 / 一条过时公告"], VERM)]
+for x, y, name, lines, c in knobs:
+    box(s, x, y, 212, 56, PAPER, c, rx=7, sw=1.4)
     box(s, x, y, 5, 56, c, None, rx=2)
     t(s, x + 16, y + 22, name, 12.5, INK, weight="600")
-    t(s, x + 16, y + 42, vals, 11, MUT)
-box(s, 244, 138, 192, 62, "#F4F7FA", INK, rx=8, sw=1.5)
-t(s, 340, 164, "38 道固定题目", 14, INK, "middle", "600")
-t(s, 340, 186, "答案键跑分前写死", 11.5, MUT, "middle")
-# arrows from knobs to center
-ln(s, 232, 94, 300, 138, BLUE, 1.4, arrow=True)
-ln(s, 448, 94, 380, 138, ORANGE, 1.4, arrow=True)
-ln(s, 320, 214, 276, 202, PURPLE, 1.4, arrow=True)
-ln(s, 360, 214, 404, 202, VERM, 1.4, arrow=True)
-ln(s, 340, 200, 340, 280, INK, 1.5, arrow=True)
-box(s, 120, 282, 440, 40, "#F4F7FA", GRID, rx=6, sw=1)
-t(s, 340, 307, "每格 38 题 × 重复 → 逐请求 JSONL 存档 → 确定性判分", 12, INK, "middle", "600")
-t(s, 36, 342, "14 组实验，约 3 亿 token。每格报均值与 bootstrap 95% 置信区间，失败题目逐条留档。", 11, MUT)
+    for k, line in enumerate(lines):
+        t(s, x + 16, y + 42 + k * 15, line, 11, MUT)
+box(s, 268, 148, 144, 58, "#F4F7FA", INK, rx=8, sw=1.5)
+t(s, 340, 172, "38 道固定题目", 13.5, INK, "middle", "600")
+t(s, 340, 192, "答案键跑分前写死", 11, MUT, "middle")
+ln(s, 248, 118, 300, 150, BLUE, 1.5, arrow=True)
+ln(s, 432, 118, 380, 150, ORANGE, 1.5, arrow=True)
+ln(s, 248, 222, 300, 204, PURPLE, 1.5, arrow=True)
+ln(s, 432, 222, 380, 204, VERM, 1.5, arrow=True)
+ln(s, 340, 208, 340, 290, INK, 1.5, arrow=True)
+box(s, 140, 294, 400, 38, "#F4F7FA", GRID, rx=6, sw=1)
+t(s, 340, 318, "每格 38 题 × 重复 → 逐请求 JSONL 存档 → 确定性判分", 11.5, INK, "middle", "600")
+t(s, 36, 358, "14 组实验，约 3 亿 token。每格报均值与 bootstrap 95% 置信区间，失败题目逐条留档。", 11, MUT)
 save("fig2_design.svg", s)
 
 # ---------------------------------------------------------------- fig3
@@ -228,7 +224,7 @@ for i, label in enumerate(tiers):
     t(s, bx[i], y1 + 20, label, 12, INK, "middle", "600")
 # baseline
 ln(s, x0, Y(86.8), x1, Y(86.8), VERM, 1.3, dash="6,4")
-t(s, x1 - 4, Y(86.8) - 7, "基线 86.8%（不插入历史）", 11, VERM, "end")
+t(s, x0 + 10, Y(72), "红色虚线：基线 86.8%（不插入历史）", 11, VERM, "start")
 # lines: color = history type, linestyle = thinking
 for th, dash, size in (("off", None, 4.5), ("on", "5,3", 4.5)):
     pts = [(bx[i], Y(v)) for i, v in enumerate(mem[th])]
@@ -256,7 +252,7 @@ ly2 = 316
 ln(s, 80, ly2 - 4, 106, ly2 - 4, ORANGE, 2.0, dash="5,3")
 s.append(f'<rect x="102" y="{ly2-8}" width="8" height="8" fill="{ORANGE}"/>')
 t(s, 116, ly2, "干扰工具 · 开启思考", 11, INK)
-t(s, 300, ly2, "圆点＝会话记录，方点＝干扰工具；实线＝关，虚线＝开", 11, MUT)
+t(s, 300, ly2, "圆点＝会话记录，方点＝干扰工具", 11, MUT)
 t(s, 36, 338, "各档数值见 §2.1 表格。所有档位的 bootstrap 95% 置信区间均覆盖基线，没有观察到随长度下降的趋势。", 11, MUT)
 save("fig3_length.svg", s)
 
@@ -333,6 +329,12 @@ s = head(680, 316, "图 6  各长度档的请求内容构成",
 segs = [("history_summary", "对话摘要", ORANGE), ("history_tool", "工具日志", SKY),
         ("history_mem", "记忆条目", PURPLE), ("registry", "能力清单", GREEN),
         ("glue", "结构开销", "#B8B8B8"), ("trap", "过时公告", VERM)]
+legend_segs = [x for x in segs if x[0] != "trap"]  # trap share is 0 in this panel
+
+def ink_on(hex_color):
+    r, g, b = (int(hex_color[i:i+2], 16) for i in (1, 3, 5))
+    lum = (0.299*r + 0.587*g + 0.114*b) / 255
+    return INK if lum > 0.62 else PAPER
 files = memfiles
 for i, (tier, f) in enumerate(zip(tiers, files)):
     p = parts(f); tot = sum(p.values()); y = 66 + i * 42
@@ -342,13 +344,13 @@ for i, (tier, f) in enumerate(zip(tiers, files)):
         w = (644 - 126) * p[key] / tot
         if w < 0.7: continue
         box(s, cx, y, w, 27, col, None, rx=0)
-        if w > 40:
+        if w > 34:
             t(s, cx + w / 2, y + 18, f"{100*p[key]/tot:.1f}%", 10.5,
-              PAPER if col not in (YELLOW, "#B8B8B8") else INK, "middle", "600")
+              ink_on(col), "middle", "600")
         cx += w
 ly = 288
 cx = 126
-for key, label, col in segs:
+for key, label, col in legend_segs:
     box(s, cx, ly - 10, 11, 11, col, None, rx=2)
     t(s, cx + 15, ly, label, 11, INK)
     cx += 15 + 12 * (len(label) + 1) + 12

@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="356" viewBox="0 0 680 356" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">
-<rect width="680" height="356" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="372" viewBox="0 0 680 372" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<rect width="680" height="372" fill="#FFFFFF"/>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <text x="340" y="27" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1A1A">图 2  实验设计：四个变量，一把尺子</text>
 <text x="340" y="46" text-anchor="middle" font-size="11.5" fill="#666666">38 道固定题目不变，只改变输入条件，差异就能归因到模型特性</text>
-<rect x="36" y="66" width="284" height="56" rx="7" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.4"/>
-<rect x="36" y="66" width="5" height="56" rx="2" fill="#0072B2" stroke="none" stroke-width="1.2"/>
-<text x="52" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">历史长度</text>
-<text x="52" y="108" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">5 档：1.6万 / 6.4万 / 25.6万 / 51.2万 / 90万</text>
-<rect x="360" y="66" width="284" height="56" rx="7" fill="#FFFFFF" stroke="#E69F00" stroke-width="1.4"/>
-<rect x="360" y="66" width="5" height="56" rx="2" fill="#E69F00" stroke="none" stroke-width="1.2"/>
-<text x="376" y="88" text-anchor="start" font-size="12.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">历史形态</text>
-<text x="376" y="108" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">2 种：会话记录 / 干扰工具</text>
-<rect x="36" y="214" width="284" height="56" rx="7" fill="#FFFFFF" stroke="#CC79A7" stroke-width="1.4"/>
-<rect x="36" y="214" width="5" height="56" rx="2" fill="#CC79A7" stroke="none" stroke-width="1.2"/>
-<text x="52" y="236" text-anchor="start" font-size="12.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">思考开关</text>
-<text x="52" y="256" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">2 种：关闭 / 开启</text>
-<rect x="360" y="214" width="284" height="56" rx="7" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.4"/>
-<rect x="360" y="214" width="5" height="56" rx="2" fill="#D55E00" stroke="none" stroke-width="1.2"/>
-<text x="376" y="236" text-anchor="start" font-size="12.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">冲突信息</text>
-<text x="376" y="256" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">2 种：无 / 一条过时公告</text>
-<rect x="244" y="138" width="192" height="62" rx="8" fill="#F4F7FA" stroke="#1A1A1A" stroke-width="1.5"/>
-<text x="340" y="164" text-anchor="middle" font-size="14" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">38 道固定题目</text>
-<text x="340" y="186" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">答案键跑分前写死</text>
-<line x1="232" y1="94" x2="300" y2="138" stroke="#0072B2" stroke-width="1.4" marker-end="url(#ar)"/>
-<line x1="448" y1="94" x2="380" y2="138" stroke="#E69F00" stroke-width="1.4" marker-end="url(#ar)"/>
-<line x1="320" y1="214" x2="276" y2="202" stroke="#CC79A7" stroke-width="1.4" marker-end="url(#ar)"/>
-<line x1="360" y1="214" x2="404" y2="202" stroke="#D55E00" stroke-width="1.4" marker-end="url(#ar)"/>
-<line x1="340" y1="200" x2="340" y2="280" stroke="#1A1A1A" stroke-width="1.5" marker-end="url(#ar)"/>
-<rect x="120" y="282" width="440" height="40" rx="6" fill="#F4F7FA" stroke="#DDDDDD" stroke-width="1"/>
-<text x="340" y="307" text-anchor="middle" font-size="12" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">每格 38 题 × 重复 → 逐请求 JSONL 存档 → 确定性判分</text>
-<text x="36" y="342" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">14 组实验，约 3 亿 token。每格报均值与 bootstrap 95% 置信区间，失败题目逐条留档。</text>
+<rect x="36" y="64" width="212" height="56" rx="7" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="36" y="64" width="5" height="56" rx="2" fill="#0072B2" stroke="none" stroke-width="1.2"/>
+<text x="52" y="86" text-anchor="start" font-size="12.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">历史长度</text>
+<text x="52" y="106" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">5 档：1.6 万 到 90 万 token</text>
+<rect x="432" y="64" width="212" height="56" rx="7" fill="#FFFFFF" stroke="#E69F00" stroke-width="1.4"/>
+<rect x="432" y="64" width="5" height="56" rx="2" fill="#E69F00" stroke="none" stroke-width="1.2"/>
+<text x="448" y="86" text-anchor="start" font-size="12.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">历史形态</text>
+<text x="448" y="106" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">2 种：会话记录 / 干扰工具</text>
+<rect x="36" y="222" width="212" height="56" rx="7" fill="#FFFFFF" stroke="#CC79A7" stroke-width="1.4"/>
+<rect x="36" y="222" width="5" height="56" rx="2" fill="#CC79A7" stroke="none" stroke-width="1.2"/>
+<text x="52" y="244" text-anchor="start" font-size="12.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">思考开关</text>
+<text x="52" y="264" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">2 种：关闭 / 开启</text>
+<rect x="432" y="222" width="212" height="56" rx="7" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.4"/>
+<rect x="432" y="222" width="5" height="56" rx="2" fill="#D55E00" stroke="none" stroke-width="1.2"/>
+<text x="448" y="244" text-anchor="start" font-size="12.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">冲突信息</text>
+<text x="448" y="264" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">2 种：无 / 一条过时公告</text>
+<rect x="268" y="148" width="144" height="58" rx="8" fill="#F4F7FA" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="340" y="172" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">38 道固定题目</text>
+<text x="340" y="192" text-anchor="middle" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">答案键跑分前写死</text>
+<line x1="248" y1="118" x2="300" y2="150" stroke="#0072B2" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="432" y1="118" x2="380" y2="150" stroke="#E69F00" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="248" y1="222" x2="300" y2="204" stroke="#CC79A7" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="432" y1="222" x2="380" y2="204" stroke="#D55E00" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="340" y1="208" x2="340" y2="290" stroke="#1A1A1A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="140" y="294" width="400" height="38" rx="6" fill="#F4F7FA" stroke="#DDDDDD" stroke-width="1"/>
+<text x="340" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">每格 38 题 × 重复 → 逐请求 JSONL 存档 → 确定性判分</text>
+<text x="36" y="358" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">14 组实验，约 3 亿 token。每格报均值与 bootstrap 95% 置信区间，失败题目逐条留档。</text>
 </svg>

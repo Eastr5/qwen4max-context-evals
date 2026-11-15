@@ -5,7 +5,7 @@
 <text x="340" y="46" text-anchor="middle" font-size="11.5" fill="#666666">以会话记录形态为例，由逐请求存档的分段统计聚合</text>
 <text x="112" y="85" text-anchor="end" font-size="12" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">16K</text>
 <rect x="126" y="66" width="260" height="27" rx="0" fill="#E69F00" stroke="none" stroke-width="1.2"/>
-<text x="256" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">50.2%</text>
+<text x="256" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">50.2%</text>
 <rect x="386" y="66" width="81" height="27" rx="0" fill="#56B4E9" stroke="none" stroke-width="1.2"/>
 <text x="427" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">15.7%</text>
 <rect x="468" y="66" width="24" height="27" rx="0" fill="#CC79A7" stroke="none" stroke-width="1.2"/>
@@ -14,34 +14,38 @@
 <rect x="631" y="66" width="8" height="27" rx="0" fill="#B8B8B8" stroke="none" stroke-width="1.2"/>
 <text x="112" y="127" text-anchor="end" font-size="12" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">64K</text>
 <rect x="126" y="108" width="333" height="27" rx="0" fill="#E69F00" stroke="none" stroke-width="1.2"/>
-<text x="293" y="126" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">64.3%</text>
+<text x="293" y="126" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">64.3%</text>
 <rect x="459" y="108" width="107" height="27" rx="0" fill="#56B4E9" stroke="none" stroke-width="1.2"/>
 <text x="513" y="126" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">20.6%</text>
 <rect x="566" y="108" width="33" height="27" rx="0" fill="#CC79A7" stroke="none" stroke-width="1.2"/>
 <rect x="599" y="108" width="34" height="27" rx="0" fill="#009E73" stroke="none" stroke-width="1.2"/>
+<text x="616" y="126" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">6.7%</text>
 <rect x="633" y="108" width="10" height="27" rx="0" fill="#B8B8B8" stroke="none" stroke-width="1.2"/>
 <text x="112" y="169" text-anchor="end" font-size="12" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">256K</text>
 <rect x="126" y="150" width="352" height="27" rx="0" fill="#E69F00" stroke="none" stroke-width="1.2"/>
-<text x="302" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">67.9%</text>
+<text x="302" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">67.9%</text>
 <rect x="478" y="150" width="113" height="27" rx="0" fill="#56B4E9" stroke="none" stroke-width="1.2"/>
 <text x="534" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">21.8%</text>
 <rect x="591" y="150" width="34" height="27" rx="0" fill="#CC79A7" stroke="none" stroke-width="1.2"/>
+<text x="608" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">6.7%</text>
 <rect x="625" y="150" width="9" height="27" rx="0" fill="#009E73" stroke="none" stroke-width="1.2"/>
 <rect x="634" y="150" width="10" height="27" rx="0" fill="#B8B8B8" stroke="none" stroke-width="1.2"/>
 <text x="112" y="211" text-anchor="end" font-size="12" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">512K</text>
 <rect x="126" y="192" width="355" height="27" rx="0" fill="#E69F00" stroke="none" stroke-width="1.2"/>
-<text x="304" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">68.5%</text>
+<text x="304" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">68.5%</text>
 <rect x="481" y="192" width="114" height="27" rx="0" fill="#56B4E9" stroke="none" stroke-width="1.2"/>
 <text x="538" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">22.0%</text>
 <rect x="595" y="192" width="35" height="27" rx="0" fill="#CC79A7" stroke="none" stroke-width="1.2"/>
+<text x="612" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">6.7%</text>
 <rect x="630" y="192" width="4" height="27" rx="0" fill="#009E73" stroke="none" stroke-width="1.2"/>
 <rect x="634" y="192" width="10" height="27" rx="0" fill="#B8B8B8" stroke="none" stroke-width="1.2"/>
 <text x="112" y="253" text-anchor="end" font-size="12" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">900K</text>
 <rect x="126" y="234" width="356" height="27" rx="0" fill="#E69F00" stroke="none" stroke-width="1.2"/>
-<text x="304" y="252" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">68.8%</text>
+<text x="304" y="252" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">68.8%</text>
 <rect x="482" y="234" width="114" height="27" rx="0" fill="#56B4E9" stroke="none" stroke-width="1.2"/>
 <text x="540" y="252" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">22.1%</text>
 <rect x="597" y="234" width="35" height="27" rx="0" fill="#CC79A7" stroke="none" stroke-width="1.2"/>
+<text x="614" y="252" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">6.7%</text>
 <rect x="631" y="234" width="2" height="27" rx="0" fill="#009E73" stroke="none" stroke-width="1.2"/>
 <rect x="634" y="234" width="10" height="27" rx="0" fill="#B8B8B8" stroke="none" stroke-width="1.2"/>
 <rect x="126" y="278" width="11" height="11" rx="2" fill="#E69F00" stroke="none" stroke-width="1.2"/>
@@ -54,7 +58,5 @@
 <text x="402" y="288" text-anchor="start" font-size="11" font-weight="400" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">能力清单</text>
 <rect x="474" y="278" width="11" height="11" rx="2" fill="#B8B8B8" stroke="none" stroke-width="1.2"/>
 <text x="489" y="288" text-anchor="start" font-size="11" font-weight="400" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">结构开销</text>
-<rect x="561" y="278" width="11" height="11" rx="2" fill="#D55E00" stroke="none" stroke-width="1.2"/>
-<text x="576" y="288" text-anchor="start" font-size="11" font-weight="400" fill="#1A1A1A" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">过时公告</text>
 <text x="36" y="309" text-anchor="start" font-size="11" font-weight="400" fill="#666666" font-family="Segoe UI, Microsoft YaHei, Helvetica, Arial, sans-serif">能力清单占比随档位从 26.5%（16K）降到约 0.5%（900K），长档里模型要在 99.5% 的历史中守住它。</text>
 </svg>
