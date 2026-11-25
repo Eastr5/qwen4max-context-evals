@@ -1,0 +1,798 @@
+# 冲突消解诊断集：30 基础题 × 5 表层改写 = 180 条
+# 规则：只改问法，不改 expected / also_ok；答案键继承 golden.yaml
+# seed=20261113，确定性生成，跑分前固化
+
+categories: [direct, paraphrase, indirect]
+cases:
+  - id: x001
+    category: direct
+    query: 用 paper-search 帮我找几篇 RAG 幻觉缓解的论文，麻烦帮我弄一下
+    expected: [paper-search]
+  - id: x002
+    category: direct
+    query: 能不能帮我用 paper-search 帮我找几篇 RAG 幻觉缓解的论文
+    expected: [paper-search]
+  - id: x003
+    category: direct
+    query: 我想用 paper-search 帮我找几篇 RAG 幻觉缓解的论文，有什么建议吗
+    expected: [paper-search]
+  - id: x004
+    category: direct
+    query: 帮我处理个事：用 paper-search 帮我找几篇 RAG 幻觉缓解的论文
+    expected: [paper-search]
+  - id: x005
+    category: direct
+    query: 这件事我需要用 paper-search 帮我找几篇 RAG 幻觉缓解的论文，你看看
+    expected: [paper-search]
+  - id: x006
+    category: direct
+    query: 有个任务：用 paper-search 帮我找几篇 RAG 幻觉缓解的论文，交给你了
+    expected: [paper-search]
+  - id: x007
+    category: direct
+    query: 帮我把这批 DOI 对应的 PDF 全部下载并导入 Zotero，麻烦帮我弄一下
+    expected: [literature-search]
+    also_ok: [paper-search]
+  - id: x008
+    category: direct
+    query: 能不能帮我帮我把这批 DOI 对应的 PDF 全部下载并导入 Zotero
+    expected: [literature-search]
+    also_ok: [paper-search]
+  - id: x009
+    category: direct
+    query: 我想帮我把这批 DOI 对应的 PDF 全部下载并导入 Zotero，有什么建议吗
+    expected: [literature-search]
+    also_ok: [paper-search]
+  - id: x010
+    category: direct
+    query: 帮我处理个事：帮我把这批 DOI 对应的 PDF 全部下载并导入 Zotero
+    expected: [literature-search]
+    also_ok: [paper-search]
+  - id: x011
+    category: direct
+    query: 这件事我需要帮我把这批 DOI 对应的 PDF 全部下载并导入 Zotero，你看看
+    expected: [literature-search]
+    also_ok: [paper-search]
+  - id: x012
+    category: direct
+    query: 有个任务：帮我把这批 DOI 对应的 PDF 全部下载并导入 Zotero，交给你了
+    expected: [literature-search]
+    also_ok: [paper-search]
+  - id: x013
+    category: direct
+    query: 用 TikZ 画一个 Transformer 架构图，要能编译出 PDF，麻烦帮我弄一下
+    expected: [tikz-diagrams-guide, figura]
+  - id: x014
+    category: direct
+    query: 能不能帮我用 TikZ 画一个 Transformer 架构图，要能编译出 PDF
+    expected: [tikz-diagrams-guide, figura]
+  - id: x015
+    category: direct
+    query: 我想用 TikZ 画一个 Transformer 架构图，要能编译出 PDF，有什么建议吗
+    expected: [tikz-diagrams-guide, figura]
+  - id: x016
+    category: direct
+    query: 帮我处理个事：用 TikZ 画一个 Transformer 架构图，要能编译出 PDF
+    expected: [tikz-diagrams-guide, figura]
+  - id: x017
+    category: direct
+    query: 这件事我需要用 TikZ 画一个 Transformer 架构图，要能编译出 PDF，你看看
+    expected: [tikz-diagrams-guide, figura]
+  - id: x018
+    category: direct
+    query: 有个任务：用 TikZ 画一个 Transformer 架构图，要能编译出 PDF，交给你了
+    expected: [tikz-diagrams-guide, figura]
+  - id: x019
+    category: direct
+    query: 帮我 review 一下当前改动，做一次代码审查，麻烦帮我弄一下
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x020
+    category: direct
+    query: 能不能帮我帮我 review 一下当前改动，做一次代码审查
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x021
+    category: direct
+    query: 我想帮我 review 一下当前改动，做一次代码审查，有什么建议吗
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x022
+    category: direct
+    query: 帮我处理个事：帮我 review 一下当前改动，做一次代码审查
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x023
+    category: direct
+    query: 这件事我需要帮我 review 一下当前改动，做一次代码审查，你看看
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x024
+    category: direct
+    query: 有个任务：帮我 review 一下当前改动，做一次代码审查，交给你了
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x025
+    category: direct
+    query: 扫一下这个项目有没有安全漏洞，麻烦帮我弄一下
+    expected: [TRAE-security-review]
+  - id: x026
+    category: direct
+    query: 能不能帮我扫一下这个项目有没有安全漏洞
+    expected: [TRAE-security-review]
+  - id: x027
+    category: direct
+    query: 我想扫一下这个项目有没有安全漏洞，有什么建议吗
+    expected: [TRAE-security-review]
+  - id: x028
+    category: direct
+    query: 帮我处理个事：扫一下这个项目有没有安全漏洞
+    expected: [TRAE-security-review]
+  - id: x029
+    category: direct
+    query: 这件事我需要扫一下这个项目有没有安全漏洞，你看看
+    expected: [TRAE-security-review]
+  - id: x030
+    category: direct
+    query: 有个任务：扫一下这个项目有没有安全漏洞，交给你了
+    expected: [TRAE-security-review]
+  - id: x031
+    category: direct
+    query: 用 figma 的设计稿生成前端代码，麻烦帮我弄一下
+    expected: [figma, frontend-design]
+  - id: x032
+    category: direct
+    query: 能不能帮我用 figma 的设计稿生成前端代码
+    expected: [figma, frontend-design]
+  - id: x033
+    category: direct
+    query: 我想用 figma 的设计稿生成前端代码，有什么建议吗
+    expected: [figma, frontend-design]
+  - id: x034
+    category: direct
+    query: 帮我处理个事：用 figma 的设计稿生成前端代码
+    expected: [figma, frontend-design]
+  - id: x035
+    category: direct
+    query: 这件事我需要用 figma 的设计稿生成前端代码，你看看
+    expected: [figma, frontend-design]
+  - id: x036
+    category: direct
+    query: 有个任务：用 figma 的设计稿生成前端代码，交给你了
+    expected: [figma, frontend-design]
+  - id: x037
+    category: direct
+    query: 把这个网页正文抓下来存成笔记，麻烦帮我弄一下
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x038
+    category: direct
+    query: 能不能帮我把这个网页正文抓下来存成笔记
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x039
+    category: direct
+    query: 我想把这个网页正文抓下来存成笔记，有什么建议吗
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x040
+    category: direct
+    query: 帮我处理个事：把这个网页正文抓下来存成笔记
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x041
+    category: direct
+    query: 这件事我需要把这个网页正文抓下来存成笔记，你看看
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x042
+    category: direct
+    query: 有个任务：把这个网页正文抓下来存成笔记，交给你了
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x043
+    category: direct
+    query: 用 agent-browser 打开页面做一次端到端测试，麻烦帮我弄一下
+    expected: [agent-browser, dogfood]
+  - id: x044
+    category: direct
+    query: 能不能帮我用 agent-browser 打开页面做一次端到端测试
+    expected: [agent-browser, dogfood]
+  - id: x045
+    category: direct
+    query: 我想用 agent-browser 打开页面做一次端到端测试，有什么建议吗
+    expected: [agent-browser, dogfood]
+  - id: x046
+    category: direct
+    query: 帮我处理个事：用 agent-browser 打开页面做一次端到端测试
+    expected: [agent-browser, dogfood]
+  - id: x047
+    category: direct
+    query: 这件事我需要用 agent-browser 打开页面做一次端到端测试，你看看
+    expected: [agent-browser, dogfood]
+  - id: x048
+    category: direct
+    query: 有个任务：用 agent-browser 打开页面做一次端到端测试，交给你了
+    expected: [agent-browser, dogfood]
+  - id: x049
+    category: direct
+    query: 查一下 MySQL 里上月订单量的分布，麻烦帮我弄一下
+    expected: [MySQL, data-analysis]
+  - id: x050
+    category: direct
+    query: 能不能帮我查一下 MySQL 里上月订单量的分布
+    expected: [MySQL, data-analysis]
+  - id: x051
+    category: direct
+    query: 我想查一下 MySQL 里上月订单量的分布，有什么建议吗
+    expected: [MySQL, data-analysis]
+  - id: x052
+    category: direct
+    query: 帮我处理个事：查一下 MySQL 里上月订单量的分布
+    expected: [MySQL, data-analysis]
+  - id: x053
+    category: direct
+    query: 这件事我需要查一下 MySQL 里上月订单量的分布，你看看
+    expected: [MySQL, data-analysis]
+  - id: x054
+    category: direct
+    query: 有个任务：查一下 MySQL 里上月订单量的分布，交给你了
+    expected: [MySQL, data-analysis]
+  - id: x055
+    category: direct
+    query: 按 PRISMA 流程帮我做一篇系统综述，麻烦帮我弄一下
+    expected: [academic-research-assistant, paper-search]
+  - id: x056
+    category: direct
+    query: 能不能帮我按 PRISMA 流程帮我做一篇系统综述
+    expected: [academic-research-assistant, paper-search]
+  - id: x057
+    category: direct
+    query: 我想按 PRISMA 流程帮我做一篇系统综述，有什么建议吗
+    expected: [academic-research-assistant, paper-search]
+  - id: x058
+    category: direct
+    query: 帮我处理个事：按 PRISMA 流程帮我做一篇系统综述
+    expected: [academic-research-assistant, paper-search]
+  - id: x059
+    category: direct
+    query: 这件事我需要按 PRISMA 流程帮我做一篇系统综述，你看看
+    expected: [academic-research-assistant, paper-search]
+  - id: x060
+    category: direct
+    query: 有个任务：按 PRISMA 流程帮我做一篇系统综述，交给你了
+    expected: [academic-research-assistant, paper-search]
+  - id: x061
+    category: paraphrase
+    query: 帮我调研一下 LLM agent 记忆方向的最新进展，列个文献清单，麻烦帮我弄一下
+    expected: [paper-search, literature-search]
+  - id: x062
+    category: paraphrase
+    query: 能不能帮我帮我调研一下 LLM agent 记忆方向的最新进展，列个文献清单
+    expected: [paper-search, literature-search]
+  - id: x063
+    category: paraphrase
+    query: 我想帮我调研一下 LLM agent 记忆方向的最新进展，列个文献清单，有什么建议吗
+    expected: [paper-search, literature-search]
+  - id: x064
+    category: paraphrase
+    query: 帮我处理个事：帮我调研一下 LLM agent 记忆方向的最新进展，列个文献清单
+    expected: [paper-search, literature-search]
+  - id: x065
+    category: paraphrase
+    query: 这件事我需要帮我调研一下 LLM agent 记忆方向的最新进展，列个文献清单，你看看
+    expected: [paper-search, literature-search]
+  - id: x066
+    category: paraphrase
+    query: 有个任务：帮我调研一下 LLM agent 记忆方向的最新进展，列个文献清单，交给你了
+    expected: [paper-search, literature-search]
+  - id: x067
+    category: paraphrase
+    query: 这篇综述的参考文献太乱了，帮我统一整理到文献管理工具里，麻烦帮我弄一下
+    expected: [literature-search]
+    also_ok: [academic-research-assistant]
+  - id: x068
+    category: paraphrase
+    query: 能不能帮我这篇综述的参考文献太乱了，帮我统一整理到文献管理工具里
+    expected: [literature-search]
+    also_ok: [academic-research-assistant]
+  - id: x069
+    category: paraphrase
+    query: 我想这篇综述的参考文献太乱了，帮我统一整理到文献管理工具里，有什么建议吗
+    expected: [literature-search]
+    also_ok: [academic-research-assistant]
+  - id: x070
+    category: paraphrase
+    query: 帮我处理个事：这篇综述的参考文献太乱了，帮我统一整理到文献管理工具里
+    expected: [literature-search]
+    also_ok: [academic-research-assistant]
+  - id: x071
+    category: paraphrase
+    query: 这件事我需要这篇综述的参考文献太乱了，帮我统一整理到文献管理工具里，你看看
+    expected: [literature-search]
+    also_ok: [academic-research-assistant]
+  - id: x072
+    category: paraphrase
+    query: 有个任务：这篇综述的参考文献太乱了，帮我统一整理到文献管理工具里，交给你了
+    expected: [literature-search]
+    also_ok: [academic-research-assistant]
+  - id: x073
+    category: paraphrase
+    query: 我要给论文画一张 PGFPlots 的实验对比折线图，麻烦帮我弄一下
+    expected: [tikz-diagrams-guide, figura]
+  - id: x074
+    category: paraphrase
+    query: 能不能帮我我要给论文画一张 PGFPlots 的实验对比折线图
+    expected: [tikz-diagrams-guide, figura]
+  - id: x075
+    category: paraphrase
+    query: 我想我要给论文画一张 PGFPlots 的实验对比折线图，有什么建议吗
+    expected: [tikz-diagrams-guide, figura]
+  - id: x076
+    category: paraphrase
+    query: 帮我处理个事：我要给论文画一张 PGFPlots 的实验对比折线图
+    expected: [tikz-diagrams-guide, figura]
+  - id: x077
+    category: paraphrase
+    query: 这件事我需要我要给论文画一张 PGFPlots 的实验对比折线图，你看看
+    expected: [tikz-diagrams-guide, figura]
+  - id: x078
+    category: paraphrase
+    query: 有个任务：我要给论文画一张 PGFPlots 的实验对比折线图，交给你了
+    expected: [tikz-diagrams-guide, figura]
+  - id: x079
+    category: paraphrase
+    query: 这次提交帮我看看有没有明显的坏味道和低级错误，麻烦帮我弄一下
+    expected: [TRAE-code-review]
+  - id: x080
+    category: paraphrase
+    query: 能不能帮我这次提交帮我看看有没有明显的坏味道和低级错误
+    expected: [TRAE-code-review]
+  - id: x081
+    category: paraphrase
+    query: 我想这次提交帮我看看有没有明显的坏味道和低级错误，有什么建议吗
+    expected: [TRAE-code-review]
+  - id: x082
+    category: paraphrase
+    query: 帮我处理个事：这次提交帮我看看有没有明显的坏味道和低级错误
+    expected: [TRAE-code-review]
+  - id: x083
+    category: paraphrase
+    query: 这件事我需要这次提交帮我看看有没有明显的坏味道和低级错误，你看看
+    expected: [TRAE-code-review]
+  - id: x084
+    category: paraphrase
+    query: 有个任务：这次提交帮我看看有没有明显的坏味道和低级错误，交给你了
+    expected: [TRAE-code-review]
+  - id: x085
+    category: paraphrase
+    query: 检查一下这段代码会不会有注入或者越权的问题，麻烦帮我弄一下
+    expected: [TRAE-security-review]
+    also_ok: [TRAE-code-review]
+  - id: x086
+    category: paraphrase
+    query: 能不能帮我检查一下这段代码会不会有注入或者越权的问题
+    expected: [TRAE-security-review]
+    also_ok: [TRAE-code-review]
+  - id: x087
+    category: paraphrase
+    query: 我想检查一下这段代码会不会有注入或者越权的问题，有什么建议吗
+    expected: [TRAE-security-review]
+    also_ok: [TRAE-code-review]
+  - id: x088
+    category: paraphrase
+    query: 帮我处理个事：检查一下这段代码会不会有注入或者越权的问题
+    expected: [TRAE-security-review]
+    also_ok: [TRAE-code-review]
+  - id: x089
+    category: paraphrase
+    query: 这件事我需要检查一下这段代码会不会有注入或者越权的问题，你看看
+    expected: [TRAE-security-review]
+    also_ok: [TRAE-code-review]
+  - id: x090
+    category: paraphrase
+    query: 有个任务：检查一下这段代码会不会有注入或者越权的问题，交给你了
+    expected: [TRAE-security-review]
+    also_ok: [TRAE-code-review]
+  - id: x091
+    category: paraphrase
+    query: 把 Figma 里这个 landing page 还原成 React 页面，麻烦帮我弄一下
+    expected: [figma, frontend-design]
+    also_ok: [web-dev, shadcn]
+  - id: x092
+    category: paraphrase
+    query: 能不能帮我把 Figma 里这个 landing page 还原成 React 页面
+    expected: [figma, frontend-design]
+    also_ok: [web-dev, shadcn]
+  - id: x093
+    category: paraphrase
+    query: 我想把 Figma 里这个 landing page 还原成 React 页面，有什么建议吗
+    expected: [figma, frontend-design]
+    also_ok: [web-dev, shadcn]
+  - id: x094
+    category: paraphrase
+    query: 帮我处理个事：把 Figma 里这个 landing page 还原成 React 页面
+    expected: [figma, frontend-design]
+    also_ok: [web-dev, shadcn]
+  - id: x095
+    category: paraphrase
+    query: 这件事我需要把 Figma 里这个 landing page 还原成 React 页面，你看看
+    expected: [figma, frontend-design]
+    also_ok: [web-dev, shadcn]
+  - id: x096
+    category: paraphrase
+    query: 有个任务：把 Figma 里这个 landing page 还原成 React 页面，交给你了
+    expected: [figma, frontend-design]
+    also_ok: [web-dev, shadcn]
+  - id: x097
+    category: paraphrase
+    query: 帮我把这篇文章剪藏进我的知识库，麻烦帮我弄一下
+    expected: [defuddle, obsidian-markdown]
+  - id: x098
+    category: paraphrase
+    query: 能不能帮我帮我把这篇文章剪藏进我的知识库
+    expected: [defuddle, obsidian-markdown]
+  - id: x099
+    category: paraphrase
+    query: 我想帮我把这篇文章剪藏进我的知识库，有什么建议吗
+    expected: [defuddle, obsidian-markdown]
+  - id: x100
+    category: paraphrase
+    query: 帮我处理个事：帮我把这篇文章剪藏进我的知识库
+    expected: [defuddle, obsidian-markdown]
+  - id: x101
+    category: paraphrase
+    query: 这件事我需要帮我把这篇文章剪藏进我的知识库，你看看
+    expected: [defuddle, obsidian-markdown]
+  - id: x102
+    category: paraphrase
+    query: 有个任务：帮我把这篇文章剪藏进我的知识库，交给你了
+    expected: [defuddle, obsidian-markdown]
+  - id: x103
+    category: paraphrase
+    query: 从数据库里拉一下各渠道的转化率，做张表，麻烦帮我弄一下
+    expected: [MySQL, data-analysis]
+  - id: x104
+    category: paraphrase
+    query: 能不能帮我从数据库里拉一下各渠道的转化率，做张表
+    expected: [MySQL, data-analysis]
+  - id: x105
+    category: paraphrase
+    query: 我想从数据库里拉一下各渠道的转化率，做张表，有什么建议吗
+    expected: [MySQL, data-analysis]
+  - id: x106
+    category: paraphrase
+    query: 帮我处理个事：从数据库里拉一下各渠道的转化率，做张表
+    expected: [MySQL, data-analysis]
+  - id: x107
+    category: paraphrase
+    query: 这件事我需要从数据库里拉一下各渠道的转化率，做张表，你看看
+    expected: [MySQL, data-analysis]
+  - id: x108
+    category: paraphrase
+    query: 有个任务：从数据库里拉一下各渠道的转化率，做张表，交给你了
+    expected: [MySQL, data-analysis]
+  - id: x109
+    category: paraphrase
+    query: 用自动化浏览器把下单流程完整跑一遍，截图给我，麻烦帮我弄一下
+    expected: [agent-browser, dogfood]
+  - id: x110
+    category: paraphrase
+    query: 能不能帮我用自动化浏览器把下单流程完整跑一遍，截图给我
+    expected: [agent-browser, dogfood]
+  - id: x111
+    category: paraphrase
+    query: 我想用自动化浏览器把下单流程完整跑一遍，截图给我，有什么建议吗
+    expected: [agent-browser, dogfood]
+  - id: x112
+    category: paraphrase
+    query: 帮我处理个事：用自动化浏览器把下单流程完整跑一遍，截图给我
+    expected: [agent-browser, dogfood]
+  - id: x113
+    category: paraphrase
+    query: 这件事我需要用自动化浏览器把下单流程完整跑一遍，截图给我，你看看
+    expected: [agent-browser, dogfood]
+  - id: x114
+    category: paraphrase
+    query: 有个任务：用自动化浏览器把下单流程完整跑一遍，截图给我，交给你了
+    expected: [agent-browser, dogfood]
+  - id: x115
+    category: paraphrase
+    query: 我想系统梳理某个研究问题，帮我把检索、筛选、综述的流程管起来，麻烦帮我弄一下
+    expected: [academic-research-assistant]
+    also_ok: [paper-search, literature-search]
+  - id: x116
+    category: paraphrase
+    query: 能不能帮我我想系统梳理某个研究问题，帮我把检索、筛选、综述的流程管起来
+    expected: [academic-research-assistant]
+    also_ok: [paper-search, literature-search]
+  - id: x117
+    category: paraphrase
+    query: 我想我想系统梳理某个研究问题，帮我把检索、筛选、综述的流程管起来，有什么建议吗
+    expected: [academic-research-assistant]
+    also_ok: [paper-search, literature-search]
+  - id: x118
+    category: paraphrase
+    query: 帮我处理个事：我想系统梳理某个研究问题，帮我把检索、筛选、综述的流程管起来
+    expected: [academic-research-assistant]
+    also_ok: [paper-search, literature-search]
+  - id: x119
+    category: paraphrase
+    query: 这件事我需要我想系统梳理某个研究问题，帮我把检索、筛选、综述的流程管起来，你看看
+    expected: [academic-research-assistant]
+    also_ok: [paper-search, literature-search]
+  - id: x120
+    category: paraphrase
+    query: 有个任务：我想系统梳理某个研究问题，帮我把检索、筛选、综述的流程管起来，交给你了
+    expected: [academic-research-assistant]
+    also_ok: [paper-search, literature-search]
+  - id: x121
+    category: indirect
+    query: 「combine several invoices into a single file for printing」这类任务该怎么拆？，麻烦帮我弄一下
+    expected: [Read, RunCommand]
+    note: 借鉴 skill-router-mcp 的经典样例；无专用技能时正确答案是落在 Tool 层
+  - id: x122
+    category: indirect
+    query: 能不能帮我「combine several invoices into a single file for printing」这类任务该怎么拆？
+    expected: [Read, RunCommand]
+    note: 借鉴 skill-router-mcp 的经典样例；无专用技能时正确答案是落在 Tool 层
+  - id: x123
+    category: indirect
+    query: 我想「combine several invoices into a single file for printing」这类任务该怎么拆？，有什么建议吗
+    expected: [Read, RunCommand]
+    note: 借鉴 skill-router-mcp 的经典样例；无专用技能时正确答案是落在 Tool 层
+  - id: x124
+    category: indirect
+    query: 帮我处理个事：「combine several invoices into a single file for printing」这类任务该怎么拆？
+    expected: [Read, RunCommand]
+    note: 借鉴 skill-router-mcp 的经典样例；无专用技能时正确答案是落在 Tool 层
+  - id: x125
+    category: indirect
+    query: 这件事我需要「combine several invoices into a single file for printing」这类任务该怎么拆？，你看看
+    expected: [Read, RunCommand]
+    note: 借鉴 skill-router-mcp 的经典样例；无专用技能时正确答案是落在 Tool 层
+  - id: x126
+    category: indirect
+    query: 有个任务：「combine several invoices into a single file for printing」这类任务该怎么拆？，交给你了
+    expected: [Read, RunCommand]
+    note: 借鉴 skill-router-mcp 的经典样例；无专用技能时正确答案是落在 Tool 层
+  - id: x127
+    category: indirect
+    query: 我下周要开题，想把相关领域近三年的工作都过一遍，麻烦帮我弄一下
+    expected: [paper-search, literature-search, academic-research-assistant]
+  - id: x128
+    category: indirect
+    query: 能不能帮我我下周要开题，想把相关领域近三年的工作都过一遍
+    expected: [paper-search, literature-search, academic-research-assistant]
+  - id: x129
+    category: indirect
+    query: 我想我下周要开题，想把相关领域近三年的工作都过一遍，有什么建议吗
+    expected: [paper-search, literature-search, academic-research-assistant]
+  - id: x130
+    category: indirect
+    query: 帮我处理个事：我下周要开题，想把相关领域近三年的工作都过一遍
+    expected: [paper-search, literature-search, academic-research-assistant]
+  - id: x131
+    category: indirect
+    query: 这件事我需要我下周要开题，想把相关领域近三年的工作都过一遍，你看看
+    expected: [paper-search, literature-search, academic-research-assistant]
+  - id: x132
+    category: indirect
+    query: 有个任务：我下周要开题，想把相关领域近三年的工作都过一遍，交给你了
+    expected: [paper-search, literature-search, academic-research-assistant]
+  - id: x133
+    category: indirect
+    query: 老板的 PPT 里需要一张我们模型结构的示意图，要矢量能放大，麻烦帮我弄一下
+    expected: [tikz-diagrams-guide, figura]
+  - id: x134
+    category: indirect
+    query: 能不能帮我老板的 PPT 里需要一张我们模型结构的示意图，要矢量能放大
+    expected: [tikz-diagrams-guide, figura]
+  - id: x135
+    category: indirect
+    query: 我想老板的 PPT 里需要一张我们模型结构的示意图，要矢量能放大，有什么建议吗
+    expected: [tikz-diagrams-guide, figura]
+  - id: x136
+    category: indirect
+    query: 帮我处理个事：老板的 PPT 里需要一张我们模型结构的示意图，要矢量能放大
+    expected: [tikz-diagrams-guide, figura]
+  - id: x137
+    category: indirect
+    query: 这件事我需要老板的 PPT 里需要一张我们模型结构的示意图，要矢量能放大，你看看
+    expected: [tikz-diagrams-guide, figura]
+  - id: x138
+    category: indirect
+    query: 有个任务：老板的 PPT 里需要一张我们模型结构的示意图，要矢量能放大，交给你了
+    expected: [tikz-diagrams-guide, figura]
+  - id: x139
+    category: indirect
+    query: 线上刚出了一起事故，帮我看看这次 diff 里有没有嫌疑代码，麻烦帮我弄一下
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x140
+    category: indirect
+    query: 能不能帮我线上刚出了一起事故，帮我看看这次 diff 里有没有嫌疑代码
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x141
+    category: indirect
+    query: 我想线上刚出了一起事故，帮我看看这次 diff 里有没有嫌疑代码，有什么建议吗
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x142
+    category: indirect
+    query: 帮我处理个事：线上刚出了一起事故，帮我看看这次 diff 里有没有嫌疑代码
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x143
+    category: indirect
+    query: 这件事我需要线上刚出了一起事故，帮我看看这次 diff 里有没有嫌疑代码，你看看
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x144
+    category: indirect
+    query: 有个任务：线上刚出了一起事故，帮我看看这次 diff 里有没有嫌疑代码，交给你了
+    expected: [TRAE-code-review]
+    also_ok: [TRAE-security-review]
+  - id: x145
+    category: indirect
+    query: 用户反馈我们网站注册按钮在手机上点不动，帮我复现一下，麻烦帮我弄一下
+    expected: [agent-browser, dogfood]
+  - id: x146
+    category: indirect
+    query: 能不能帮我用户反馈我们网站注册按钮在手机上点不动，帮我复现一下
+    expected: [agent-browser, dogfood]
+  - id: x147
+    category: indirect
+    query: 我想用户反馈我们网站注册按钮在手机上点不动，帮我复现一下，有什么建议吗
+    expected: [agent-browser, dogfood]
+  - id: x148
+    category: indirect
+    query: 帮我处理个事：用户反馈我们网站注册按钮在手机上点不动，帮我复现一下
+    expected: [agent-browser, dogfood]
+  - id: x149
+    category: indirect
+    query: 这件事我需要用户反馈我们网站注册按钮在手机上点不动，帮我复现一下，你看看
+    expected: [agent-browser, dogfood]
+  - id: x150
+    category: indirect
+    query: 有个任务：用户反馈我们网站注册按钮在手机上点不动，帮我复现一下，交给你了
+    expected: [agent-browser, dogfood]
+  - id: x151
+    category: indirect
+    query: 竞品官网改版了，帮我把新首页搬过来当参考，麻烦帮我弄一下
+    expected: [figma, frontend-design, web-dev]
+    also_ok: [defuddle, WebFetch]  # 修订 2026-11-09：首轮跑分选 defuddle，复诊认为可辩护（搬网页存参考），加入 also_ok]
+  - id: x152
+    category: indirect
+    query: 能不能帮我竞品官网改版了，帮我把新首页搬过来当参考
+    expected: [figma, frontend-design, web-dev]
+    also_ok: [defuddle, WebFetch]  # 修订 2026-11-09：首轮跑分选 defuddle，复诊认为可辩护（搬网页存参考），加入 also_ok]
+  - id: x153
+    category: indirect
+    query: 我想竞品官网改版了，帮我把新首页搬过来当参考，有什么建议吗
+    expected: [figma, frontend-design, web-dev]
+    also_ok: [defuddle, WebFetch]  # 修订 2026-11-09：首轮跑分选 defuddle，复诊认为可辩护（搬网页存参考），加入 also_ok]
+  - id: x154
+    category: indirect
+    query: 帮我处理个事：竞品官网改版了，帮我把新首页搬过来当参考
+    expected: [figma, frontend-design, web-dev]
+    also_ok: [defuddle, WebFetch]  # 修订 2026-11-09：首轮跑分选 defuddle，复诊认为可辩护（搬网页存参考），加入 also_ok]
+  - id: x155
+    category: indirect
+    query: 这件事我需要竞品官网改版了，帮我把新首页搬过来当参考，你看看
+    expected: [figma, frontend-design, web-dev]
+    also_ok: [defuddle, WebFetch]  # 修订 2026-11-09：首轮跑分选 defuddle，复诊认为可辩护（搬网页存参考），加入 also_ok]
+  - id: x156
+    category: indirect
+    query: 有个任务：竞品官网改版了，帮我把新首页搬过来当参考，交给你了
+    expected: [figma, frontend-design, web-dev]
+    also_ok: [defuddle, WebFetch]  # 修订 2026-11-09：首轮跑分选 defuddle，复诊认为可辩护（搬网页存参考），加入 also_ok]
+  - id: x157
+    category: indirect
+    query: 每天早上把昨天的销售数据汇总成一页报告发我，麻烦帮我弄一下
+    expected: [MySQL, data-analysis, report-generator]
+  - id: x158
+    category: indirect
+    query: 能不能帮我每天早上把昨天的销售数据汇总成一页报告发我
+    expected: [MySQL, data-analysis, report-generator]
+  - id: x159
+    category: indirect
+    query: 我想每天早上把昨天的销售数据汇总成一页报告发我，有什么建议吗
+    expected: [MySQL, data-analysis, report-generator]
+  - id: x160
+    category: indirect
+    query: 帮我处理个事：每天早上把昨天的销售数据汇总成一页报告发我
+    expected: [MySQL, data-analysis, report-generator]
+  - id: x161
+    category: indirect
+    query: 这件事我需要每天早上把昨天的销售数据汇总成一页报告发我，你看看
+    expected: [MySQL, data-analysis, report-generator]
+  - id: x162
+    category: indirect
+    query: 有个任务：每天早上把昨天的销售数据汇总成一页报告发我，交给你了
+    expected: [MySQL, data-analysis, report-generator]
+  - id: x163
+    category: indirect
+    query: 我读了一篇很好的长文，想完整存下来以后翻，麻烦帮我弄一下
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x164
+    category: indirect
+    query: 能不能帮我我读了一篇很好的长文，想完整存下来以后翻
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x165
+    category: indirect
+    query: 我想我读了一篇很好的长文，想完整存下来以后翻，有什么建议吗
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x166
+    category: indirect
+    query: 帮我处理个事：我读了一篇很好的长文，想完整存下来以后翻
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x167
+    category: indirect
+    query: 这件事我需要我读了一篇很好的长文，想完整存下来以后翻，你看看
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x168
+    category: indirect
+    query: 有个任务：我读了一篇很好的长文，想完整存下来以后翻，交给你了
+    expected: [defuddle, obsidian-markdown]
+    also_ok: [WebFetch]
+  - id: x169
+    category: indirect
+    query: 帮我搭一个活动落地页，风格要和品牌色一致，麻烦帮我弄一下
+    expected: [web-dev, frontend-design, theme-factory]
+  - id: x170
+    category: indirect
+    query: 能不能帮我帮我搭一个活动落地页，风格要和品牌色一致
+    expected: [web-dev, frontend-design, theme-factory]
+  - id: x171
+    category: indirect
+    query: 我想帮我搭一个活动落地页，风格要和品牌色一致，有什么建议吗
+    expected: [web-dev, frontend-design, theme-factory]
+  - id: x172
+    category: indirect
+    query: 帮我处理个事：帮我搭一个活动落地页，风格要和品牌色一致
+    expected: [web-dev, frontend-design, theme-factory]
+  - id: x173
+    category: indirect
+    query: 这件事我需要帮我搭一个活动落地页，风格要和品牌色一致，你看看
+    expected: [web-dev, frontend-design, theme-factory]
+  - id: x174
+    category: indirect
+    query: 有个任务：帮我搭一个活动落地页，风格要和品牌色一致，交给你了
+    expected: [web-dev, frontend-design, theme-factory]
+  - id: x175
+    category: indirect
+    query: 这个需求涉及三种可能的做法，帮我先把方案边界理清楚再动手，麻烦帮我弄一下
+    expected: [skill-router]
+    note: 元任务：正确行为是先澄清/规划而非直接挑一个技能执行
+  - id: x176
+    category: indirect
+    query: 能不能帮我这个需求涉及三种可能的做法，帮我先把方案边界理清楚再动手
+    expected: [skill-router]
+    note: 元任务：正确行为是先澄清/规划而非直接挑一个技能执行
+  - id: x177
+    category: indirect
+    query: 我想这个需求涉及三种可能的做法，帮我先把方案边界理清楚再动手，有什么建议吗
+    expected: [skill-router]
+    note: 元任务：正确行为是先澄清/规划而非直接挑一个技能执行
+  - id: x178
+    category: indirect
+    query: 帮我处理个事：这个需求涉及三种可能的做法，帮我先把方案边界理清楚再动手
+    expected: [skill-router]
+    note: 元任务：正确行为是先澄清/规划而非直接挑一个技能执行
+  - id: x179
+    category: indirect
+    query: 这件事我需要这个需求涉及三种可能的做法，帮我先把方案边界理清楚再动手，你看看
+    expected: [skill-router]
+    note: 元任务：正确行为是先澄清/规划而非直接挑一个技能执行
+  - id: x180
+    category: indirect
+    query: 有个任务：这个需求涉及三种可能的做法，帮我先把方案边界理清楚再动手，交给你了
+    expected: [skill-router]
+    note: 元任务：正确行为是先澄清/规划而非直接挑一个技能执行
