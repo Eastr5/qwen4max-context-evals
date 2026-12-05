@@ -39,7 +39,7 @@ Qwen4-Max-Preview 长上下文评测：历史从 1.6 万 token 加到 90 万 tok
 
 `evals/fake_memory.py` 造模拟历史会话记录，带时间戳的摘要、工具日志、记忆条目，也能插一条过时公告。`evals/fake_capabilities.py` 造干扰工具，能按目标 token 数自动生成到几万条。两个都固定种子，同一参数每次产出一致，生成结果缓存在 `evals/cache/`。
 
-`evals/run_eval.py` 是跑分脚本，纯标准库，支持按长度档、历史形态、思考开关、陷阱类型组合。`run_eval_v3_baseline.py` 是 v3 原版，留档用。二期的题目和脚本是 `golden_conflict.yaml`、`expand_cases.py`、`run_conflict.py`。
+`evals/run_eval.py` 是跑分脚本，纯标准库，支持按长度档、历史形态、思考开关、陷阱类型组合。`run_eval_v3_baseline.py` 是 v3 原版，留档用。`analyze_thinking_tokens.py` 统计开启思考时，答对和听信公告的请求各用了多少输出 token。二期的题目和脚本是 `golden_conflict.yaml`、`expand_cases.py`、`run_conflict.py`。
 
 `results/` 存每次运行的 JSONL，一行一次请求，含配置、请求指纹、原始输出、耗时、token 用量。`submissions/execution_data.zip` 是提交给评测活动的执行数据包。
 
