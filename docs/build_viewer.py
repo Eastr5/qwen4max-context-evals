@@ -245,6 +245,52 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </div>
 
+  <h2>生产级上下文治理：5 环节参数与故障排查映射</h2>
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th>请求环节</th>
+          <th>关键参数 / 机制</th>
+          <th>本仓库实测依据</th>
+          <th>生产治理与兼容兜底</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 请求组装</strong></td>
+          <td class="mono">messages / tools 顺序、tool_choice.allowed_tools</td>
+          <td>900K 干净前缀缓存 96.2%，中段改动即击穿</td>
+          <td>全量清单置顶不动；底模不支持 <code>allowed_tools</code> 时在末尾提示子集 + 执行层硬校验</td>
+        </tr>
+        <tr>
+          <td><strong>2. Prefill 缓存</strong></td>
+          <td class="mono">隐式前缀哈希、prompt_cache_key、cache_control、cachedContent</td>
+          <td>900K 中段插 74 字公告使 <code>cached_tokens</code> 降至 67.2%</td>
+          <td>主流引擎靠逐字前缀一致而非 ID；禁止改写历史中段，多机集群按租户/角色传分流 Key</td>
+        </tr>
+        <tr>
+          <td><strong>3. Decode 解码</strong></td>
+          <td class="mono">enable_thinking、reasoning_effort、strict enum</td>
+          <td>开思考输出放大 51–61×、延迟 3.4–6.5×，冲突下反降 10–12pt</td>
+          <td>短输出路由默认关思考；底模支持受限解码时用 <code>strict</code> Schema <code>enum</code> 锁死合法工具名</td>
+        </tr>
+        <tr>
+          <td><strong>4. 流式传输</strong></td>
+          <td class="mono">stream: true、stream_options.include_usage</td>
+          <td>耗时与缓存归因依赖末尾 <code>usage.cached_tokens</code></td>
+          <td>流式透传思考/正文碎片；网关强制注入 <code>include_usage: true</code> 防止丢失成本与缓存监控</td>
+        </tr>
+        <tr>
+          <td><strong>5. 执行层护栏</strong></td>
+          <td class="mono">guardrail.py 白名单 + 纯净重问 + HITL / RBAC</td>
+          <td><code>&lt;0.90</code> 门槛仅拦 10.2% 中计却误杀 41.4%；白名单拦 100%、0 误杀</td>
+          <td>不绑定单一厂商高阶参数，应用层保底拦虚构工具；叠加角色权限与高危确认防名单内张冠李戴</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
   <h2>逐条原始请求检索器（点击任意行展开原始输出与护栏判定）</h2>
   <div class="panel">
     <div class="filters">
