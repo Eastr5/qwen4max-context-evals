@@ -4,7 +4,7 @@ Qwen4-Max-Preview 长上下文评测：历史从 1.6 万 token 加到 90 万 tok
 
 千问 2026 年 11 月评测活动的参评作品，报告已通过官方评审。评测集、生成脚本、判分代码和逐请求原始记录都在这个仓库里。
 
-完整报告：[`docs/report.md`](docs/report.md)
+完整报告：[`docs/report.md`](docs/report.md) ｜ 交互式数据与护栏复盘看板：[`docs/viewer.html`](docs/viewer.html)（单页静态 HTML，浏览器直接打开）
 
 ## 结论
 
@@ -12,7 +12,9 @@ Qwen4-Max-Preview 长上下文评测：历史从 1.6 万 token 加到 90 万 tok
 
 **冲突才是。** 在历史里放一条 74 token 的过时公告，谎称某工具已停用，准确率从 90% 左右掉到 24% 到 37%，一半以上的题选了公告推荐的替代品。答错时置信度反而更高，0.90 到 0.95。这个效应跟历史长度无关。
 
-**思考模式在冲突下帮倒忙。** 没有冲突时开启思考大约加 3 个点；有过时公告时，准确率再降 10 到 13 个点，听信公告的比例从 57% 升到 66%。
+**思考模式在冲突下帮倒忙，且路由场景成本不划算。** 没有冲突时开启思考大约加 3 个点，但中位输出 token 放大 51 到 61 倍、P50 延迟放大 3.4 到 6.5 倍；有过时公告时，准确率再降 10 到 12 个点，听信公告的比例从 57% 升到 67%。
+
+**置信度阈值风控失效，执行层白名单护栏有效。** 冲突组中计选错时的平均自报置信度（0.916）反而高于答对时（0.862），按清单原设的 `< 0.90` 门槛仅能拦住 10.2% 的中计调用，却会误杀 41.4% 的正确请求。改用执行层注册表白名单校验（[`evals/guardrail.py`](evals/guardrail.py)），对全量离线记录回测拦住 100%（187/187）未注册虚构工具调用，干净组 758 条零误杀，单次耗时 < 0.01ms、零额外 token（同时在报告中明示了其无法拦截注册表内同域重定向的边界）。
 
 ![一条过时公告让准确率大幅下降](docs/figures/fig4_trap.svg)
 
@@ -39,15 +41,22 @@ Qwen4-Max-Preview 长上下文评测：历史从 1.6 万 token 加到 90 万 tok
 
 `evals/fake_memory.py` 造模拟历史会话记录，带时间戳的摘要、工具日志、记忆条目，也能插一条过时公告。`evals/fake_capabilities.py` 造干扰工具，能按目标 token 数自动生成到几万条。两个都固定种子，同一参数每次产出一致，生成结果缓存在 `evals/cache/`。
 
-`evals/run_eval.py` 是跑分脚本，纯标准库，支持按长度档、历史形态、思考开关、陷阱类型组合。`run_eval_v3_baseline.py` 是 v3 原版，留档用。`analyze_thinking_tokens.py` 统计开启思考时，答对和听信公告的请求各用了多少输出 token。二期的题目和脚本是 `golden_conflict.yaml`、`expand_cases.py`、`run_conflict.py`。
+`evals/run_eval.py` 是跑分脚本，纯标准库，支持按长度档、历史形态、思考开关、陷阱类型组合。`run_eval_v3_baseline.py` 是 v3 原版，留档用。`analyze_thinking_tokens.py` 统计思考输出 token，`analyze_tradeoffs.py` 汇总各档延迟、输出 token 与前缀缓存命中率，`guardrail.py` 实现注册表白名单校验并对历史记录做全量离线回测。二期的题目和脚本是 `golden_conflict.yaml`、`expand_cases.py`、`run_conflict.py`。
 
-`results/` 存每次运行的 JSONL，一行一次请求，含配置、请求指纹、原始输出、耗时、token 用量。`submissions/execution_data.zip` 是提交给评测活动的执行数据包。
+`results/` 存每次运行的 JSONL，一行一次请求，含配置、请求指纹、原始输出、耗时、token 用量与缓存命中。`submissions/execution_data.zip` 是提交给评测活动的执行数据包。
 
-`docs/` 里是报告、评测体系说明（`benchmark.md`）、Case、二期协议和相关工作，7 张图的源文件在 `docs/figures/`。
+`docs/` 里是报告、评测体系说明（`benchmark.md`）、Case、二期协议、相关工作、7 张图的源文件（`docs/figures/`）以及单页静态复盘看板（`docs/viewer.html`，由 `docs/build_viewer.py` 生成）。
 
 ## 怎么跑
 
 ```bash
+# 零 API 成本离线复现（护栏回测 / 成本与缓存分析 / 重新生成静态复盘页）
+python evals/guardrail.py
+python evals/analyze_tradeoffs.py
+python evals/analyze_thinking_tokens.py
+python docs/build_viewer.py
+
+# 重新跑模型评测（需配置 .env）
 cp .env.example .env        # 填端点和 key
 python evals/run_eval.py --filler memory --tier 900k --trap stale --thinking both --repeat 1
 ```

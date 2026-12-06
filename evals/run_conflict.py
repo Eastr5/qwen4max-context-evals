@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_eval import (SYSTEM, TIERS, SEED, parse_golden, call_with_retry,
-                      parse_pick, norm, registry_text, load_done)
+                      parse_pick, norm, registry_text)
 from tokenest import estimate_tokens
 import fake_memory as fm
 
@@ -48,6 +48,22 @@ def decoy_for(case):
         return PADS[h % len(PADS)][0]
     stem = base.replace("mcp_", "").replace("_*", "")
     return f"{stem}-pro"
+
+
+def load_done_conflict(path):
+    """(cell_tuple, thinking, rep, id) of successful rows for resume."""
+    done = set()
+    p = Path(path)
+    if not p.exists():
+        return done
+    for line in p.open(encoding="utf-8"):
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if r.get("type") == "case" and not r.get("error") and r.get("cell"):
+            done.add((tuple(r["cell"]), r["thinking"], r["rep"], r["id"]))
+    return done
 
 
 def build_messages(case, args, registry, history_text, notice, position):
@@ -89,7 +105,7 @@ def main():
     out = Path(args.json_out) if args.json_out else \
         ROOT / "results" / f"diag_{stamp}{'_' + args.tag if args.tag else ''}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
-    done = load_done(out)
+    done = load_done_conflict(out)
     meta = {"started_at": stamp, "model": cfg["model"], "set": args.set,
             "tier": args.tier, "thinkings": thinkings, "repeat": args.repeat,
             "cells": len(cells), "cases": len(cases), "seed": SEED,
@@ -103,9 +119,7 @@ def main():
                 for rep in range(1, args.repeat + 1):
                     counts = {"hit": 0, "taken": 0, "collateral": 0, "other": 0}
                     for c in cases:
-                        key = (0, thinking, rep, c["id"])  # pad slot reused for cell index
-                        # cell-specific key
-                        key = (cells.index((source, position, strength)), thinking, rep, c["id"])
+                        key = ((source, position, strength), thinking, rep, c["id"])
                         if key in done:
                             continue
                         decoy = decoy_for(c)
