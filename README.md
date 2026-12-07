@@ -4,9 +4,10 @@
 
 本项目一期为千问 2026 年 11 月评测活动参评作品（报告已通过官方评审），累计 1,701 条逐请求存档、约 3.66 亿 prompt tokens；后续补齐了护栏离线回测、延迟与前缀缓存账本及三层治理方案。
 
-- 架构与产品总纲（工程 → 污染 → 治理）：[`docs/context-governance.md`](docs/context-governance.md)
-- 完整实验报告与统计细节：[`docs/report.md`](docs/report.md)
-- 交互式评测与护栏复盘看板：[`docs/viewer.html`](docs/viewer.html)（单页静态 HTML，浏览器直接打开）
+- 单文件报告网页（可直接托管 GitHub Pages 或移入个人博客）：[`docs/index.html`](docs/index.html)
+- 交互式评测与护栏复盘看板（1,212 条逐请求检索）：[`docs/viewer.html`](docs/viewer.html)
+- 架构与产品总纲 Markdown：[`docs/context-governance.md`](docs/context-governance.md)
+- 完整实验报告 Markdown：[`docs/report.md`](docs/report.md)
 
 ## 三段式核心结论
 
@@ -51,7 +52,7 @@
 
 `results/` 存每次运行的 JSONL，一行一次请求，含配置、请求指纹、原始输出、耗时、token 用量与缓存命中。`submissions/execution_data.zip` 是提交给评测活动的执行数据包。
 
-`docs/` 里是总纲文档（`context-governance.md`）、实验报告（`report.md`）、评测体系说明（`benchmark.md`）、Case、二期协议、相关工作、7 张图的源文件（`docs/figures/`）以及单页静态复盘看板（`docs/viewer.html`，由 `docs/build_viewer.py` 生成）。
+`docs/` 里是单文件报告网页（`index.html`，由 `build_report_page.py` 内联 7 张图生成）、单页交互复盘看板（`viewer.html`，由 `build_viewer.py` 生成）、总纲文档（`context-governance.md`）、实验报告（`report.md`）、评测体系说明（`benchmark.md`）、Case、二期协议、相关工作及 7 张图源文件（`docs/figures/`）。
 
 ## 怎么跑
 
@@ -61,6 +62,7 @@ python evals/guardrail.py
 python evals/analyze_tradeoffs.py
 python evals/analyze_thinking_tokens.py
 python docs/build_viewer.py
+python docs/build_report_page.py
 
 # 重新跑模型评测（需配置 .env）
 cp .env.example .env        # 填端点和 key
