@@ -347,7 +347,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
 <div class="page">
   <h1 class="title">上下文工程、污染实证与治理框架</h1>
   <p class="subtitle">
-    本文按「上下文工程 → 污染实证 → 治理框架」的顺序展开：先梳理现代大模型带工具与长记忆时的多轮调用和缓存机制，再通过跨模型实测定位长会话里的误导性历史如何带偏工具路由，最后结合本地响应存档验证一套分层治理方案。
+    本文按「上下文工程 → 污染实证 → 治理框架」的顺序展开：先梳理现代大模型带工具与长记忆时的多轮调用和缓存机制，再通过跨模型实测定位长会话里的误导性历史如何带偏工具路由，最后提出一套覆盖接口参数、执行层护栏与记忆运营的产品与架构治理方案，并用历史响应存档完成验证。
   </p>
 
   <div class="props">
@@ -793,7 +793,79 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       分模型拆分：Qwen4-Max 组（16K+900K）<code>&lt;0.90</code> 拦 10.2% 中计、误杀 41.4% 对题，白名单拦 187/187、758 条干净 0 误杀；DeepSeek-V4.1-Flash 组（16K+256K）<code>&lt;0.90</code> 拦 28.0% 中计、误杀 55.3% 对题，白名单拦 93/93、152 条干净 0 误杀。
     </p>
 
-    <h3 id="gov-layers">5.2 三层上下文治理方案</h3>
+    <h3 id="gov-layers">5.2 产品与架构优化方案：三层上下文治理</h3>
+    <p>
+      把前面几章的实测发现落回系统设计，优化重点不在更换更贵的模型，而在把治理能力前置到 AI 应用层。下面这张改造后的请求架构图与第 01 节的标准调用形成对照，标出了接口参数约束、执行层白名单拦截、剥离历史无感重问以及高危人工确认各自接入的位置：
+    </p>
+
+    <div class="album" style="margin-bottom:20px">
+      <div class="album-stage" style="border-bottom:none">
+        <div class="album-head">
+          <div class="album-title">改造后架构：带三层上下文治理的工具路由链路</div>
+          <div class="album-sub">前端无感自救 + 高危人工确认（HITL）+ 审计回流清理</div>
+        </div>
+        <div class="seq-wrap">
+          <svg class="seq-svg" viewBox="0 0 820 348" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="gov_m_ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker>
+              <marker id="gov_m_acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--s1)"/></marker>
+              <marker id="gov_m_warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--crit)"/></marker>
+              <marker id="gov_m_good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--good)"/></marker>
+              <marker id="gov_m_mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker>
+            </defs>
+            <!-- Lifelines -->
+            <line x1="95" y1="44" x2="95" y2="334" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="305" y1="44" x2="305" y2="334" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="515" y1="44" x2="515" y2="334" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="725" y1="44" x2="725" y2="334" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <!-- Actor boxes -->
+            <rect x="23" y="8" width="144" height="32" rx="6" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.2"/>
+            <text x="95" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">用户</text>
+            <rect x="215" y="8" width="180" height="32" rx="6" fill="var(--green-bg)" stroke="var(--good)" stroke-width="1.3"/>
+            <text x="305" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">AI 应用层（三层治理）</text>
+            <rect x="435" y="8" width="160" height="32" rx="6" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.2"/>
+            <text x="515" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">大模型云端（Cache+推理）</text>
+            <rect x="645" y="8" width="160" height="32" rx="6" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.2"/>
+            <text x="725" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">业务工具 / 审计库</text>
+
+            <!-- Step 1 -->
+            <line x1="99" y1="74" x2="299" y2="74" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#gov_m_ink)"/>
+            <rect x="128" y="53" width="142" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
+            <text x="199" y="66" text-anchor="middle" font-size="12" fill="var(--text)">1. 用户发起业务请求</text>
+
+            <!-- Step 2 -->
+            <line x1="309" y1="116" x2="509" y2="116" stroke="var(--s1)" stroke-width="1.6" marker-end="url(#gov_m_acc)"/>
+            <rect x="250" y="95" width="320" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
+            <text x="410" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s1)">2. [第一层] 固定前缀 + 关思考 + include_usage (+ strict)</text>
+
+            <!-- Step 3 -->
+            <line x1="511" y1="158" x2="311" y2="158" stroke="var(--crit)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#gov_m_warn)"/>
+            <rect x="275" y="137" width="272" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
+            <text x="411" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--crit)">3. 受历史污染，返回假工具 *-pro（confidence 0.92）</text>
+
+            <!-- Step 4 (Intercept + Clean Retry) -->
+            <line x1="309" y1="202" x2="509" y2="202" stroke="var(--good)" stroke-width="1.6" marker-end="url(#gov_m_good)"/>
+            <rect x="242" y="181" width="336" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
+            <text x="410" y="194" text-anchor="middle" font-size="12" font-weight="600" fill="var(--good)">4. [第二层] 白名单 0.01ms 拦截 → 剥离脏历史纯净重问 (~4K)</text>
+
+            <!-- Step 5 -->
+            <line x1="511" y1="242" x2="311" y2="242" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#gov_m_mut)"/>
+            <rect x="288" y="221" width="246" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
+            <text x="411" y="234" text-anchor="middle" font-size="12" fill="var(--text)">5. 返回合法工具（经 RBAC 白名单校验通过）</text>
+
+            <!-- Step 6 (HITL / Execute) -->
+            <line x1="301" y1="284" x2="101" y2="284" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#gov_m_ink)"/>
+            <rect x="108" y="263" width="184" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
+            <text x="200" y="276" text-anchor="middle" font-size="12" fill="var(--text)">6a. 高危操作弹确认卡片（HITL）</text>
+
+            <!-- Step 7 (Execute + Audit) -->
+            <line x1="309" y1="322" x2="719" y2="322" stroke="var(--good)" stroke-width="1.6" marker-end="url(#gov_m_good)"/>
+            <rect x="354" y="301" width="320" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
+            <text x="514" y="314" text-anchor="middle" font-size="12" font-weight="600" fill="var(--good)">6b. [第三层] 安全执行业务接口，并将拦截记录回流清理记忆</text>
+          </svg>
+        </div>
+      </div>
+    </div>
 
     <div class="layer-stack">
       <div class="layer">
