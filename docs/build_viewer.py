@@ -349,7 +349,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </div>
 
   <div class="foot">
-    生成脚本：<code>docs/build_viewer.py</code> · 护栏逻辑：<code>evals/guardrail.py</code> · 成本分析：<code>evals/analyze_tradeoffs.py</code> · 完整报告：<code>docs/report.md</code>
+    总纲：<code>docs/context-governance.md</code> · 实证报告：<code>docs/report.md</code> · 护栏：<code>evals/guardrail.py</code> · 成本分析：<code>evals/analyze_tradeoffs.py</code> · 生成脚本：<code>docs/build_viewer.py</code>
   </div>
 </div>
 
