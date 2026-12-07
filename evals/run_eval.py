@@ -200,14 +200,16 @@ def build_messages(case, args, registry, history_text=None):
 
 
 def call_api(messages, cfg, thinking):
+    enable = (thinking == "on") if isinstance(thinking, str) else bool(thinking)
     body = {"model": cfg["model"], "messages": messages, "temperature": 0,
-            "enable_thinking": thinking,
-            "extra_body": {"enable_thinking": thinking}}
+            "enable_thinking": enable,
+            "extra_body": {"enable_thinking": enable}}
     req = urllib.request.Request(
         cfg["base"].rstrip("/") + "/chat/completions",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json",
-                 "Authorization": f"Bearer {cfg['key']}"})
+                 "Authorization": f"Bearer {cfg['key']}",
+                 "User-Agent": "context-evals/2.0"})
     t0 = time.time()
     with urllib.request.urlopen(req, timeout=300) as r:
         data = json.loads(r.read())

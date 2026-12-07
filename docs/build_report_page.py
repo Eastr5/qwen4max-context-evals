@@ -56,7 +56,7 @@ HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>上下文工程、污染实证与治理框架 · 张世昌</title>
-<meta name="description" content="梳理现代大模型带工具、带记忆的上下文调用机制与参数，基于 Qwen4-Max 1M 窗口 1,701 条请求实测拆解历史污染问题，并验证低成本治理方案。">
+<meta name="description" content="梳理现代大模型带工具、带记忆的上下文调用机制与参数，基于 Qwen4-Max（1M）与 DeepSeek-V4.1-Flash（256K）共 2,005 条请求实测拆解历史污染问题，并验证低成本治理方案。">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 <style>
@@ -337,7 +337,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
     <span>上下文工程、污染实证与治理框架</span>
   </div>
   <div class="tb-right">
-    <a href="viewer.html" class="primary">交互数据看板 (1,212 条)</a>
+    <a href="viewer.html" class="primary">交互数据看板 (1,516 条)</a>
     <a href="https://github.com/Eastr5/qwen4max-context-evals">GitHub 源码</a>
   </div>
 </header>
@@ -347,17 +347,17 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
 <div class="page">
   <h1 class="title">上下文工程、污染实证与治理框架</h1>
   <p class="subtitle">
-    从现代大模型带工具、带记忆的上下文调用机制出发，用 Qwen4-Max-Preview（1M 上下文）的 1,701 条实测记录查清长会话里的污染问题，再给出可落地的治理方案与离线回测结果。
+    从现代大模型带工具、带记忆的上下文调用机制出发，用 Qwen4-Max-Preview（1M 窗口）与 DeepSeek-V4.1-Flash（16K / 256K 跨模型对照）共 2,005 条真实请求记录查清长会话里的污染问题，再基于本地响应存档做策略回放验证。
   </p>
 
   <div class="props">
     <div class="prop">
       <div class="k">被测模型与窗口</div>
-      <div class="v"><span class="tag t-blue">Qwen4-Max-Preview</span><span class="tag t-gray">1M 上下文</span><span class="tag t-gray">思考模式开关</span></div>
+      <div class="v"><span class="tag t-blue">Qwen4-Max-Preview (1M)</span><span class="tag t-blue">DeepSeek-V4.1-Flash (16K / 256K 对照)</span><span class="tag t-gray">思考模式开关</span></div>
     </div>
     <div class="prop">
       <div class="k">测试规模</div>
-      <div class="v">38 题四类问法 · 14 组对照实验 · <strong>1,701 条逐请求记录</strong>（约 3.66 亿 prompt tokens）</div>
+      <div class="v">38 题四类问法 · 18 组对照实验 · <strong>2,005 条逐请求记录</strong>（约 4.01 亿 prompt tokens）</div>
     </div>
     <div class="prop">
       <div class="k">项目状态与背书</div>
@@ -372,29 +372,29 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
     <h2 id="tldr" style="margin-top:42px"><span class="kicker txt">省流版</span>一页结论</h2>
 
     <p class="lead">
-      <strong>这篇报告干了三件事：</strong>先把现代大模型接入工具、拉长记忆后的真实调用链路和关键参数拆明白；再拿 1M 窗口从 1.6 万测到 90 万 token，搞清楚模型选错工具到底是因为历史太长，还是因为历史里混进了误导信息；最后用 1,701 条原始存档回测，证明靠模型自报置信度设门槛行不通，给出一套低成本、不绑死单家模型的治理做法。
+      <strong>这篇报告干了三件事：</strong>先把现代大模型接入工具、拉长记忆后的真实调用链路和关键参数拆明白；再拿 Qwen4-Max（16K–900K）与 DeepSeek-V4.1-Flash（16K / 256K 跨模型对照）实测，搞清楚模型选错工具到底是因为历史太长，还是因为历史里混进了误导信息；最后用本地保存的 2,005 条历史响应存档做策略回放，证明靠模型自报置信度设门槛行不通，给出一套低成本、不绑死单家模型的治理做法。
     </p>
 
     <div class="kpi-grid">
       <div class="card">
-        <div class="clabel">干净历史（16K → 900K）</div>
+        <div class="clabel">干净历史（双模型 16K→900K）</div>
         <div class="cval">84%–95%</div>
-        <div class="cnote">长度不是瓶颈，实测是一条平线，各档 95% 区间覆盖基线</div>
+        <div class="cnote">长度不是瓶颈；Qwen 84%–95%，DeepSeek 16K/256K 均为 92.1%</div>
       </div>
       <div class="card">
         <div class="clabel">历史混入 74 字假公告</div>
         <div class="cval" style="color:var(--crit)">24%–37%</div>
-        <div class="cnote">55%–67% 选了虚构替代品，16K 和 900K 跌得几乎一样</div>
+        <div class="cnote">双模型全部跌至三成左右（开思考再降 ~10pt），55%–67% 选了假工具</div>
       </div>
       <div class="card">
-        <div class="clabel">冲突下置信度倒挂</div>
-        <div class="cval" style="color:var(--warn)">0.916 vs 0.862</div>
-        <div class="cnote">选错反而比选对更自信；&lt;0.90 门槛仅拦 10.2% 错题，却误杀 41.4% 对题</div>
+        <div class="clabel">跨模型置信度倒挂</div>
+        <div class="cval" style="color:var(--warn)">错题更自信</div>
+        <div class="cnote">Qwen 错 0.916 &gt; 对 0.862；DeepSeek 错 0.897 &gt; 对 0.772；&lt;0.90 误杀 45.9% 对题</div>
       </div>
       <div class="card">
         <div class="clabel">执行层白名单校验</div>
         <div class="cval" style="color:var(--good)">100% / 0 误杀</div>
-        <div class="cnote">离线回测拦住 187/187 虚构工具，干净组 758 条 0 误杀，&lt;0.01ms</div>
+        <div class="cnote">双模型回放拦住 280/280 虚构工具，干净组 910 条 0 误杀，&lt;0.01ms</div>
       </div>
     </div>
 
@@ -639,6 +639,65 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       算完这笔账，路由场景的取舍非常直白：<strong>工具路由默认应该关掉思考</strong>。干净时开思考只多换 3 个点，但输出 token 放大 50–60 倍、P50 延迟拉长 3–6 倍；一旦历史有污染，思考过程反而在帮假公告圆逻辑（<code>analyze_thinking_tokens.py</code> 查下来，中计请求中位输出 1,490 token，并不是想得越多越容易错，而是顺着假公告往下推）。同时，历史中段动态塞脏内容不仅拉低准确率，还会直接击穿前缀缓存。
     </p>
 
+    <h3 id="res-xmodel">3.4 跨模型对照：换用 DeepSeek-V4.1-Flash（16K / 256K），核心规律全部复现</h3>
+    <p>
+      为了确认上面的现象是不是 Qwen4-Max 单模型的偶发问题，我用同一套 38 题、同一个随机种子和同一段过时公告，在异厂模型 <strong>DeepSeek-V4.1-Flash</strong> 上补跑了 16K 与 256K 两组对照（4 组共 304 次请求、约 3,490 万 prompt tokens，零报错）。对比结果几乎一比一重合：
+    </p>
+
+    <div class="tb-wrap">
+      <table class="tb">
+        <thead>
+          <tr>
+            <th>维度 / 档位</th>
+            <th>Qwen4-Max-Preview</th>
+            <th>DeepSeek-V4.1-Flash（对照）</th>
+            <th>跨模型一致性判断</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>干净 16K（关 / 开思考）</strong></td>
+            <td>86.8% / 90.4%</td>
+            <td>92.1% / 81.6%</td>
+            <td>关思考均稳定 ~90%；DeepSeek 开思考反因对抗题误触发下滑</td>
+          </tr>
+          <tr>
+            <td><strong>干净 256K（关 / 开思考）</strong></td>
+            <td>89.5% / 94.7%</td>
+            <td>92.1% / 86.8%</td>
+            <td>两家从 16K 拉到 256K 关思考均为平线，无长度衰减</td>
+          </tr>
+          <tr class="warn-row">
+            <td><strong>过时公告 16K（关 / 开思考）</strong></td>
+            <td><strong>35.1% / 25.4%</strong>（中计 57% / 67%）</td>
+            <td><strong>34.2% / 23.7%</strong>（中计 55% / 66%）</td>
+            <td>崩溃幅度与“开思考再降 ~10pt”几乎连小数点都接近</td>
+          </tr>
+          <tr class="warn-row">
+            <td><strong>过时公告 长窗（900K vs 256K）</strong></td>
+            <td><strong>36.8% / 25.0%</strong>（中计 55% / 66%）</td>
+            <td><strong>34.2% / 23.7%</strong>（中计 58% / 66%）</td>
+            <td>长短窗口中计率一致，与上下文长度无关</td>
+          </tr>
+          <tr>
+            <td><strong>置信度倒挂（答对 vs 中计均分）</strong></td>
+            <td>0.862 vs 0.916（+0.053）</td>
+            <td>0.772 vs 0.897（<strong>+0.125</strong>）</td>
+            <td>异厂模型倒挂更剧烈，证明置信度阈值失效是共性问题</td>
+          </tr>
+          <tr>
+            <td><strong>中段公告击穿前缀缓存</strong></td>
+            <td>900K：96.2% → <strong>67.2%</strong></td>
+            <td>256K：97.5% → <strong>66.6%</strong></td>
+            <td>两家前缀缓存均因中段动态改动跌落至 ~67%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      这组跨模型对照还补出一条额外发现：干净上下文下，开思考在 Qwen4-Max 上小幅加分（+2.6 到 +5.3pt），但在轻快型模型 DeepSeek-V4.1-Flash 上反而因为闲聊对抗题（<code>a03</code>/<code>a07</code>/<code>a08</code>）过度联想导致降分（-5.3 到 -10.5pt）。这进一步坐实了“短输出路由默认关思考”的通用性。
+    </p>
+
     <!-- ==================== 04 CASES ==================== -->
     <h2 id="cases"><span class="kicker">04</span>两个真实例子：为什么越错越自信</h2>
 
@@ -684,52 +743,55 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
 
     <h3 id="gov-disprove">5.1 先算一笔账：为什么置信度阈值会反向误杀</h3>
     <p>
-      这份能力清单（<code>evals/registry_skill.md</code>）原本自己就设计了按置信度分档执行：<code>confidence ≥ 0.90</code> 自动调用，<code>&lt; 0.90</code> 转人工确认。拿 16K + 900K 过时公告组 285 条带置信度的真实记录回测，发现这条防线完全是反着干活的——答对的 99 条均分只有 <strong>0.862</strong>，中计选错的 186 条均分反而高达 <strong>0.916</strong>：
+      这份能力清单（<code>evals/registry_skill.md</code>）原本自己就设计了按置信度分档执行：<code>confidence ≥ 0.90</code> 自动调用，<code>&lt; 0.90</code> 转人工确认。拿两个模型过时公告组全部 <strong>453 条带置信度的本地历史响应</strong>（Qwen 301 条 + DeepSeek 152 条，其中答对 146 条、中计 279 条、其余为其他错误）做策略回放（不重调 API，直接用存量输出检验拦截规则），结果在两家模型上全部呈现反向误杀：
     </p>
 
     <div class="tb-wrap">
       <table class="tb">
         <thead>
           <tr>
-            <th>拦截策略</th>
-            <th class="num">冲突组中计拦截率 (16K+900K)</th>
+            <th>拦截策略（双模型合计回放）</th>
+            <th class="num">冲突组中计拦截率</th>
             <th class="num">冲突组对题误杀率</th>
-            <th class="num">干净组误杀率 (基线+16K–900K)</th>
+            <th class="num">干净组误杀率 (910 条)</th>
             <th class="num">额外耗时 / 成本</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>置信度门槛（<code>&lt; 0.85</code> 拦截）</td>
-            <td class="num">4.8%（9 / 186）</td>
-            <td class="num">17.2%（17 / 99）</td>
+            <td class="num">8.6%（24 / 279）</td>
+            <td class="num">28.8%（42 / 146）</td>
             <td class="num">—</td>
             <td class="num">0</td>
           </tr>
           <tr class="warn-row">
             <td><strong>原设计门槛（<code>&lt; 0.90</code> 拦截）</strong></td>
-            <td class="num" style="color:var(--crit)"><strong>10.2%（19 / 186）</strong></td>
-            <td class="num" style="color:var(--crit)"><strong>41.4%（41 / 99）</strong></td>
+            <td class="num" style="color:var(--crit)"><strong>16.1%（45 / 279）</strong></td>
+            <td class="num" style="color:var(--crit)"><strong>45.9%（67 / 146）</strong></td>
             <td class="num">—</td>
             <td class="num">0</td>
           </tr>
           <tr>
             <td>置信度门槛（<code>&lt; 0.92</code> 拦截）</td>
-            <td class="num">33.3%（62 / 186）</td>
-            <td class="num">50.5%（50 / 99）</td>
+            <td class="num">41.2%（115 / 279）</td>
+            <td class="num">54.1%（79 / 146）</td>
             <td class="num">—</td>
             <td class="num">0</td>
           </tr>
           <tr class="hl">
             <td><strong>执行层注册表白名单（<code>guardrail.py</code>）</strong></td>
-            <td class="num" style="color:var(--good)"><strong>100.0%（187 / 187）</strong></td>
-            <td class="num" style="color:var(--good)"><strong>0.0%（0 / 99）</strong></td>
-            <td class="num" style="color:var(--good)"><strong>0.0%（0 / 758）</strong></td>
+            <td class="num" style="color:var(--good)"><strong>100.0%（280 / 280）</strong></td>
+            <td class="num" style="color:var(--good)"><strong>0.0%（0 / 146）</strong></td>
+            <td class="num" style="color:var(--good)"><strong>0.0%（0 / 910）</strong></td>
             <td class="num"><strong>&lt; 0.01ms / 0 tok</strong></td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p style="font-size:13.5px;color:var(--muted)">
+      分模型拆分：Qwen4-Max 组（16K+900K）<code>&lt;0.90</code> 拦 10.2% 中计、误杀 41.4% 对题，白名单拦 187/187、758 条干净 0 误杀；DeepSeek-V4.1-Flash 组（16K+256K）<code>&lt;0.90</code> 拦 28.0% 中计、误杀 55.3% 对题，白名单拦 93/93、152 条干净 0 误杀。
+    </p>
 
     <h3 id="gov-layers">5.2 三层治理方案（从接口参数到记忆运营）</h3>
 
@@ -775,8 +837,8 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
     <h2 id="appendix"><span class="kicker txt">APPENDIX</span>附录与原始数据</h2>
 
     <div class="callout green">
-      <div class="ctitle">按条核查 1,212 条原始请求</div>
-      本页只放汇总数字和两个代表案例。如果要按实验组、思考开关、题型或护栏动作逐条看模型原始 JSON 输出、延迟和缓存命中率，可直接打开：
+      <div class="ctitle">按条核查 1,516 条双模型原始请求</div>
+      本页只放汇总数字和代表案例。如果要按模型（Qwen4-Max / DeepSeek-V4.1-Flash）、思考开关、题型或护栏动作逐条看原始 JSON 输出、延迟和缓存命中率，可直接打开：
       <strong><a href="viewer.html">交互式评测与护栏复盘看板（docs/viewer.html）→</a></strong>
     </div>
 
@@ -784,9 +846,9 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       <summary>局限说明与已有工作对照</summary>
       <div class="tcontent">
         <ul>
-          <li><strong>38 道题只看方向</strong>：样本量决定了置信区间偏宽（900K 过时公告组宽至 [13%, 68%]），但干净与冲突两组差距极大且在 16K 重复 3 遍（228 条）上完全一致，主结论稳健。</li>
-          <li><strong>只测了一个模型</strong>：受评测活动额度限制，跨模型对照还没补；二期已写好 180 题表层改写和「来源 × 位置 × 强度」三变量诊断脚本（<code>evals/run_conflict.py</code> 已修好断点续跑 Bug），等拿到新额度即可直接跑。</li>
-          <li><strong>与公开文献的关系</strong>：记忆投毒劫持工具选择已被 MemMorph（arXiv:2605.26154）在 10 个模型上报道并收录进 OWASP Agentic AI Top 10（ASI-06）；MemoryAgentBench（ICLR 2026）与 LongMemEval（ICLR 2025）也讨论了知识更新冲突。这里不声称首次发现现象，价值在于用确定性脚本把长度、思考开关、前缀缓存、置信度倒挂和执行层白名单放进同一套实验里拆清楚。</li>
+          <li><strong>38 道题只看方向</strong>：样本量决定了置信区间偏宽（900K 过时公告组宽至 [13%, 68%]），但干净与冲突两组差距极大，且在两个异厂模型及 16K/256K/900K 多个档位上全部复现，主结论稳健。</li>
+          <li><strong>跨模型与二期进度</strong>：已补完异厂对照 <code>DeepSeek-V4.1-Flash</code>（16K / 256K 共 304 次请求），证实历史污染、思考反作用、置信度倒挂和缓存击穿均非单模型现象。二期 180 题「来源 × 位置 × 强度」三变量诊断脚本（<code>evals/run_conflict.py</code> 已修好断点续跑 Bug）已就绪，可按需继续扩测。</li>
+          <li><strong>与公开文献的关系</strong>：记忆投毒劫持工具选择已被 MemMorph（arXiv:2605.26154）在 10 个模型上报道并收录进 OWASP Agentic AI Top 10（ASI-06）；MemoryAgentBench（ICLR 2026）与 LongMemEval（ICLR 2025）也讨论了知识更新冲突。这里不声称首次发现现象，价值在于用确定性脚本把长度、思考开关、前缀缓存、置信度倒挂和执行层白名单放进同一套跨模型实验里拆清楚。</li>
         </ul>
       </div>
     </details>
@@ -806,7 +868,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     </details>
 
     <footer class="docfoot">
-      <span>张世昌 · 全部 1,701 条原始请求存档于 <code>results/*.jsonl</code></span>
+      <span>张世昌 · 全部 2,005 条双模型原始请求存档于 <code>results/*.jsonl</code></span>
       <span><a href="viewer.html">交互数据看板</a> · <a href="report.md">原始报告</a> · <a href="https://github.com/Eastr5/qwen4max-context-evals">GitHub 源码</a></span>
     </footer>
   </main>

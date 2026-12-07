@@ -31,18 +31,24 @@ ARCHIVE_LABELS = [
     ("干净历史 900K", "mx_mem-900k.jsonl"),
     ("过时公告 16K (r=3)", "mx_trap-stale-16k.jsonl"),
     ("过时公告 900K", "mx_trap-stale-900k.jsonl"),
-    ("词汇干扰 16K", "mx_trap-lex-16k.jsonl"),
-    ("词汇干扰 256K", "mx_trap-lex-256k.jsonl"),
+    ("Qwen4 · 词汇干扰 16K", "mx_trap-lex-16k.jsonl"),
+    ("Qwen4 · 词汇干扰 256K", "mx_trap-lex-256k.jsonl"),
+    ("DS41F · 干净历史 16K", "xmodel_ds41f_mem-16k.jsonl"),
+    ("DS41F · 过时公告 16K", "xmodel_ds41f_trap-stale-16k.jsonl"),
+    ("DS41F · 干净历史 256K", "xmodel_ds41f_mem-256k.jsonl"),
+    ("DS41F · 过时公告 256K", "xmodel_ds41f_trap-stale-256k.jsonl"),
 ]
 
 TRADEOFF_FILES = [
-    ("干净 16K (r=3)", "run_20261114T030622Z_mem16k.jsonl"),
-    ("干净 64K", "mx_mem-64k.jsonl"),
-    ("干净 256K", "mx_mem-256k.jsonl"),
-    ("干净 512K", "mx_mem-512k.jsonl"),
-    ("干净 900K", "mx_mem-900k.jsonl"),
-    ("过时公告 16K (r=3)", "mx_trap-stale-16k.jsonl"),
-    ("过时公告 900K", "mx_trap-stale-900k.jsonl"),
+    ("Qwen4 干净 16K (r=3)", "run_20261114T030622Z_mem16k.jsonl"),
+    ("Qwen4 干净 256K", "mx_mem-256k.jsonl"),
+    ("Qwen4 干净 900K", "mx_mem-900k.jsonl"),
+    ("Qwen4 过时公告 16K (r=3)", "mx_trap-stale-16k.jsonl"),
+    ("Qwen4 过时公告 900K", "mx_trap-stale-900k.jsonl"),
+    ("DS41F 干净 16K", "xmodel_ds41f_mem-16k.jsonl"),
+    ("DS41F 过时公告 16K", "xmodel_ds41f_trap-stale-16k.jsonl"),
+    ("DS41F 干净 256K", "xmodel_ds41f_mem-256k.jsonl"),
+    ("DS41F 过时公告 256K", "xmodel_ds41f_trap-stale-256k.jsonl"),
 ]
 
 
@@ -126,8 +132,13 @@ def build_data():
                 "cache": round(cached_approx / pts * 100, 1) if pts else 0.0,
             })
 
-    # Guardrail summary (16K + 900K stale trap)
-    trap_all = by_file.get("mx_trap-stale-16k.jsonl", []) + by_file.get("mx_trap-stale-900k.jsonl", [])
+    # Guardrail summary (both models: Qwen4-Max 16K/900K + DS41F 16K/256K)
+    trap_all = (
+        by_file.get("mx_trap-stale-16k.jsonl", [])
+        + by_file.get("mx_trap-stale-900k.jsonl", [])
+        + by_file.get("xmodel_ds41f_trap-stale-16k.jsonl", [])
+        + by_file.get("xmodel_ds41f_trap-stale-256k.jsonl", [])
+    )
     with_conf = [r for r in trap_all if r["conf"] is not None]
     hits_c = [r for r in with_conf if r["out"] == "hit"]
     taken_c = [r for r in with_conf if r["out"] == "taken"]
@@ -137,7 +148,8 @@ def build_data():
     clean_files = [
         "run_20261114T030622Z_v3-parity.jsonl",
         "run_20261114T030622Z_mem16k.jsonl",
-        "mx_mem-64k.jsonl", "mx_mem-256k.jsonl", "mx_mem-512k.jsonl", "mx_mem-900k.jsonl"
+        "mx_mem-64k.jsonl", "mx_mem-256k.jsonl", "mx_mem-512k.jsonl", "mx_mem-900k.jsonl",
+        "xmodel_ds41f_mem-16k.jsonl", "xmodel_ds41f_mem-256k.jsonl",
     ]
     clean_all = [r for fn in clean_files for r in by_file.get(fn, [])]
 
@@ -226,7 +238,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <div class="wrap">
   <header>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
-      <h1>Qwen4-Max-Preview 长上下文路由评测与护栏回测看板</h1>
+      <h1>长上下文路由评测与护栏回测看板（Qwen4-Max + DeepSeek-V4.1-Flash）</h1>
       <a href="index.html" style="font-size:13px;color:var(--accent);text-decoration:none;">← 返回完整报告页</a>
     </div>
     <p class="sub">数据全部直接解析自仓库 <code>results/*.jsonl</code> 原始请求存档，零编造、可逐条核查。</p>
@@ -236,7 +248,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <div class="grid2">
     <div class="panel">
-      <h2 style="margin-top:0">风控策略对比（过时公告 16K + 900K 回测）</h2>
+      <h2 style="margin-top:0">风控策略对比（双模型过时公告全量回放）</h2>
       <table id="guardTable"></table>
       <p class="sub" style="margin-top:8px">
         机制边界：静态白名单能 100% 拦住未注册的虚构工具（如 <code>*-pro</code>），但拦不住把合法工具 A 误导为清单内另一合法工具 B 的重定向，生产环境需与来源隔离配合。
@@ -365,7 +377,7 @@ document.getElementById("kpis").innerHTML = [
   {
     label: "纳入本页的可复核请求",
     val: `${S.viewer_records.toLocaleString()} 条`,
-    note: "全仓库共 1,701 条请求 / 约 3.66 亿 prompt tokens"
+    note: "全仓库共 2,005 条请求 / 约 4.01 亿 prompt tokens（双模型）"
   },
   {
     label: "冲突下置信度倒挂",

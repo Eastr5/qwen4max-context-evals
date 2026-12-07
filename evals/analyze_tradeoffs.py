@@ -22,6 +22,10 @@ GROUPS = [
     ("Clean 900K (memory)", "mx_mem-900k.jsonl"),
     ("Trap-Stale 16K (r=3)", "mx_trap-stale-16k.jsonl"),
     ("Trap-Stale 900K", "mx_trap-stale-900k.jsonl"),
+    ("DS41F Clean 16K", "xmodel_ds41f_mem-16k.jsonl"),
+    ("DS41F Trap-Stale 16K", "xmodel_ds41f_trap-stale-16k.jsonl"),
+    ("DS41F Clean 256K", "xmodel_ds41f_mem-256k.jsonl"),
+    ("DS41F Trap-Stale 256K", "xmodel_ds41f_trap-stale-256k.jsonl"),
 ]
 
 
