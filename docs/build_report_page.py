@@ -56,8 +56,8 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从现代上下文工程背景到上下文污染难题测评，再到上下文治理框架建议 · 张世昌</title>
-<meta name="description" content="以 Qwen4-Max-Preview（1M 上下文）工具路由任务为实证载体，系统梳理现代 Agent 上下文工程框架与局限、16K–900K 上下文污染实测（1,701 条请求 / 3.66 亿 token），并给出三层上下文治理方案与离线回测验证。">
+<title>上下文工程、污染实证与治理框架 · 张世昌</title>
+<meta name="description" content="基于 Qwen4-Max-Preview（1M 上下文）工具路由实测：梳理现代 Agent 上下文工程框架与局限，用 16K–900K、1,701 条记录定位历史污染与置信度倒挂，并落地验证三层上下文治理框架。">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 <style>
@@ -306,9 +306,9 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
 <div class="cover" aria-hidden="true"></div>
 
 <div class="page">
-  <h1 class="title">从现代上下文工程背景到上下文污染难题测评，再到上下文治理框架建议</h1>
+  <h1 class="title">上下文工程、污染实证与治理框架</h1>
   <p class="subtitle">
-    以 Qwen4-Max-Preview（1M 上下文）工具路由任务为实证载体：先拆清现代 Agent 的调用框架与参数边界，再用 16K–900K、1,701 条逐请求记录与约 3.66 亿 token 的实测定位“误导性历史污染”及其次生危害，最后证伪常规置信度阈值并落地验证三层上下文治理方案。
+    基于 Qwen4-Max-Preview（1M 上下文）工具路由实测：拆解现代 Agent 调用框架与参数边界，用 16K–900K、1,701 条逐请求记录与约 3.66 亿 token 定位“误导性历史污染”及其次生危害，并给出经离线回测验证的三层治理方案。
   </p>
 
   <div class="props">
@@ -369,10 +369,10 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
     </div>
 
     <!-- ==================== 01 CONTEXT ENGINEERING ==================== -->
-    <h2 id="engineering"><span class="kicker">01</span>现代上下文工程背景：调用框架与常见局限</h2>
+    <h2 id="engineering"><span class="kicker">01</span>上下文工程：现代 Agent 的调用框架与局限</h2>
 
     <p>
-      早期使用大模型主要是单轮问答，优化重心是提示词工程（Prompt Engineering）。当大模型开始接入外部工具、进入多轮长会话并挂载长期记忆（Memory）后，每次送进模型的上下文变成了一组混合负载：<strong>系统指令 + 能力注册表 + 历史会话摘要 + 工具调用日志 + 当前用户提问</strong>。如何组织、缓存、约束这套输入输出链路，就是现代的<strong>上下文工程（Context Engineering）</strong>。
+      大模型接入外部工具与多轮长期记忆后，单次请求变成<strong>系统指令 + 工具清单 + 历史摘要 + 工具日志 + 当前提问</strong>的混合负载。组织、缓存并约束这条链路，即为<strong>上下文工程（Context Engineering）</strong>。
     </p>
 
     <h3 id="eng-arch">1.1 四类角色的真实边界：云端内置工具 vs 本地私有工具</h3>
@@ -460,15 +460,19 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       <figcaption>图 0 · 单次评测请求结构：能力清单置顶，中间填充不同长度的模拟历史或冲突公告，末尾放置用户任务。</figcaption>
     </figure>
 
-    <figure class="fig">
-      <div class="fig-box">__FIG2__</div>
-      <figcaption>图 2 · 四个正交实验变量与统一确定性判分尺子。</figcaption>
-    </figure>
-
-    <figure class="fig">
-      <div class="fig-box">__FIG6__</div>
-      <figcaption>图 6 · 各长度档位请求构成：在 900K 档中，能力清单仅占 0.5%，其余 99.5% 均为对话摘要、工具日志与记忆条目。</figcaption>
-    </figure>
+    <details class="toggle">
+      <summary>展开查看：实验设计矩阵（图 2）与 16K–900K 请求内容占比（图 6）</summary>
+      <div class="tcontent">
+        <figure class="fig" style="margin-top:8px">
+          <div class="fig-box">__FIG2__</div>
+          <figcaption>图 2 · 四个正交实验变量与统一确定性判分尺子。</figcaption>
+        </figure>
+        <figure class="fig" style="margin-bottom:4px">
+          <div class="fig-box">__FIG6__</div>
+          <figcaption>图 6 · 各长度档位请求构成：在 900K 档中，能力清单仅占 0.5%，其余 99.5% 均为对话摘要、工具日志与记忆条目。</figcaption>
+        </figure>
+      </div>
+    </details>
 
     <!-- ==================== 03 CONTEXT POISONING RESULTS ==================== -->
     <h2 id="poisoning"><span class="kicker">03</span>上下文污染实证：长度是平线，74 字假公告击穿模型</h2>
@@ -494,14 +498,19 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
     </ul>
 
     <figure class="fig">
-      <div class="fig-box">__FIG1__</div>
-      <figcaption>图 1 · 冲突机制：开头的权威能力清单与历史中段的过时公告直接矛盾时，模型缺乏来源优先级判断能力。</figcaption>
-    </figure>
-
-    <figure class="fig">
       <div class="fig-box">__FIG4__</div>
       <figcaption>图 4 · 混入一条 74 token 过时公告后，16K 与 900K 档位准确率均从 ~90% 跌至 24%–37%。</figcaption>
     </figure>
+
+    <details class="toggle">
+      <summary>展开查看：两处信息源冲突机制示意图（图 1）</summary>
+      <div class="tcontent">
+        <figure class="fig" style="margin:8px 0 4px">
+          <div class="fig-box">__FIG1__</div>
+          <figcaption>图 1 · 冲突机制：开头的权威能力清单与历史中段的过时公告直接矛盾时，模型缺乏来源优先级判断能力。</figcaption>
+        </figure>
+      </div>
+    </details>
 
     <h3 id="res-side-effects">3.3 三个次生危害：思考帮倒忙、延迟与成本倒挂、前缀缓存击穿</h3>
     <p>
@@ -535,28 +544,12 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
             <td class="num">97.6% / 97.1%</td>
           </tr>
           <tr>
-            <td>干净 64K</td>
-            <td>关 / 开</td>
-            <td class="num">89.5% / 92.1%</td>
-            <td class="num">2.5 / 9.6 vs 12.2 / 37.2</td>
-            <td class="num">17 vs 860（51×）</td>
-            <td class="num">99.7% / 95.8%</td>
-          </tr>
-          <tr>
             <td>干净 256K</td>
             <td>关 / 开</td>
             <td class="num">89.5% / 94.7%</td>
             <td class="num">5.4 / 21.5 vs 18.1 / 50.8</td>
             <td class="num">17 vs 996（59×）</td>
             <td class="num">96.0% / 96.0%</td>
-          </tr>
-          <tr>
-            <td>干净 512K</td>
-            <td>关 / 开</td>
-            <td class="num">89.5% / 86.8%</td>
-            <td class="num">17.7 / 59.0 vs 45.3 / 68.8</td>
-            <td class="num">17 vs 806（47×）</td>
-            <td class="num">94.6% / 97.2%</td>
           </tr>
           <tr>
             <td>干净 900K</td>
@@ -586,7 +579,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       </table>
     </div>
     <p style="font-size:13.5px;color:var(--muted)">
-      说明：900K 两组均先跑关闭思考、紧接着跑开启思考，因此干净 900K 开思考复用了前序预热缓存（命中率 98.8%、P50 略低于首轮）；过时公告 900K 首轮关思考由于每题在 50% 中段插入不同工具公告，直接破坏了后半段前缀缓存，命中率跌至 67.2%（次轮开思考同样因复用首轮缓存回升至 90.3%）；有效样本为剔除 2 条接口报错后的 36 条。
+      注：表格摘取 16K / 256K / 900K 三个代表档位（64K / 512K 趋势一致，全量明细见 <a href="viewer.html">viewer.html</a>）。900K 两组先跑关思考再跑开思考，因此次轮复用预热缓存；过时公告 900K 首轮中段插不同公告导致后半段前缀失效，命中率跌至 67.2%（有效样本为剔除 2 条报错后的 36 条）。
     </p>
 
     <ul>
