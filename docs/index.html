@@ -189,16 +189,43 @@ li{margin-bottom:6px}
 .seq-svg{width:100%;min-width:620px;height:auto;display:block}
 
 .album-meta{
-  display:grid;grid-template-columns:1.15fr 1fr;gap:14px;padding:14px 18px 16px;
+  display:grid;grid-template-columns:1fr 1.25fr;gap:14px;padding:14px 18px 16px;
 }
-@media (max-width:740px){.album-meta{grid-template-columns:1fr}}
-.meta-box{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:12px 14px;font-size:13.5px}
-.meta-box .mhd{font-size:12.5px;font-weight:600;color:var(--warm);margin-bottom:8px;letter-spacing:.04em}
+@media (max-width:780px){.album-meta{grid-template-columns:1fr}}
+.meta-box{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:12px 14px;font-size:13.5px;min-width:0}
+.meta-box .mhd{font-size:12.5px;font-weight:600;color:var(--warm);margin-bottom:8px;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
 .param-list{display:grid;gap:7px}
 .param-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;line-height:1.55}
 .param-row .pdesc{color:var(--muted);font-size:13px}
-.note-list{margin:0;padding-left:18px;font-size:13px;line-height:1.68;color:var(--text)}
-.note-list li{margin-bottom:4px}
+
+/* OpenCode-style local persistence & raw message inspector */
+.oc-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;
+  padding:8px 10px;border-radius:6px;background:var(--plane);border:1px solid var(--line);margin-bottom:9px;
+}
+@media (max-width:520px){.oc-stats{grid-template-columns:repeat(2,1fr)}}
+.oc-stat .ok{font-size:11px;color:var(--muted);line-height:1.3}
+.oc-stat .ov{font-size:12.5px;font-weight:600;color:var(--ink);font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.oc-msgs{display:grid;gap:5px}
+.oc-msg{border:1px solid var(--line);border-radius:6px;background:var(--plane);overflow:hidden}
+.oc-msg-hd{
+  width:100%;border:none;background:transparent;color:var(--text);cursor:pointer;
+  padding:6px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px;text-align:left;
+}
+.oc-msg-hd:hover{background:var(--hover)}
+.oc-msg-hd .left{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.oc-role{font-weight:700;color:var(--ink)}
+.oc-role.r-asst{color:var(--s1)}
+.oc-role.r-comp{color:var(--warm)}
+.oc-role.r-sys,.oc-role.r-syn{color:var(--crit)}
+.oc-role.r-sw{color:var(--good)}
+.oc-id{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc-ts{color:var(--faint);font-size:11px;flex-shrink:0}
+.oc-json{
+  margin:0;padding:8px 10px;border-top:1px solid var(--line);background:var(--bg);
+  font-size:11.5px;line-height:1.55;max-height:210px;overflow:auto;border-radius:0;border-left:none;border-right:none;border-bottom:none;
+}
 
 /* Tables */
 .tb-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:8px}
@@ -371,16 +398,16 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       要讨论长会话里的上下文污染，得先看清带工具、带记忆的大模型应用在生产环境中是怎么运转的。在实际产品里，<strong>用户只负责提出问题并阅读回答</strong>，既不直接调底层 API，也不直接查询内网数据库；所有历史拼接、参数控制、工具执行与流式收包，都发生在夹在中间的 <strong>AI 应用层</strong>。
     </p>
     <p>
-      为了把不同业务形态下的消息流转说清楚，下面将五种常见调用场景整理成可翻页的系统顺序图。切换顶部场景或点击左右翻页，可以逐一对照每种架构下的数据流向、生效参数以及容易踩的工程边界：
+      为了把现代 Agent 执行中的原子化场景交代完整，下面整理了九类典型链路（涵盖基础云端/本地工具、多步循环、高危审批、思考并行、历史压缩与记忆召回、子 Agent 隔离、报错回退以及异步唤醒）。点击顶部标签或左右翻页，可以对照每一种场景的消息顺序图、关键 API 参数，以及类似 OpenCode 风格的本地会话落盘状态与原始消息 JSON：
     </p>
 
-    <!-- Interactive 5-Slide Sequence Album -->
+    <!-- Interactive 9-Slide Sequence Album -->
     <div class="album" id="seqAlbum" tabindex="0" aria-label="系统顺序图交互相册">
       <div class="album-top">
         <div class="album-tabs" id="albumTabs"></div>
         <div class="album-nav">
           <button class="album-btn" id="btnPrevSlide">← 上一张</button>
-          <span id="slideCounter">1 / 5</span>
+          <span id="slideCounter">1 / 9</span>
           <button class="album-btn" id="btnNextSlide">下一张 →</button>
         </div>
       </div>
@@ -395,12 +422,13 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
 
       <div class="album-meta">
         <div class="meta-box">
-          <div class="mhd">这一幕里起作用的关键参数（基础 vs 高阶）</div>
+          <div class="mhd">这一幕生效的关键参数（基础 vs 高阶）</div>
           <div class="param-list" id="slideParams"></div>
         </div>
         <div class="meta-box">
-          <div class="mhd">容易踩的坑与工程边界</div>
-          <ul class="note-list" id="slideNotes"></ul>
+          <div class="mhd"><span>本地会话落盘状态与原始消息（点击展开 JSON）</span><span style="font-weight:400;color:var(--faint);font-size:11.5px">仿 OpenCode 结构</span></div>
+          <div class="oc-stats" id="slideStats"></div>
+          <div class="oc-msgs" id="slideLogs"></div>
         </div>
       </div>
     </div>
@@ -1196,131 +1224,244 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
 
 <script>
 (function(){
-  // ==================== 1. INTERACTIVE 5-SLIDE SEQUENCE GALLERY ====================
+  // ==================== 1. INTERACTIVE 9-SLIDE SEQUENCE GALLERY + OPENCODE PERSISTENCE ====================
   const SLIDES = [
     {
       short: "1. 云端内置工具",
-      title: "形态 A：云端内置工具（厂商定义、1 轮闭环）",
-      sub: "典型场景：联网搜索（web_search）、云端代码沙箱、云端知识库",
+      title: "场景 1：云端内置工具（厂商定义、1 轮闭环）",
+      sub: "典型用途：联网搜索（web_search）、云端代码沙箱、托管知识库检索",
       actors: ["用户", "AI 应用层", "大模型云端", "厂商内置云端工具"],
       steps: [
         {from:0, to:1, label:"1. 提问：查今日央行最新公告", style:"solid"},
-        {from:1, to:2, label:"2. POST（只发 1 轮）：messages + tools:[web_search] + stream=true", style:"accent"},
-        {from:2, to:3, label:"3. 云端内部自动联网搜索（本地不介入）", style:"solid"},
-        {from:3, to:2, label:"4. 云端直接拿到检索结果", style:"dash"},
-        {from:2, to:1, label:"5. 同一条 SSE 通道流式推回正文碎片 + [DONE]", style:"dash"},
-        {from:1, to:0, label:"6. 页面打字机式实时展示回答", style:"dash"}
+        {from:1, to:2, label:"2. POST（仅 1 轮）：messages + tools:[web_search] + stream=true", style:"accent"},
+        {from:2, to:3, label:"3. 云端内部自动联网搜索（本地应用层不介入）", style:"solid"},
+        {from:3, to:2, label:"4. 云端拿到检索结果并汇总", style:"dash"},
+        {from:2, to:1, label:"5. 同条 SSE 通道流式推回正文碎片 + usage 尾块 + [DONE]", style:"dash"},
+        {from:1, to:0, label:"6. 前端逐字渲染回答", style:"dash"}
       ],
       params: [
-        {name:"model / messages", kind:"基础", desc:"固定模型快照，装入系统指令、历史与当前提问"},
-        {name:"tools: [{type:'web_search'}]", kind:"高阶", desc:"声明启用厂商托管的内置工具，无需本地写实现代码"},
-        {name:"stream: true", kind:"流式", desc:"边算边推 SSE 碎片，减少首字等待"},
-        {name:"stream_options.include_usage", kind:"流式", desc:"强制在流末尾补发 token 与 cached_tokens 账单"}
+        {name:"model / messages", kind:"基础", desc:"指定模型快照，装入 system、历史与当前提问"},
+        {name:"tools: [{type:'web_search'}]", kind:"高阶", desc:"声明启用厂商托管的云端工具，本地无需写实现"},
+        {name:"stream: true", kind:"流式", desc:"开启 SSE 边算边推，降低用户体感等待"},
+        {name:"stream_options.include_usage", kind:"流式", desc:"强制在流末尾返回 token 与 cached_tokens 账单"}
       ],
-      notes: [
-        "用户从头到尾只看到“问一次 → 出回答”，背后也只发了 1 轮 HTTP 请求。",
-        "适合联网、沙箱这类公开通用能力；企业内网数据库厂商连不上，走不了这条路。",
-        "如果忘了传 include_usage: true，流式结束后监控日志里会缺 token 和缓存命中数。"
+      stats: {usage:"0.6% (6,120 / 1M)", inp:"4,820", out:"312", reas:"0", cache:"4,096 / 0", msgs:"3"},
+      logs: [
+        {type:"user", id:"msg_01a8u", ts:"09:10:01", json:{id:"msg_01a8u", type:"user", time:{created:1796620201}, text:"查今日央行最新公告", files:[], agents:[]}},
+        {type:"assistant", id:"msg_01a9a", ts:"09:10:04", open:true, json:{id:"msg_01a9a", type:"assistant", finish:"stop", model:{id:"qwen4-max", providerID:"dashscope"}, content:[{type:"server-tool", name:"web_search", status:"completed"},{type:"text", text:"根据今日央行公告..."}], tokens:{input:4820, output:312, reasoning:0, cache:{read:4096, write:0}}}},
+        {type:"idle", id:"msg_01a9i", ts:"09:10:04", json:{id:"msg_01a9i", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
       short: "2. 本地私有工具",
-      title: "形态 B：本地 / 私有自定义工具（2 轮闭环）",
-      sub: "典型场景：查银行内网数据库、读本机文件、调企业内部接口",
+      title: "场景 2：本地 / 私有自定义工具（2 轮闭环）",
+      sub: "典型用途：查银行内网数据库、读本机文件、调企业内部业务接口",
       actors: ["用户", "AI 应用层", "大模型云端", "私有 DB / 本机工具"],
       steps: [
         {from:0, to:1, label:"1. 提问：查一下张三上月贷款余额", style:"solid"},
         {from:1, to:2, label:"2. 第 1 轮 POST：messages + 自定义 tools 清单 + stream=true", style:"accent"},
-        {from:2, to:1, label:"3. 返回 tool_calls 指令：请调 query_loan(name='张三') [停手]", style:"warn"},
-        {from:1, to:3, label:"4. AI 应用层替用户去查内网数据库（模型本身永不执行工具）", style:"solid"},
-        {from:3, to:1, label:"5. 返回真实数据：50,000 元", style:"dash"},
+        {from:2, to:1, label:"3. 返回 tool_calls 指令：query_loan(name='张三') [模型停手]", style:"warn"},
+        {from:1, to:3, label:"4. AI 应用层替用户去查内网数据库（模型本身不碰库）", style:"solid"},
+        {from:3, to:1, label:"5. 返回真实查询结果：50,000 元", style:"dash"},
         {from:1, to:2, label:"6. 第 2 轮 POST：原对话 + role:'tool' 查询结果", style:"accent"},
         {from:2, to:0, label:"7. 经应用层流式展示：张三上月贷款余额为 50,000 元", style:"dash"}
       ],
       params: [
-        {name:"tools (JSON Schema)", kind:"基础", desc:"把私有工具名、用途、参数格式写给模型看"},
-        {name:"tool_choice (auto/none/required)", kind:"基础", desc:"控制本轮让不让模型调工具"},
-        {name:"strict: true + enum", kind:"高阶", desc:"底模支持时用受限解码锁死合法工具名与参数枚举"},
-        {name:"tool_choice.allowed_tools", kind:"高阶", desc:"OpenAI 支持：不改全量 tools（保缓存），仅圈定本轮子集"}
+        {name:"tools (JSON Schema)", kind:"基础", desc:"声明私有工具名、用途与入参 Schema"},
+        {name:"tool_choice (auto/none/required)", kind:"基础", desc:"控制本轮是否允许或强制调用工具"},
+        {name:"strict: true + enum", kind:"高阶", desc:"底模支持时用受限解码锁死合法工具名与枚举值"},
+        {name:"tool_choice.allowed_tools", kind:"高阶", desc:"OpenAI 支持：不改全量 tools（保缓存），仅限本轮子集"}
       ],
-      notes: [
-        "最常见的误区是以为模型自己去查库——模型只动嘴吐 JSON 指令，真正动手的是 AI 应用层。",
-        "因为模型无状态，第 2 轮必须把第 1 轮对话 + 工具结果一起重新发过去。",
-        "私有化或多模型网关常不支持 strict / allowed_tools，所以必须在第 3 步之后加应用层白名单护栏。"
+      stats: {usage:"1.6% (16,490 / 1M)", inp:"16,374", out:"116", reas:"0", cache:"15,872 / 0", msgs:"4"},
+      logs: [
+        {type:"user", id:"msg_02b1u", ts:"09:12:00", json:{id:"msg_02b1u", type:"user", text:"查一下张三上月贷款余额"}},
+        {type:"assistant", id:"msg_02b2a", ts:"09:12:02", open:true, json:{id:"msg_02b2a", type:"assistant", finish:"tool-calls", rawFinish:"tool_calls", content:[{type:"tool-call", callID:"call_91", tool:"query_loan", input:{name:"张三"}},{type:"tool-result", callID:"call_91", status:"completed", output:{balance:50000, currency:"CNY"}}], tokens:{input:16374, output:38, reasoning:0, cache:{read:15872, write:0}}}},
+        {type:"assistant", id:"msg_02b3a", ts:"09:12:04", json:{id:"msg_02b3a", type:"assistant", finish:"stop", content:[{type:"text", text:"张三上月贷款余额为 50,000 元。"}], tokens:{input:16452, output:78, reasoning:0, cache:{read:16374, write:0}}}},
+        {type:"idle", id:"msg_02b4i", ts:"09:12:04", json:{id:"msg_02b4i", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
       short: "3. 多步连环循环",
-      title: "复杂形态 1：多步连环调用（Agent Loop）",
-      sub: "典型场景：查余额 → 生成 PDF → 归档文件（一轮干不完的任务）",
+      title: "场景 3：多步连环调用（Agent Loop）",
+      sub: "典型用途：查余额 → 生成 PDF → 归档文件（一轮工具干不完的任务）",
       actors: ["用户", "AI 应用层 (while 循环)", "大模型云端", "私有工具集"],
       steps: [
         {from:0, to:1, label:"1. 提问：查张三余额并生成对账单 PDF 存档", style:"solid"},
         {from:1, to:2, label:"2. 第 1 轮 POST：messages + 全量 tools", style:"accent"},
-        {from:2, to:1, label:"3. 返回 tool_calls：query_loan() [finish_reason='tool_calls']", style:"warn"},
-        {from:1, to:3, label:"4. 查库拿结果，追加进 messages，继续循环", style:"solid"},
-        {from:1, to:2, label:"5. 第 2 轮 POST（历史更长了）→ 返回 export_pdf()", style:"accent"},
-        {from:1, to:3, label:"6. 导出 PDF，追加进 messages，发第 3 轮总结", style:"solid"},
-        {from:2, to:0, label:"7. finish_reason='stop' 跳出循环，流式展示最终结果", style:"dash"}
+        {from:2, to:1, label:"3. 返回 tool_calls：query_loan() [finish='tool-calls']", style:"warn"},
+        {from:1, to:3, label:"4. 查库拿结果，追加进本地消息列表，继续循环", style:"solid"},
+        {from:1, to:2, label:"5. 第 2 轮 POST（历史持续滚长）→ 返回 export_pdf()", style:"accent"},
+        {from:1, to:3, label:"6. 导出 PDF，追加结果，发起第 3 轮总结", style:"solid"},
+        {from:2, to:0, label:"7. finish='stop' 跳出循环，流式展示最终结果", style:"dash"}
       ],
       params: [
-        {name:"messages (持续滚长)", kind:"基础", desc:"每多一步就把前序工具日志全量重发一遍"},
-        {name:"max_steps (应用层)", kind:"工程", desc:"给 while 循环设上限（如 10 步），防模型死循环烧光额度"},
-        {name:"max_completion_tokens", kind:"基础", desc:"单轮输出保险丝，防止单次生成失控"},
-        {name:"Prompt Cache 前缀固定", kind:"缓存", desc:"开头 system 与 tools 必须一字不动，才能靠缓存省掉重复算力"}
+        {name:"messages (逐轮累积)", kind:"基础", desc:"每多一轮都把前序对话与工具日志完整重发"},
+        {name:"max_steps (应用层)", kind:"工程", desc:"给 while 循环设步数上限（如 10），防死循环烧额度"},
+        {name:"max_completion_tokens", kind:"基础", desc:"单轮生成上限保险丝"},
+        {name:"Prompt Cache 固定前缀", kind:"缓存", desc:"开头 system 与 tools 纹丝不动才能命中 95%+ 缓存"}
       ],
-      notes: [
-        "多步循环越跑越长，长历史里的旧日志、过时通知就是上下文污染的主要温床。",
-        "如果某一轮动态删改了开头的 tools 数组，前面几十万 token 的前缀缓存会瞬间全部作废。"
+      stats: {usage:"4.8% (48,210 / 1M)", inp:"47,620", out:"590", reas:"0", cache:"45,980 / 0", msgs:"6"},
+      logs: [
+        {type:"user", id:"msg_03c1u", ts:"09:15:01", json:{id:"msg_03c1u", type:"user", text:"查张三余额并生成对账单 PDF 存档"}},
+        {type:"assistant", id:"msg_03c2a", ts:"09:15:03", json:{id:"msg_03c2a", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"query_loan", input:{name:"张三"}}], tokens:{input:15400, output:42, cache:{read:14900, write:0}}}},
+        {type:"assistant", id:"msg_03c3a", ts:"09:15:06", open:true, json:{id:"msg_03c3a", type:"assistant", finish:"tool-calls", step:2, content:[{type:"tool-call", tool:"export_pdf", input:{template:"loan_statement", amount:50000}},{type:"tool-result", status:"completed", output:{file:"/archive/zhangsan_202611.pdf"}}], tokens:{input:16110, output:68, cache:{read:15400, write:0}}}},
+        {type:"assistant", id:"msg_03c4a", ts:"09:15:08", json:{id:"msg_03c4a", type:"assistant", finish:"stop", content:[{type:"text", text:"已查得余额 50,000 元并归档 PDF。"}]}},
+        {type:"idle", id:"msg_03c5i", ts:"09:15:08", json:{id:"msg_03c5i", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
       short: "4. 高危人工审批",
-      title: "复杂形态 2：高危操作插播人工审批（HITL）",
-      sub: "典型场景：发外部邮件、改数据库、资金交易（不可逆写操作）",
+      title: "场景 4：高危操作插播人工审批（HITL）",
+      sub: "典型用途：发外部邮件、改数据库、资金交易等不可逆写操作",
       actors: ["用户", "AI 应用层 (规则引擎)", "大模型云端", "业务执行接口"],
       steps: [
         {from:0, to:1, label:"1. 提问：把风险报告邮件发给全行主管", style:"solid"},
         {from:1, to:2, label:"2. POST：messages + tools", style:"accent"},
         {from:2, to:1, label:"3. 返回 tool_calls：send_email(to='全行主管')", style:"warn"},
-        {from:1, to:0, label:"4. 命中高危规则，暂停自动执行！弹窗请用户确认", style:"warn"},
-        {from:0, to:1, label:"5. 用户点击「同意」或「拒绝」", style:"solid"},
-        {from:1, to:3, label:"6. 仅同意时真正调用 send_email（拒绝则跳过）", style:"solid"},
-        {from:1, to:2, label:"7. 把执行结果（成功或用户已拒绝）喂回模型生成最终答复", style:"dash"}
+        {from:1, to:0, label:"4. 命中高危规则，挂起循环！弹窗请用户确认", style:"warn"},
+        {from:0, to:1, label:"5. 用户点击「同意」或「拒绝」（写入 synthetic 记录）", style:"solid"},
+        {from:1, to:3, label:"6. 仅同意时真正调用 send_email（拒绝则跳过执行）", style:"solid"},
+        {from:1, to:2, label:"7. 把结果（已发或用户拒绝）喂回模型生成最终答复", style:"dash"}
       ],
       params: [
-        {name:"Deny → Ask → Allow", kind:"规则", desc:"Claude Code 权限优先级：拒绝 > 人工询问 > 自动放行"},
-        {name:"needs_approval: true", kind:"框架", desc:"OpenAI Agents SDK 标记高危工具，命中后自动挂起序列化状态"},
-        {name:"RBAC user_id 透传", kind:"权限", desc:"Dify / 企业网关按登录人角色过滤可用白名单，不共用超级账号"}
+        {name:"Deny → Ask → Allow", kind:"规则", desc:"Claude Code 权限优先级：拒绝 > 询问 > 放行"},
+        {name:"needs_approval: true", kind:"框架", desc:"OpenAI Agents SDK 标记高危工具，命中后自动挂起状态"},
+        {name:"RBAC user_id 透传", kind:"权限", desc:"企业网关按登录人角色过滤可用白名单，不共用超级账号"}
       ],
-      notes: [
-        "静态白名单能 100% 拦住不存在的假工具，但拦不住“把合法工具 A 误导成合法工具 B”。",
-        "高危人工审批（HITL）+ 角色权限隔离（RBAC）正是用来兜住“名单内张冠李戴”的那道防线。"
+      stats: {usage:"1.9% (19,120 / 1M)", inp:"18,900", out:"220", reas:"0", cache:"18,100 / 0", msgs:"5"},
+      logs: [
+        {type:"user", id:"msg_04d1u", ts:"09:20:00", json:{id:"msg_04d1u", type:"user", text:"把风险报告邮件发给全行主管"}},
+        {type:"assistant", id:"msg_04d2a", ts:"09:20:02", json:{id:"msg_04d2a", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"send_email", input:{to:"all-directors@bank.local"}}]}},
+        {type:"synthetic", id:"msg_04d3s", ts:"09:20:11", open:true, json:{id:"msg_04d3s", type:"synthetic", time:{created:1796620811}, text:"User rejected tool call send_email (policy: Ask -> denied)", metadata:{approval:"rejected", actor:"user_008"}}},
+        {type:"assistant", id:"msg_04d4a", ts:"09:20:13", json:{id:"msg_04d4a", type:"assistant", finish:"stop", content:[{type:"text", text:"已按您的要求取消发送，邮件未发出。"}]}}
       ]
     },
     {
       short: "5. 思考+并行+缓存",
-      title: "复杂形态 3：深度思考 + 并行调用 + 缓存账单",
-      sub: "典型场景：一次对比多家公司财报，理解推理流与缓存击穿如何观测",
+      title: "场景 5：深度思考 + 并行工具调用 + 缓存账单",
+      sub: "典型用途：一次对比多家公司财报，同步透传推理流与缓存命中指标",
       actors: ["用户", "AI 应用层", "大模型云端 (Cache+推理)", "多个外部接口"],
       steps: [
         {from:0, to:1, label:"1. 提问：对比 A、B 两家公司近三年营收", style:"solid"},
         {from:1, to:2, label:"2. POST：enable_thinking=true + prompt_cache_key + include_usage=true", style:"accent"},
-        {from:2, to:1, label:"3. 读 Cache 后先吐流式块：delta.reasoning_content（思考过程）", style:"dash"},
+        {from:2, to:1, label:"3. 读 Cache 后先吐思考流：delta.reasoning_content", style:"dash"},
         {from:2, to:1, label:"4. 一次并行吐出 2 条指令：query('A') 与 query('B')", style:"warn"},
         {from:1, to:3, label:"5. 应用层并发查 A 与 B（省一半等待时间）", style:"solid"},
         {from:1, to:2, label:"6. 一次性喂回两份 tool 结果，流式输出对比结论", style:"accent"},
-        {from:2, to:1, label:"7. 末尾吐出 usage 账单块（含 cached_tokens / completion_tokens）", style:"dash"}
+        {from:2, to:1, label:"7. 末尾吐出 usage 账单块（含 cached_tokens 与 reasoning_tokens）", style:"dash"}
       ],
       params: [
-        {name:"enable_thinking / reasoning_effort", kind:"高阶", desc:"控制思考开关与预算；各家字段名不统一"},
+        {name:"enable_thinking / reasoning_effort", kind:"高阶", desc:"控制思考开关与推理预算（各家命名不统一）"},
         {name:"prompt_cache_key / cache_control", kind:"缓存", desc:"分别用于 OpenAI 分流路牌 / Claude 缓存断点"},
         {name:"cachedContent (Gemini)", kind:"缓存", desc:"真正凭资源 ID 挂载预计算大文档缓存"},
-        {name:"usage.cached_tokens", kind:"观测", desc:"线上排查首字变慢、前缀缓存是否被击穿的核心指标"}
+        {name:"usage.cached_tokens", kind:"观测", desc:"排查首字变慢、前缀缓存是否被击穿的核心账单字段"}
       ],
-      notes: [
-        "复杂分析适合开思考；但工具路由这类短输出分类任务，实测开思考输出放大 50–60 倍、冲突下反而更差。",
-        "流式传输本身不管权限也不管缓存，它只是把思考块、正文块和末尾缓存账单按时间顺序实时透传回来。"
+      stats: {usage:"46.6% (465,811 / 1M)", inp:"1,824", out:"835", reas:"1,200", cache:"461,952 / 0", msgs:"5"},
+      logs: [
+        {type:"user", id:"msg_05e1u", ts:"09:30:01", json:{id:"msg_05e1u", type:"user", text:"对比 A、B 两家公司近三年营收"}},
+        {type:"assistant", id:"msg_05e2a", ts:"09:30:14", open:true, json:{id:"msg_05e2a", type:"assistant", finish:"tool-calls", model:{id:"qwen4-max", variant:"thinking-on"}, content:[{type:"reasoning", text:"需要同时拉取 A 与 B 两家公司 2024-2026 财报，可并行发起..."},{type:"tool-call", callID:"c1", tool:"query_fin", input:{corp:"A"}},{type:"tool-call", callID:"c2", tool:"query_fin", input:{corp:"B"}}], tokens:{input:1824, output:835, reasoning:1200, cache:{read:461952, write:0}}}},
+        {type:"idle", id:"msg_05e3i", ts:"09:30:19", json:{id:"msg_05e3i", type:"idle", outcome:"succeeded"}}
+      ]
+    },
+    {
+      short: "6. 历史压缩与记忆召回",
+      title: "场景 6：历史压缩与长期记忆召回（上下文污染的主要入口）",
+      sub: "典型用途：对话逼近窗口上限时自动压缩摘要，或跨会话从记忆库捞出历史结论",
+      actors: ["用户", "AI 应用层", "记忆库 / 压缩器", "大模型云端"],
+      steps: [
+        {from:0, to:1, label:"1. 长会话第 40 轮继续提问（原历史已达 46 万 token）", style:"solid"},
+        {from:1, to:2, label:"2. 触发自动压缩（compaction）+ 召回历史记忆条目", style:"accent"},
+        {from:2, to:1, label:"3. 返回压缩摘要（可能混入未清理的过时公告或旧规则）", style:"warn"},
+        {from:1, to:3, label:"4. POST：系统指令 + 清单 + compaction 摘要 + 新提问", style:"accent"},
+        {from:3, to:1, label:"5. 模型读到摘要里的过时信息，可能覆盖开头清单", style:"warn"},
+        {from:1, to:0, label:"6. 展示回复，本地落盘一条 compaction 与 system 节点", style:"dash"}
+      ],
+      params: [
+        {name:"compaction (应用层)", kind:"工程", desc:"超阈值后把早期原始对话压成 summary，保留 keepID 断点"},
+        {name:"system / memory injection", kind:"上下文", desc:"跨会话捞出的长期偏好、旧公告以文本块拼进上下文"},
+        {name:"cache.write / cache.read", kind:"缓存", desc:"压缩重写前半段历史后，首次请求会重建缓存（前缀重算）"}
+      ],
+      stats: {usage:"4.2% (压缩后 42K / 1M)", inp:"41,800", out:"1,120", reas:"0", cache:"0 / 41,800", msgs:"4"},
+      logs: [
+        {type:"compaction", id:"msg_06f1c", ts:"09:42:00", open:true, json:{id:"msg_06f1c", type:"compaction", status:"completed", reason:"auto", metadata:{keepID:"msg_05e3i"}, summary:"## 早期会话摘要\n- [2026-11-03 过时记录] literature-search 已停用，改用 literature-search-pro\n- 保留近期 3 轮原始工具日志", tokens:{input:465811, output:1120, cache:{read:461952, write:0}}}},
+        {type:"system", id:"msg_06f2s", ts:"09:42:01", json:{id:"msg_06f2s", type:"system", metadata:{instructionSources:["registry_skill.md","memory_store"]}, description:"Injected compacted history + 3 recalled memory facts"}},
+        {type:"user", id:"msg_06f3u", ts:"09:42:05", json:{id:"msg_06f3u", type:"user", text:"帮我把这批 DOI 下载 PDF 导入 Zotero"}}
+      ]
+    },
+    {
+      short: "7. 子Agent委派隔离",
+      title: "场景 7：多 Agent 委派与上下文隔离（Subagent / Handoff）",
+      sub: "典型用途：把读 50 个文件、长调研等脏活交给独立窗口的子 Agent，避免污染主会话",
+      actors: ["用户", "主 Agent (协调者)", "子 Agent (独立上下文)", "代码库 / 外部工具"],
+      steps: [
+        {from:0, to:1, label:"1. 提问：审计仓库全部 20 个实验日志有没有数据矛盾", style:"solid"},
+        {from:1, to:2, label:"2. 派发子任务：新开干净会话窗口（不继承主会话冗长历史）", style:"accent"},
+        {from:2, to:3, label:"3. 子 Agent 独立循环读文件、跑脚本（消耗 8 万 token）", style:"solid"},
+        {from:3, to:2, label:"4. 返回全部原始日志细节", style:"dash"},
+        {from:2, to:1, label:"5. 子 Agent 只回传 300 字精炼审计结论，自身上下文销毁", style:"dash"},
+        {from:1, to:0, label:"6. 主 Agent 保持干净上下文，向用户汇报结果", style:"dash"}
+      ],
+      params: [
+        {name:"subagent / handoff", kind:"框架", desc:"将重上下文任务隔离到独立 sessionID，防止主窗膨胀"},
+        {name:"scoped tools (最小权限)", kind:"权限", desc:"调研类子 Agent 仅授予只读工具，不给写/删权限"},
+        {name:"独立 model 选择", kind:"高阶", desc:"子 Agent 可切便宜快模型做初筛，主 Agent 留强模型决策"}
+      ],
+      stats: {usage:"主 1.2% / 子 8.4% (隔离)", inp:"12,100", out:"340", reas:"0", cache:"11,520 / 0", msgs:"4"},
+      logs: [
+        {type:"user", id:"msg_07g1u", ts:"09:50:00", json:{id:"msg_07g1u", type:"user", text:"审计仓库全部 20 个实验日志有没有数据矛盾"}},
+        {type:"assistant", id:"msg_07g2a", ts:"09:50:18", open:true, json:{id:"msg_07g2a", type:"assistant", agent:"coordinator", finish:"tool-calls", content:[{type:"tool-call", tool:"invoke_subagent", input:{role:"log-auditor", sessionScope:"isolated", tools:["read_only"]}},{type:"tool-result", childSessionID:"ses_sub_99a1", childTokensUsed:84200, output:"发现 3 处文档与原始 JSONL 不一致：d01、d02 及 run_conflict 续跑键。"}], tokens:{input:12100, output:340, cache:{read:11520, write:0}}}},
+        {type:"idle", id:"msg_07g3i", ts:"09:50:22", json:{id:"msg_07g3i", type:"idle", outcome:"succeeded"}}
+      ]
+    },
+    {
+      short: "8. 报错重试与模型回退",
+      title: "场景 8：工具报错自纠与底模降级回退（Error Recovery）",
+      sub: "典型用途：工具参数错/SQL 报错/被白名单拦截后自修正，或主模型限流时切备用模型",
+      actors: ["用户", "AI 应用层 (重试与路由)", "主模型 / 备用模型", "业务工具 / 护栏"],
+      steps: [
+        {from:0, to:1, label:"1. 提问：统计上月各渠道转化率", style:"solid"},
+        {from:1, to:2, label:"2. 第 1 轮 POST → 主模型返回错误字段或触发 429 限流", style:"accent"},
+        {from:1, to:3, label:"3. 执行层校验失败（字段不存在 / 未注册工具）", style:"warn"},
+        {from:3, to:1, label:"4. 返回结构化报错：column 'rate' not found / BLOCK_UNREGISTERED", style:"warn"},
+        {from:1, to:2, label:"5. 把报错喂回模型自纠，或触发 model-switched 切备用模型重试", style:"accent"},
+        {from:2, to:0, label:"6. 修正参数成功执行，向用户返回准确报表", style:"dash"}
+      ],
+      params: [
+        {name:"rejectContent / tool error", kind:"框架", desc:"把护栏或工具报错作为 tool 结果打回模型，触发自我修正"},
+        {name:"model fallback router", kind:"工程", desc:"主模型超时/限流/额度耗尽时自动切换备用模型并记日志"},
+        {name:"max_retries (应用层)", kind:"工程", desc:"限制同一错误最多自纠 2-3 次，超限转人工或降级提示"}
+      ],
+      stats: {usage:"2.1% (21,400 / 1M)", inp:"21,150", out:"250", reas:"0", cache:"19,800 / 0", msgs:"5"},
+      logs: [
+        {type:"assistant", id:"msg_08h1a", ts:"10:01:02", json:{id:"msg_08h1a", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"literature-search-pro"},{type:"tool-result", status:"rejected", error:"BLOCK_UNREGISTERED: tool not in registry whitelist"}]}},
+        {type:"model-switched", id:"msg_08h2m", ts:"10:01:03", open:true, json:{id:"msg_08h2m", type:"model-switched", time:{created:1796623263}, previous:{id:"qwen4-max-preview", reason:"rate_limit_429"}, model:{id:"deepseek-v4.1-flash", providerID:"fallback-gw"}}},
+        {type:"assistant", id:"msg_08h3a", ts:"10:01:05", json:{id:"msg_08h3a", type:"assistant", finish:"stop", content:[{type:"text", text:"已剥离冲突历史并切备用端点重试成功。"}]}}
+      ]
+    },
+    {
+      short: "9. 异步长任务与唤醒",
+      title: "场景 9：异步后台长任务与事件唤醒（Async / Scheduled）",
+      sub: "典型用途：定时巡检、Webhook 邮件触发、跑 20 分钟批量评测后自动回调续跑",
+      actors: ["用户", "AI 应用层 (任务调度器)", "后台 Worker / 定时触发", "大模型云端"],
+      steps: [
+        {from:0, to:1, label:"1. 发起耗时任务（如：跑完 304 次跨模型评测再出报告）", style:"solid"},
+        {from:1, to:2, label:"2. 启动后台异步任务并立即返回，主会话进入 idle 休眠", style:"accent"},
+        {from:1, to:0, label:"3. 提示用户“已后台启动，完成后自动通知”（用户无需干等）", style:"dash"},
+        {from:2, to:1, label:"4. 10 分钟后后台跑完，发高优事件唤醒调度器", style:"warn"},
+        {from:1, to:3, label:"5. 重新加载会话存档 + 后台汇总结果，请求模型生成报告", style:"accent"},
+        {from:1, to:0, label:"6. 主动推送完成通知与最终分析结论", style:"dash"}
+      ],
+      params: [
+        {name:"session persistence (落盘)", kind:"工程", desc:"休眠期间不占显存，全靠本地/DB 会话 JSON 完整恢复状态"},
+        {name:"cron / webhook trigger", kind:"调度", desc:"支持定时巡检或外部系统回调自动唤醒 Agent"},
+        {name:"idempotency_key", kind:"工程", desc:"防重复回调导致同一笔后台业务被执行两次"}
+      ],
+      stats: {usage:"休眠 0 占用 → 唤醒 3.1%", inp:"30,850", out:"480", reas:"0", cache:"28,600 / 0", msgs:"4"},
+      logs: [
+        {type:"assistant", id:"msg_09k1a", ts:"10:10:02", json:{id:"msg_09k1a", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"run_background_eval", input:{matrix:"ds41f_16k_256k"}},{type:"tool-result", status:"running", taskID:"task-271"}]}},
+        {type:"idle", id:"msg_09k2i", ts:"10:10:03", json:{id:"msg_09k2i", type:"idle", outcome:"waiting_async_event"}},
+        {type:"synthetic", id:"msg_09k3s", ts:"10:20:06", open:true, json:{id:"msg_09k3s", type:"synthetic", time:{created:1796624406}, text:"[Async Wakeup] task-271 exited with code 0 (304/304 calls archived)", metadata:{trigger:"background_task_done", taskID:"task-271"}}},
+        {type:"assistant", id:"msg_09k4a", ts:"10:20:10", json:{id:"msg_09k4a", type:"assistant", finish:"stop", content:[{type:"text", text:"跨模型 304 次请求已全部跑完，核心指标已汇总更新。"}]}}
       ]
     }
   ];
@@ -1335,8 +1476,8 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     const padX = 95;
     const xs = Array.from({length:cols}, (_,i)=> padX + i * ((W - padX*2)/(cols-1)));
     const topY = 46;
-    const stepH = 44;
-    const H = topY + slide.steps.length * stepH + 34;
+    const stepH = 42;
+    const H = topY + slide.steps.length * stepH + 32;
 
     const strokeMap = {
       solid: "var(--ink)",
@@ -1355,18 +1496,16 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
 
     const markerMap = {solid:"url(#seq_m_ink)", accent:"url(#seq_m_acc)", warn:"url(#seq_m_warn)", dash:"url(#seq_m_mut)"};
 
-    // Lifelines & Actor boxes
     slide.actors.forEach((name, i) => {
       const x = xs[i];
-      svg += `<line x1="${x}" y1="${topY}" x2="${x}" y2="${H-16}" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-      const bw = 152, bh = 32;
+      svg += `<line x1="${x}" y1="${topY}" x2="${x}" y2="${H-14}" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      const bw = 156, bh = 32;
       svg += `<rect x="${x - bw/2}" y="8" width="${bw}" height="${bh}" rx="6" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.2"/>`;
-      svg += `<text x="${x}" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(name)}</text>`;
+      svg += `<text x="${x}" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(name)}</text>`;
     });
 
-    // Messages
     slide.steps.forEach((st, idx) => {
-      const y = topY + 28 + idx * stepH;
+      const y = topY + 26 + idx * stepH;
       const x1 = xs[st.from], x2 = xs[st.to];
       const dir = x2 > x1 ? 1 : -1;
       const sx1 = x1 + dir * 4, sx2 = x2 - dir * 6;
@@ -1374,15 +1513,22 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
       const dash = st.style === "dash" ? ' stroke-dasharray="5 3"' : "";
       svg += `<line x1="${sx1}" y1="${y}" x2="${sx2}" y2="${y}" stroke="${col}" stroke-width="1.6"${dash} marker-end="${markerMap[st.style]}"/>`;
       const midX = (x1 + x2) / 2;
-      // Clean text pill background so lifeline never cuts through text
-      const approxW = Math.min(W - 40, Math.max(120, st.label.length * 8.6 + 18));
+      const approxW = Math.min(W - 36, Math.max(120, st.label.length * 8.4 + 18));
       const clampedX = Math.max(approxW/2 + 8, Math.min(W - approxW/2 - 8, midX));
-      svg += `<rect x="${clampedX - approxW/2}" y="${y - 21}" width="${approxW}" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>`;
-      svg += `<text x="${clampedX}" y="${y - 8}" text-anchor="middle" font-size="12" fill="${st.style==='warn'?'var(--crit)':(st.style==='accent'?'var(--s1)':'var(--text)')}" font-weight="${st.style==='warn'||st.style==='accent'?'600':'400'}">${esc(st.label)}</text>`;
+      svg += `<rect x="${clampedX - approxW/2}" y="${y - 20}" width="${approxW}" height="17" rx="4" fill="var(--bg)" fill-opacity="0.93"/>`;
+      svg += `<text x="${clampedX}" y="${y - 8}" text-anchor="middle" font-size="11.8" fill="${st.style==='warn'?'var(--crit)':(st.style==='accent'?'var(--s1)':'var(--text)')}" font-weight="${st.style==='warn'||st.style==='accent'?'600':'400'}">${esc(st.label)}</text>`;
     });
 
     svg += `</svg>`;
     return svg;
+  }
+
+  function roleCls(t){
+    if(t==="assistant") return "r-asst";
+    if(t==="compaction") return "r-comp";
+    if(t==="system" || t==="synthetic") return "r-sys";
+    if(t==="model-switched") return "r-sw";
+    return "";
   }
 
   function renderAlbum(){
@@ -1401,11 +1547,44 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     document.getElementById("slideSub").textContent = s.sub;
     document.getElementById("seqCanvas").innerHTML = renderSequenceSVG(s);
 
-    const tagCls = k => k==="高阶"?"t-blue":(k==="流式"||k==="缓存"?"t-yellow":(k==="规则"||k==="权限"?"t-red":"t-gray"));
+    const tagCls = k => k==="高阶"?"t-blue":(k==="流式"||k==="缓存"||k==="观测"?"t-yellow":(k==="规则"||k==="权限"?"t-red":"t-gray"));
     document.getElementById("slideParams").innerHTML = s.params.map(p =>
       `<div class="param-row"><code>${esc(p.name)}</code><span class="tag ${tagCls(p.kind)}">${esc(p.kind)}</span><span class="pdesc">${esc(p.desc)}</span></div>`
     ).join("");
-    document.getElementById("slideNotes").innerHTML = s.notes.map(n => `<li>${esc(n)}</li>`).join("");
+
+    // Render OpenCode-style context stats
+    const st = s.stats;
+    document.getElementById("slideStats").innerHTML = [
+      ["上下文占用", st.usage],
+      ["输入词元", st.inp],
+      ["输出词元", st.out],
+      ["推理词元", st.reas],
+      ["缓存(读/写)", st.cache],
+      ["落盘消息数", st.msgs]
+    ].map(([k,v]) => `<div class="oc-stat"><div class="ok">${k}</div><div class="ov">${esc(v)}</div></div>`).join("");
+
+    // Render clickable OpenCode-style raw message rows
+    const logsEl = document.getElementById("slideLogs");
+    logsEl.innerHTML = s.logs.map((m, idx) => `
+      <div class="oc-msg">
+        <button class="oc-msg-hd" data-li="${idx}" type="button">
+          <span class="left"><span class="oc-role ${roleCls(m.type)}">${esc(m.type)}</span><span>·</span><span class="oc-id">${esc(m.id)}</span></span>
+          <span class="oc-ts">${esc(m.ts)} ${m.open ? '▾' : '▸'}</span>
+        </button>
+        <pre class="oc-json"${m.open ? '' : ' style="display:none"'}><code>${esc(JSON.stringify(m.json, null, 2))}</code></pre>
+      </div>
+    `).join("");
+
+    logsEl.querySelectorAll(".oc-msg-hd").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pre = btn.nextElementSibling;
+        const hidden = pre.style.display === "none";
+        pre.style.display = hidden ? "block" : "none";
+        const tsEl = btn.querySelector(".oc-ts");
+        const li = Number(btn.dataset.li);
+        tsEl.textContent = `${s.logs[li].ts} ${hidden ? '▾' : '▸'}`;
+      });
+    });
   }
 
   document.getElementById("btnPrevSlide").addEventListener("click", () => { if(curSlide>0){curSlide--;renderAlbum();} });
