@@ -54,13 +54,11 @@ sequenceDiagram
     App-->>U: 展示：张三上月贷款余额为 50,000 元
 ```
 
-### 1.2 真实生产中的三种复杂演进
+### 1.2 真实生产中的复杂演进与“存写分离”
 
-在此基础上，现代 Agent 产品普遍叠加了三种复杂链路：
+在此基础上，现代 Agent 产品普遍叠加了多步连环循环（Agent Loop）、高危操作人工审批（HITL）、深度思考与并行调用、历史自动压缩与记忆召回（`compaction`）、子 Agent 委派隔离、报错重试/模型回退（`model-switched`）以及异步长任务唤醒（`idle`）等原子化链路。
 
-1. **多步连环循环（Agent Loop / ReAct）**：AI 应用层维护一个 `while` 循环，只要模型返回 `finish_reason = "tool_calls"` 就继续执行并把结果追加进 `messages` 重发下一轮，直到模型返回 `"stop"`。每多一轮，整个历史前缀都要重发一遍。
-2. **高危操作人工审批（Human-in-the-Loop）**：遇到发外部邮件、改库、交易等不可逆动作，AI 应用层暂停自动循环，向用户弹出确认卡片；用户同意才执行，拒绝则把“用户已拒绝”回传给模型。
-3. **深度思考与并行工具调用**：推理模型先流式输出 `reasoning_content`（思考过程），再在一轮内同时吐出多条并行 `tool_calls`，由 AI 应用层并发查完后一次性回传。
+同时，真实系统的**本地落盘 JSON（事件日志）**与**实际发给模型 API 的请求 JSON（标准 `messages`）**是两层分离的：本地按时间顺序完整记录 `compaction`、`model-switched`、`synthetic`、`idle`、耗时与 `tokens.cache` 等运维和审计状态；发下一轮 API 前，应用层再按最近一次压缩断点截取，过滤掉纯运维事件，把一条本地 `assistant` 内打包的工具调用与结果拆成标准的 `assistant(tool_calls)` + `role: "tool"` 两条消息，并在跨用户轮次后剥离旧的 `reasoning` 思考文本。
 
 ### 1.3 现有工程局限与行业常见解法
 
