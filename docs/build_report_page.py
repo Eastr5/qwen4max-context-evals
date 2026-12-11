@@ -460,7 +460,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
     <h2 id="tldr" style="margin-top:42px"><span class="kicker txt">省流版</span>一页结论</h2>
 
     <p class="lead">
-      大模型接入外部工具并进入长会话后，应用层每轮都要把工具清单与历史记录一起重发给模型，上下文管理随之成为决定准确率与成本的关键。本文先拆解这类系统的底层调用链路与缓存参数，接着在 Qwen4-Max 和 DeepSeek-V4.1-Flash 上实测长历史对工具路由的影响，发现真正让模型失守的不是长度本身，而是历史中混入的误导性信息；最后用两家模型的本地响应存档检验常规置信度阈值的失效，并给出可落地的三层治理框架。
+      大模型接入外部工具并进入长会话后，应用层每轮都要把工具清单与历史记录一起重发给模型，上下文管理随之成为决定准确率与成本的关键。本文先拆解这类系统的底层调用链路与缓存参数，接着在 Qwen4-Max 和 DeepSeek-V4.1-Flash 上实测长历史对工具路由的影响，发现真正让模型失守的不是长度本身，而是历史中混入的误导性信息；最后基于实测现象提出覆盖接口参数、执行层准入与记忆运营的三层治理框架，并用本地响应存档检验从传统路由沿用过来的置信度门槛为何会反向失效。
     </p>
 
     <div class="kpi-grid">
@@ -472,17 +472,17 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       <div class="card">
         <div class="clabel">历史混入 74 字假公告</div>
         <div class="cval" style="color:var(--crit)">24%–37%</div>
-        <div class="cnote">双模型全部跌至三成左右（开思考再降 ~10pt），55%–67% 选了假工具</div>
+        <div class="cnote">双模型全部跌至三成左右，55%–67% 选了假工具，且与长度无关</div>
+      </div>
+      <div class="card">
+        <div class="clabel">思考反作用与缓存击穿</div>
+        <div class="cval" style="color:var(--s1)">-10pt / 67%</div>
+        <div class="cnote">冲突下开思考再降 ~10pt、输出 51–61×；中段改写使缓存由 96%+ 跌至 ~67%</div>
       </div>
       <div class="card">
         <div class="clabel">跨模型置信度倒挂</div>
         <div class="cval" style="color:var(--warn)">错题更自信</div>
         <div class="cnote">Qwen 错 0.916 &gt; 对 0.862；DeepSeek 错 0.897 &gt; 对 0.772；&lt;0.90 误杀 45.9% 对题</div>
-      </div>
-      <div class="card">
-        <div class="clabel">执行层白名单校验</div>
-        <div class="cval" style="color:var(--good)">100% / 0 误杀</div>
-        <div class="cnote">双模型回放拦住 280/280 虚构工具，干净组 910 条 0 误杀，&lt;0.01ms</div>
       </div>
     </div>
 
@@ -498,9 +498,9 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
         <p>两家模型在干净长历史下均保持九成左右准确率；历史中段混入 74 token 过时公告后，准确率同步跌至三成左右，开思考再降约 10 个点，且击穿后半段前缀缓存。</p>
       </div>
       <div class="card find">
-        <div class="n">03 · 治理验证</div>
-        <h5>置信度阈值会反向误杀，执行层白名单拦截更稳妥</h5>
-        <p>冲突下模型答错比答对更自信，原 0.90 阈值会放过八成以上错误并误杀近半正确请求。改用注册表白名单校验可零算力成本拦住全部虚构工具，再配合降级重问、角色权限与高危人工确认。</p>
+        <div class="n">03 · 治理方案</div>
+        <h5>不能靠模型自报把握分，治理需落到接口与执行层</h5>
+        <p>冲突下模型答错比答对更自信，从传统路由沿用的 0.90 置信度门槛会反向误杀近半对题。生产治理应回到固定前缀、短路由关思考、注册表白名单兜底，以及高危人工确认与角色权限隔离。</p>
       </div>
     </div>
 
@@ -895,15 +895,15 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
     </div>
 
     <!-- ==================== 05 GOVERNANCE ==================== -->
-    <h2 id="governance"><span class="kicker">05</span>上下文治理框架：证伪置信度阈值与三层防护验证</h2>
+    <h2 id="governance"><span class="kicker">05</span>上下文治理框架：置信度倒挂分析与三层防护方案</h2>
 
     <p>
-      从上面 <code>d02</code> 这类高置信度错例可以看出，线上要拦截历史污染带来的错误调用，既不能依赖模型自报的把握分，也不能把安全防线完全绑死在单一厂商才支持的高阶参数上，需要在接口、执行和记忆运营三个层面建立底模无关的防护机制。
+      从上面 <code>d02</code> 这类高置信度错例可以看出，历史污染下模型并不是犹豫着猜错，而是把过时公告当成了更权威的事实。线上要应对这类失效，不能依赖模型口头自报的把握分，也不能把防线完全绑死在单一厂商才支持的高阶参数上，需要在接口、执行和记忆运营三个层面建立底模无关的防护机制。
     </p>
 
-    <h3 id="gov-disprove">5.1 为什么常规置信度阈值会失效</h3>
+    <h3 id="gov-disprove">5.1 为什么不能把传统置信度门槛平移到 LLM 路由</h3>
     <p>
-      本次测试使用的能力清单（<code>evals/registry_skill.md</code>）原本设计了按置信度分档执行的规则：<code>confidence ≥ 0.90</code> 自动调用，<code>&lt; 0.90</code> 转人工确认。拿两家模型过时公告组全部 <strong>453 条带置信度的本地响应存档</strong>（Qwen 301 条 + DeepSeek 152 条，其中答对 146 条、中计 279 条、其余为其他错误）做策略回放（不重调 API，直接用存量输出检验拦截规则），结果在两个模型上都出现了明显的置信度倒挂与反向误杀：
+      现代成熟 Agent 的安全准入本就基于白名单与风险分级，但在不少从传统 NLU 客服、工单分流或轻量 Prompt 路由迁移过来的系统里（包括本次评测原型 <code>evals/registry_skill.md</code> 的初版规则），仍常习惯性沿用“按模型置信度分档执行或转人工”的做法（设定 <code>confidence ≥ 0.90</code> 自动调用，<code>&lt; 0.90</code> 转人工确认）。拿两家模型过时公告组全部 <strong>453 条带置信度的本地响应存档</strong>（Qwen 301 条 + DeepSeek 152 条，其中答对 146 条、中计 279 条、其余为其他错误）做回放检验，结果直接暴露出严重的置信度倒挂与反向误杀：
     </p>
 
     <div class="tb-wrap">
@@ -950,7 +950,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       </table>
     </div>
     <p style="font-size:13.5px;color:var(--muted)">
-      分模型拆分：Qwen4-Max 组（16K+900K）<code>&lt;0.90</code> 拦 10.2% 中计、误杀 41.4% 对题，白名单拦 187/187、758 条干净 0 误杀；DeepSeek-V4.1-Flash 组（16K+256K）<code>&lt;0.90</code> 拦 28.0% 中计、误杀 55.3% 对题，白名单拦 93/93、152 条干净 0 误杀。
+      分模型拆分：Qwen4-Max 组（16K+900K）<code>&lt;0.90</code> 拦 10.2% 中计、误杀 41.4% 对题，白名单拦 187/187、758 条干净 0 误杀；DeepSeek-V4.1-Flash 组（16K+256K）<code>&lt;0.90</code> 拦 28.0% 中计、误杀 55.3% 对题，白名单拦 93/93、152 条干净 0 误杀。需要说明的是，白名单拦截全部虚构 <code>*-pro</code> 属于注册表查表的确定性兜底（未注册工具本就不在清单内），此处对照的价值在于证明传统自报置信度分流在冲突下会反向失效，必须换成确定性准入与后文的分层防护。
     </p>
 
     <h3 id="gov-layers">5.2 产品与架构优化方案：三层上下文治理</h3>
@@ -1049,7 +1049,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
         <div class="ltag">第二层<br>执行层白名单与降级</div>
         <div class="lbody">
           <ul style="margin:0">
-            <li><strong>底模无关的白名单校验</strong>：<code>evals/guardrail.py</code> 直接从当前生效的注册表解析 54 个合法能力名，在调用下游前拦截一切未注册工具。在双模型全量历史响应回放中，该规则拦住了全部 280 条虚构调用（100%），对 910 条干净请求与 146 条冲突组对题均保持 0 误杀，单次校验耗时低于 0.01ms。</li>
+            <li><strong>底模无关的白名单校验（基础工程底线）</strong>：<code>evals/guardrail.py</code> 直接从当前生效的注册表解析 54 个合法能力名，用来替代原路由中失效的自报置信度门槛。在双模型历史响应回放中，该确定性校验在低于 0.01ms 内拦住全部 280 条未注册虚构工具调用，且对 910 条干净请求与 146 条冲突组对题均保持 0 误杀。</li>
             <li><strong>拦截后的三级降级处理</strong>：当执行层拦下未注册工具时，系统先在后台剥离疑似受污染的长历史，只带「纯净当前清单 + 用户原话」（约 4K token，1–2 秒）快速重问一次；若重问仍不确定，或命中的是改库、发邮件、资金交易等不可逆动作，则弹出确认卡片交由人工审批（HITL，类似 Claude Code 的 <code>Ask</code> 与 OpenAI SDK 的 <code>needs_approval</code>）；同时按登录人角色透传权限白名单（RBAC），让普通角色无法接触高权限接口。</li>
           </ul>
         </div>
