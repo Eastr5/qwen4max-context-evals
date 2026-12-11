@@ -191,18 +191,31 @@ ul,ol{margin:0 0 16px;padding-left:22px}
 li{margin-bottom:6px}
 
 /* Cards */
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 22px}
-@media (max-width:760px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.tldr-flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:8px;align-items:stretch;margin:18px 0 22px}
+.tldr-arrow{display:flex;align-items:center;justify-content:center;color:var(--warm);font-size:18px;font-weight:700;user-select:none}
+@media (max-width:780px){
+  .tldr-flow{grid-template-columns:1fr;gap:6px}
+  .tldr-arrow{transform:rotate(90deg);height:20px}
+}
 .card{background:var(--plane);border:1px solid var(--line);border-radius:8px;padding:15px 16px}
 .card .clabel{font-size:12.5px;color:var(--muted)}
 .card .cval{font-size:23px;font-weight:700;color:var(--ink);line-height:1.25;margin:5px 0;font-variant-numeric:tabular-nums}
 .card .cnote{font-size:12.5px;color:var(--muted);line-height:1.5}
 
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 22px}
-@media (max-width:760px){.grid3{grid-template-columns:1fr}}
-.card.find .n{font-size:12px;font-weight:600;color:var(--warm);letter-spacing:.06em;margin-bottom:6px}
+.card.find{display:flex;flex-direction:column}
+.card.find .n{font-size:12px;font-weight:600;color:var(--warm);letter-spacing:.05em;margin-bottom:6px}
 .card.find h5{margin:0 0 8px;font-size:15px;line-height:1.45;font-weight:600;color:var(--ink)}
-.card.find p{margin:0;font-size:13.5px;line-height:1.68;color:var(--muted)}
+.card.find p{margin:0;font-size:13.5px;line-height:1.68;color:var(--muted);flex:1}
+.card.find .jump{margin-top:10px;font-size:12.5px;color:var(--warm);text-decoration:none;font-weight:500}
+.card.find .jump:hover{text-decoration:underline}
+
+.kpi-hd{
+  font-size:13px;font-weight:600;color:var(--muted);margin:20px 0 10px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;
+}
+.kpi-hd span.sub{font-weight:400;font-size:12.5px;color:var(--faint)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 24px}
+@media (max-width:760px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
 
 .callout{padding:14px 16px;border-radius:8px;border:1px solid var(--line);margin:16px 0 20px;font-size:14.5px;line-height:1.75}
 .callout.blue{background:var(--blue-bg)}
@@ -463,44 +476,53 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       大模型接入外部工具并进入长会话后，应用层每轮都要把工具清单与历史记录一起重发给模型，上下文管理随之成为决定<strong>准确率、推理成本与执行安全</strong>的关键。本文先拆解这类系统的底层调用链路与缓存参数，接着在 Qwen4-Max 和 DeepSeek-V4.1-Flash 上实测长历史对工具路由的影响，发现真正让模型失守的不是长度本身，而是历史中混入的误导性信息；最后从成本与安全两个视角提出覆盖接口参数、执行层准入与记忆运营的三层治理框架（角色权限越高、动作越不可逆，所需护栏越重），并用本地响应存档检验从传统路由沿用过来的置信度门槛为何会反向失效。
     </p>
 
+    <div class="tldr-flow" aria-label="全文三步逻辑顺序">
+      <div class="card find">
+        <div class="n">STEP 01 · 先拆机制（第 01 章）</div>
+        <h5>现代 Agent 上下文是怎么运转的</h5>
+        <p>说明带工具、带记忆的应用里，AI 应用层如何每轮重发历史、本地落盘 JSON 与实际 API 请求如何分离，以及前缀缓存为何对中段变动敏感。</p>
+        <a class="jump" href="#engineering">查看机制拆解 →</a>
+      </div>
+      <div class="tldr-arrow" aria-hidden="true">→</div>
+      <div class="card find">
+        <div class="n">STEP 02 · 再测污染（第 02–04 章）</div>
+        <h5>拆开测“长度”与“过时历史污染”</h5>
+        <p>固定「从 54 个工具里选 1 个」的路由任务，在 Qwen4-Max（1M）与 DeepSeek-V4.1-Flash（256K）上对照纯长历史与混入 74 字过时公告的表现。</p>
+        <a class="jump" href="#design">查看评测与实证 →</a>
+      </div>
+      <div class="tldr-arrow" aria-hidden="true">→</div>
+      <div class="card find">
+        <div class="n">STEP 03 · 最后给治理（第 05 章）</div>
+        <h5>按成本与安全权限落地三层防护</h5>
+        <p>针对实测暴露的缓存击穿、思考反作用与高权限误调用风险，给出「请求前参数 → 执行前白名单与分级审批 → 执行后记忆清理」方案与边界。</p>
+        <a class="jump" href="#governance">查看治理框架 →</a>
+      </div>
+    </div>
+
+    <div class="kpi-hd">
+      <span>核心实测结果一览（对应 Step 02–03）</span>
+      <span class="sub">任务：54 选 1 工具路由 · 38 题 × 双模型 2,005 条请求</span>
+    </div>
     <div class="kpi-grid">
       <div class="card">
-        <div class="clabel">干净历史（双模型 16K→900K）</div>
+        <div class="clabel">① 干净长历史（16K→900K）</div>
         <div class="cval">84%–95%</div>
         <div class="cnote">长度不是瓶颈；Qwen 84%–95%，DeepSeek 16K/256K 均为 92.1%</div>
       </div>
       <div class="card">
-        <div class="clabel">历史混入 74 字假公告</div>
+        <div class="clabel">② 混入 74 字过时公告</div>
         <div class="cval" style="color:var(--crit)">24%–37%</div>
         <div class="cnote">双模型全部跌至三成左右，55%–67% 选了假工具，且与长度无关</div>
       </div>
       <div class="card">
-        <div class="clabel">思考反作用与缓存击穿</div>
+        <div class="clabel">③ 开思考与缓存代价</div>
         <div class="cval" style="color:var(--s1)">-10pt / 67%</div>
         <div class="cnote">冲突下开思考再降 ~10pt、输出 51–61×；中段改写使缓存由 96%+ 跌至 ~67%</div>
       </div>
       <div class="card">
-        <div class="clabel">跨模型置信度倒挂</div>
+        <div class="clabel">④ 置信度倒挂（风控失效）</div>
         <div class="cval" style="color:var(--warn)">错题更自信</div>
         <div class="cnote">Qwen 错 0.916 &gt; 对 0.862；DeepSeek 错 0.897 &gt; 对 0.772；&lt;0.90 误杀 45.9% 对题</div>
-      </div>
-    </div>
-
-    <div class="grid3">
-      <div class="card find">
-        <div class="n">01 · 上下文机制</div>
-        <h5>调用链路与缓存参数决定系统表现</h5>
-        <p>用户只看到首尾问答，中间的云端/本地工具调度、多轮重发、前缀缓存命中、思考开关和流式用量审计，全部由夹在中间的 AI 应用层负责协调。</p>
-      </div>
-      <div class="card find">
-        <div class="n">02 · 污染实证</div>
-        <h5>长度不是主要瓶颈，过时历史冲突会带偏路由</h5>
-        <p>两家模型在干净长历史下均保持九成左右准确率；历史中段混入 74 token 过时公告后，准确率同步跌至三成左右，开思考再降约 10 个点，且击穿后半段前缀缓存。</p>
-      </div>
-      <div class="card find">
-        <div class="n">03 · 治理方案</div>
-        <h5>不能靠模型自报把握分，治理需落到接口与执行层</h5>
-        <p>冲突下模型答错比答对更自信，从传统路由沿用的 0.90 置信度门槛会反向误杀近半对题。生产治理应回到固定前缀、短路由关思考、注册表白名单兜底，以及高危人工确认与角色权限隔离。</p>
       </div>
     </div>
 
