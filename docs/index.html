@@ -1311,9 +1311,34 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       </div>
     </div>
 
-    <div class="callout red">
-      <div class="ctitle">方案边界：静态白名单防不住清单内部的错误重定向</div>
-      静态白名单能够 <strong>100% 拦住清单之外的虚构工具（例如 <code>*-pro</code>）</strong>，但如果历史里的误导信息把合法工具 A 引导成了清单里同样存在的合法工具 B，单靠白名单无法识别。防范这类清单内部的重定向，仍需叠加第二层提到的<strong>高危操作人工确认（HITL）、按角色隔离白名单（RBAC）以及系统指令与历史记忆的来源隔离</strong>。
+    <h3 id="gov-scope">5.3 适用范围与高危工具边界</h3>
+    <p>
+      需要明确的是，上述三层治理方案并不是放之四海而皆准的万能防线，它的有效性与工具本身的形态强相关——在接口可枚举的定制化业务系统里收益最大，而在传统通用底层工具的高风险场景里仍存在明显盲区：
+    </p>
+
+    <div class="case-grid" style="margin-top:12px">
+      <div class="case-box good">
+        <div class="chd">
+          <span class="ct">主要适用：定制化业务工具与技能路由</span>
+          <span class="tag t-green">边界清晰</span>
+        </div>
+        <ul style="margin:6px 0 0;font-size:14px;line-height:1.72">
+          <li><strong>典型场景</strong>：银行内部征信与账单查询接口、企业 CRM/ERP 业务 API、数据中台与 ChatBI 查数工具、审批工单流，以及基于 Markdown/MCP 编排的团队技能路由（Skill Router）。</li>
+          <li><strong>为什么有效</strong>：这类工具的接口名、业务语义和读写权限都由业务方明确定义且可枚举；固定全量前缀可以稳住缓存，白名单能零成本拦住过时历史诱导出的虚构接口，读写分离也便于按工具名直接挂接 RBAC 与审批。</li>
+        </ul>
+      </div>
+
+      <div class="case-box bad">
+        <div class="chd">
+          <span class="ct">防不住的盲区：清单内误导与传统通用高危工具</span>
+          <span class="tag t-red">需下沉至参数层</span>
+        </div>
+        <ul style="margin:6px 0 0;font-size:14px;line-height:1.72">
+          <li><strong>清单内部张冠李戴</strong>：如果历史污染把合法工具 A 引导成清单里同样存在的合法工具 B，静态白名单无法识别，需要配合来源隔离、RBAC 与高危确认。</li>
+          <li><strong>传统通用底层工具的“合法工具名 + 危险参数”</strong>：例如文件删除（<code>delete</code> / <code>rm</code>）、命令行终端（<code>bash</code> / <code>powershell</code>）或通用 SQL 执行器。以<strong>清理 C 盘空间</strong>为例，<code>delete</code> 本身就在合法工具白名单内、且用户已授权清理，但一旦模型受长历史干扰或路径判断出错，把清理范围从临时目录偏到系统目录或个人重要文档，工具名白名单完全拦截不住。</li>
+          <li><strong>补充防线</strong>：面对这类通用高危工具，治理必须从“工具名粒度”下沉到<strong>参数级路径沙箱</strong>（硬禁止系统与敏感目录）、<strong>执行前 Dry-run 清单人工拍板（HITL）</strong>，以及用<strong>回收站/软删除替代不可逆物理删除</strong>。</li>
+        </ul>
+      </div>
     </div>
 
     <!-- ==================== APPENDIX ==================== -->
