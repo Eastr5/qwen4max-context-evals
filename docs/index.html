@@ -199,6 +199,7 @@ li{margin-bottom:6px}
 .seq-swatch{display:inline-block;width:22px;height:0;border-top:2.2px solid var(--ink);position:relative}
 .seq-swatch::after{content:"";position:absolute;right:-2px;top:-4.5px;border-left:5px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
 .seq-swatch.sw-api{border-top-color:var(--s1);color:var(--s1)}
+.seq-swatch.sw-ctrl{border-top-style:dashed;border-top-color:var(--warm);color:var(--warm)}
 .seq-swatch.sw-local{border-top-color:var(--ink);color:var(--ink)}
 .seq-swatch.sw-warn{border-top-color:var(--crit);color:var(--crit)}
 .seq-swatch.sw-warn-dash{border-top-style:dashed;border-top-color:var(--crit);color:var(--crit)}
@@ -459,10 +460,11 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
           <div class="album-sub" id="slideSub"></div>
         </div>
         <div class="seq-legend" aria-label="箭头颜色图例">
-          <span class="seq-legend-item"><span class="seq-swatch sw-api"></span><strong>蓝色实线</strong> = 发起一次大模型 API 调用（POST）</span>
-          <span class="seq-legend-item"><span class="seq-swatch sw-local"></span>黑色实线 = 用户提问 / 本地执行与派发</span>
-          <span class="seq-legend-item"><span class="seq-swatch sw-warn"></span>红色实线 = 关键中断（tool_calls / 审批 / 报错 / 污染）</span>
-          <span class="seq-legend-item"><span class="seq-swatch sw-ret"></span>灰色虚线 = 结果回传 / 流式展示</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-api"></span><strong>蓝色实线</strong> = 发起大模型 API 调用（POST）</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-ctrl"></span><strong>暖金虚线</strong> = 返回 tool_calls 指令 / 事件回调</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-warn"></span><strong>红色实线</strong> = 风险 / 高危拦截 / 报错 / 污染</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-local"></span>黑/白实线 = 用户提问 / 本地执行与派发</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-ret"></span>灰色虚线 = 普通结果回传 / 流式正文</span>
         </div>
         <div class="seq-wrap" id="seqCanvas"></div>
       </div>
@@ -1374,7 +1376,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
       steps: [
         {from:0, to:1, label:"1. 提问：查一下张三上月贷款余额", style:"solid"},
         {from:1, to:2, label:"2. 第 1 轮 POST：messages + 自定义 tools 清单 + stream=true", style:"accent"},
-        {from:2, to:1, label:"3. 返回 tool_calls 指令：query_loan(name='张三') [模型停手]", style:"warn"},
+        {from:2, to:1, label:"3. 返回 tool_calls 指令：query_loan(name='张三') [模型停手]", style:"ctrl"},
         {from:1, to:3, label:"4. AI 应用层替用户去查内网数据库（模型本身不碰库）", style:"solid"},
         {from:3, to:1, label:"5. 返回真实查询结果：50,000 元", style:"dash"},
         {from:1, to:2, label:"6. 第 2 轮 POST：原对话 + role:'tool' 查询结果", style:"accent"},
@@ -1402,7 +1404,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
       steps: [
         {from:0, to:1, label:"1. 提问：查张三余额并生成对账单 PDF 存档", style:"solid"},
         {from:1, to:2, label:"2. 第 1 轮 POST：messages + 全量 tools", style:"accent"},
-        {from:2, to:1, label:"3. 返回 tool_calls：query_loan() [finish='tool-calls']", style:"warn"},
+        {from:2, to:1, label:"3. 返回 tool_calls：query_loan() [finish='tool-calls']", style:"ctrl"},
         {from:1, to:3, label:"4. 查库拿结果，追加进本地消息列表，继续循环", style:"solid"},
         {from:1, to:2, label:"5. 第 2 轮 POST（历史持续滚长）→ 返回 export_pdf()", style:"accent"},
         {from:1, to:3, label:"6. 导出 PDF，将工具结果追加进本地消息列表", style:"solid"},
@@ -1432,7 +1434,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
       steps: [
         {from:0, to:1, label:"1. 提问：把风险报告邮件发给全行主管", style:"solid"},
         {from:1, to:2, label:"2. 第 1 轮 POST：messages + tools", style:"accent"},
-        {from:2, to:1, label:"3. 返回 tool_calls：send_email(to='全行主管')", style:"warn"},
+        {from:2, to:1, label:"3. 返回 tool_calls：send_email(to='全行主管')", style:"ctrl"},
         {from:1, to:0, label:"4. 命中高危规则，挂起循环！弹窗请用户确认", style:"warn"},
         {from:0, to:1, label:"5. 用户点击「同意」或「拒绝」（写入 synthetic 记录）", style:"solid"},
         {from:1, to:3, label:"6. 仅同意时真正调用 send_email（拒绝则跳过执行）", style:"solid"},
@@ -1462,7 +1464,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:0, to:1, label:"1. 提问：对比 A、B 两家公司近三年营收", style:"solid"},
         {from:1, to:2, label:"2. 第 1 轮 POST：enable_thinking=true + prompt_cache_key + include_usage", style:"accent"},
         {from:2, to:1, label:"3. 读 Cache 后先吐思考流：delta.reasoning_content", style:"dash"},
-        {from:2, to:1, label:"4. 一次并行吐出 2 条指令：query('A') 与 query('B')", style:"warn"},
+        {from:2, to:1, label:"4. 一次并行吐出 2 条指令：query('A') 与 query('B')", style:"ctrl"},
         {from:1, to:3, label:"5. 应用层并发查 A 与 B（省一半等待时间）", style:"solid"},
         {from:1, to:2, label:"6. 第 2 轮 POST：一次性喂回两份 tool 结果请求对比结论", style:"accent"},
         {from:2, to:1, label:"7. 流式输出结论，末尾附 usage 账单（含 cached_tokens 与 reasoning_tokens）", style:"dash"}
@@ -1568,7 +1570,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:1, to:3, label:"2. 第 1 轮 POST：模型决定调用后台任务工具（run_background_eval）", style:"accent"},
         {from:1, to:2, label:"3. 应用层启动后台 Worker，主会话落盘 idle 休眠（不占显存）", style:"solid"},
         {from:1, to:0, label:"4. 提示用户“已后台启动，完成后自动通知”（用户无需干等）", style:"dash"},
-        {from:2, to:1, label:"5. 10 分钟后后台跑完，发高优事件（synthetic）唤醒调度器", style:"warn"},
+        {from:2, to:1, label:"5. 10 分钟后后台跑完，发高优事件（synthetic）唤醒调度器", style:"ctrl"},
         {from:1, to:3, label:"6. 第 2 轮 POST：重新加载会话存档 + 后台汇总结果，请求生成报告", style:"accent"},
         {from:1, to:0, label:"7. 主动推送完成通知与最终分析结论", style:"dash"}
       ],
@@ -1611,6 +1613,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     const strokeMap = {
       solid: "var(--ink)",
       accent: "var(--s1)",
+      ctrl: "var(--warm)",
       warn: "var(--crit)",
       dash: "var(--muted)"
     };
@@ -1619,11 +1622,12 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     svg += `<defs>
       <marker id="seq_m_ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker>
       <marker id="seq_m_acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--s1)"/></marker>
+      <marker id="seq_m_ctrl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--warm)"/></marker>
       <marker id="seq_m_warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--crit)"/></marker>
       <marker id="seq_m_mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker>
     </defs>`;
 
-    const markerMap = {solid:"url(#seq_m_ink)", accent:"url(#seq_m_acc)", warn:"url(#seq_m_warn)", dash:"url(#seq_m_mut)"};
+    const markerMap = {solid:"url(#seq_m_ink)", accent:"url(#seq_m_acc)", ctrl:"url(#seq_m_ctrl)", warn:"url(#seq_m_warn)", dash:"url(#seq_m_mut)"};
 
     slide.actors.forEach((name, i) => {
       const x = xs[i];
@@ -1639,13 +1643,15 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
       const dir = x2 > x1 ? 1 : -1;
       const sx1 = x1 + dir * 5, sx2 = x2 - dir * 7;
       const col = strokeMap[st.style] || "var(--ink)";
-      const dash = st.style === "dash" ? ' stroke-dasharray="6 4"' : "";
+      const dash = (st.style === "dash" || st.style === "ctrl") ? ' stroke-dasharray="6 4"' : "";
       svg += `<line x1="${sx1}" y1="${y}" x2="${sx2}" y2="${y}" stroke="${col}" stroke-width="2"${dash} marker-end="${markerMap[st.style]}"/>`;
       const midX = (x1 + x2) / 2;
       const approxW = Math.min(W - 24, Math.max(150, Math.ceil(estTextWidth(st.label, 14) + 24)));
       const clampedX = Math.max(approxW/2 + 8, Math.min(W - approxW/2 - 8, midX));
       svg += `<rect x="${clampedX - approxW/2}" y="${y - 27}" width="${approxW}" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>`;
-      svg += `<text x="${clampedX}" y="${y - 11}" text-anchor="middle" font-size="14" fill="${st.style==='warn'?'var(--crit)':(st.style==='accent'?'var(--s1)':'var(--text)')}" font-weight="${st.style==='warn'||st.style==='accent'?'600':'400'}">${esc(st.label)}</text>`;
+      const txtCol = st.style==='warn'?'var(--crit)':(st.style==='accent'?'var(--s1)':(st.style==='ctrl'?'var(--warm)':'var(--text)'));
+      const txtWt = (st.style==='warn'||st.style==='accent'||st.style==='ctrl')?'600':'400';
+      svg += `<text x="${clampedX}" y="${y - 11}" text-anchor="middle" font-size="14" fill="${txtCol}" font-weight="${txtWt}">${esc(st.label)}</text>`;
     });
 
     svg += `</svg>`;
