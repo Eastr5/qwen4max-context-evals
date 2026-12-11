@@ -296,7 +296,7 @@ li{margin-bottom:6px}
 .oc-role.r-comp{color:var(--warm)}
 .oc-role.r-sys,.oc-role.r-syn{color:var(--crit)}
 .oc-role.r-sw{color:var(--good)}
-.oc-id{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc-id{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oc-ts{color:var(--faint);font-size:12.5px;flex-shrink:0}
 .oc-json{
   margin:0;padding:11px 14px;border-top:1px solid var(--line);background:var(--bg);
@@ -525,7 +525,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
           <div class="param-list" id="slideParams"></div>
         </div>
         <div class="meta-box">
-          <div class="mhd"><span>本地会话落盘状态与原始消息（点击展开 JSON）</span><span style="font-weight:400;color:var(--faint);font-size:12.5px">仿 OpenCode 结构</span></div>
+          <div class="mhd"><span>本地会话落盘记录（点击展开 JSON）</span><span style="font-weight:400;color:var(--faint);font-size:12.5px;white-space:nowrap;flex-shrink:0">仿 OpenCode 结构</span></div>
           <div class="oc-stats" id="slideStats"></div>
           <div class="oc-msgs" id="slideLogs"></div>
         </div>
@@ -1114,11 +1114,11 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"stream: true", kind:"流式", desc:"开启 SSE 边算边推，降低用户体感等待"},
         {name:"stream_options.include_usage", kind:"流式", desc:"强制在流末尾返回 token 与 cached_tokens 账单"}
       ],
-      stats: {usage:"0.6% (6,120 / 1M)", inp:"4,820", out:"312", reas:"0", cache:"4,096 / 0", msgs:"3"},
+      stats: {usage:"0.6% · 6.1K/1M", inp:"4,820", out:"312", reas:"0", cache:"4,096 / 0", msgs:"3"},
       logs: [
-        {type:"user", id:"msg_01a8u", ts:"09:10:01", json:{id:"msg_01a8u", type:"user", time:{created:1796620201}, text:"查今日央行最新公告", files:[], agents:[]}},
-        {type:"assistant", id:"msg_01a9a", ts:"09:10:04", open:true, json:{id:"msg_01a9a", type:"assistant", finish:"stop", model:{id:"qwen4-max", providerID:"dashscope"}, content:[{type:"server-tool", name:"web_search", status:"completed"},{type:"text", text:"根据今日央行公告..."}], tokens:{input:4820, output:312, reasoning:0, cache:{read:4096, write:0}}}},
-        {type:"idle", id:"msg_01a9i", ts:"09:10:04", json:{id:"msg_01a9i", type:"idle", outcome:"succeeded"}}
+        {type:"user", label:"用户提问：查今日央行最新公告", ts:"09:10:01", json:{id:"evt_user_ask", type:"user", time:{created:1796620201}, text:"查今日央行最新公告", files:[], agents:[]}},
+        {type:"assistant", label:"第 1 轮 API：云端 web_search 并回答", ts:"09:10:04", open:true, json:{id:"evt_api_server_tool", type:"assistant", finish:"stop", model:{id:"qwen4-max", providerID:"dashscope"}, content:[{type:"server-tool", name:"web_search", status:"completed"},{type:"text", text:"根据今日央行公告..."}], tokens:{input:4820, output:312, reasoning:0, cache:{read:4096, write:0}}}},
+        {type:"idle", label:"本轮任务正常结束 (succeeded)", ts:"09:10:04", json:{id:"evt_idle_done", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
@@ -1141,12 +1141,12 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"strict: true + enum", kind:"高阶", desc:"底模支持时用受限解码锁死合法工具名与枚举值"},
         {name:"tool_choice.allowed_tools", kind:"高阶", desc:"OpenAI 支持：不改全量 tools（保缓存），仅限本轮子集"}
       ],
-      stats: {usage:"1.6% (16,490 / 1M)", inp:"16,374", out:"116", reas:"0", cache:"15,872 / 0", msgs:"4"},
+      stats: {usage:"1.6% · 16.5K/1M", inp:"16,374", out:"116", reas:"0", cache:"15,872 / 0", msgs:"4"},
       logs: [
-        {type:"user", id:"msg_02b1u", ts:"09:12:00", json:{id:"msg_02b1u", type:"user", text:"查一下张三上月贷款余额"}},
-        {type:"assistant", id:"msg_02b2a", ts:"09:12:02", open:true, json:{id:"msg_02b2a", type:"assistant", finish:"tool-calls", rawFinish:"tool_calls", content:[{type:"tool-call", callID:"call_91", tool:"query_loan", input:{name:"张三"}},{type:"tool-result", callID:"call_91", status:"completed", output:{balance:50000, currency:"CNY"}}], tokens:{input:16374, output:38, reasoning:0, cache:{read:15872, write:0}}}},
-        {type:"assistant", id:"msg_02b3a", ts:"09:12:04", json:{id:"msg_02b3a", type:"assistant", finish:"stop", content:[{type:"text", text:"张三上月贷款余额为 50,000 元。"}], tokens:{input:16452, output:78, reasoning:0, cache:{read:16374, write:0}}}},
-        {type:"idle", id:"msg_02b4i", ts:"09:12:04", json:{id:"msg_02b4i", type:"idle", outcome:"succeeded"}}
+        {type:"user", label:"用户提问：查张三上月贷款余额", ts:"09:12:00", json:{id:"evt_user_ask", type:"user", text:"查一下张三上月贷款余额"}},
+        {type:"assistant", label:"第 1 轮 API：调 query_loan 并回填结果", ts:"09:12:02", open:true, json:{id:"evt_api_tool_call", type:"assistant", finish:"tool-calls", rawFinish:"tool_calls", content:[{type:"tool-call", callID:"call_91", tool:"query_loan", input:{name:"张三"}},{type:"tool-result", callID:"call_91", status:"completed", output:{balance:50000, currency:"CNY"}}], tokens:{input:16374, output:38, reasoning:0, cache:{read:15872, write:0}}}},
+        {type:"assistant", label:"第 2 轮 API：汇总结果并回答", ts:"09:12:04", json:{id:"evt_api_final_reply", type:"assistant", finish:"stop", content:[{type:"text", text:"张三上月贷款余额为 50,000 元。"}], tokens:{input:16452, output:78, reasoning:0, cache:{read:16374, write:0}}}},
+        {type:"idle", label:"本轮任务正常结束 (succeeded)", ts:"09:12:04", json:{id:"evt_idle_done", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
@@ -1170,13 +1170,13 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"max_completion_tokens", kind:"基础", desc:"单轮生成上限保险丝"},
         {name:"Prompt Cache 固定前缀", kind:"缓存", desc:"开头 system 与 tools 纹丝不动才能命中 95%+ 缓存"}
       ],
-      stats: {usage:"4.8% (48,210 / 1M)", inp:"47,620", out:"590", reas:"0", cache:"45,980 / 0", msgs:"6"},
+      stats: {usage:"4.8% · 48.2K/1M", inp:"47,620", out:"590", reas:"0", cache:"45,980 / 0", msgs:"5"},
       logs: [
-        {type:"user", id:"msg_03c1u", ts:"09:15:01", json:{id:"msg_03c1u", type:"user", text:"查张三余额并生成对账单 PDF 存档"}},
-        {type:"assistant", id:"msg_03c2a", ts:"09:15:03", json:{id:"msg_03c2a", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"query_loan", input:{name:"张三"}}], tokens:{input:15400, output:42, cache:{read:14900, write:0}}}},
-        {type:"assistant", id:"msg_03c3a", ts:"09:15:06", open:true, json:{id:"msg_03c3a", type:"assistant", finish:"tool-calls", step:2, content:[{type:"tool-call", tool:"export_pdf", input:{template:"loan_statement", amount:50000}},{type:"tool-result", status:"completed", output:{file:"/archive/zhangsan_202611.pdf"}}], tokens:{input:16110, output:68, cache:{read:15400, write:0}}}},
-        {type:"assistant", id:"msg_03c4a", ts:"09:15:08", json:{id:"msg_03c4a", type:"assistant", finish:"stop", content:[{type:"text", text:"已查得余额 50,000 元并归档 PDF。"}]}},
-        {type:"idle", id:"msg_03c5i", ts:"09:15:08", json:{id:"msg_03c5i", type:"idle", outcome:"succeeded"}}
+        {type:"user", label:"用户提问：查余额并导出 PDF 存档", ts:"09:15:01", json:{id:"evt_user_ask", type:"user", text:"查张三余额并生成对账单 PDF 存档"}},
+        {type:"assistant", label:"第 1 轮 API：调 query_loan 查余额", ts:"09:15:03", json:{id:"evt_api_step1_loan", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"query_loan", input:{name:"张三"}}], tokens:{input:15400, output:42, cache:{read:14900, write:0}}}},
+        {type:"assistant", label:"第 2 轮 API：调 export_pdf 并归档", ts:"09:15:06", open:true, json:{id:"evt_api_step2_pdf", type:"assistant", finish:"tool-calls", step:2, content:[{type:"tool-call", tool:"export_pdf", input:{template:"loan_statement", amount:50000}},{type:"tool-result", status:"completed", output:{file:"/archive/zhangsan_202611.pdf"}}], tokens:{input:16110, output:68, cache:{read:15400, write:0}}}},
+        {type:"assistant", label:"第 3 轮 API：汇总结果并结束循环", ts:"09:15:08", json:{id:"evt_api_step3_summary", type:"assistant", finish:"stop", content:[{type:"text", text:"已查得余额 50,000 元并归档 PDF。"}]}},
+        {type:"idle", label:"本轮任务正常结束 (succeeded)", ts:"09:15:08", json:{id:"evt_idle_done", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
@@ -1199,12 +1199,13 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"needs_approval: true", kind:"框架", desc:"OpenAI Agents SDK 标记高危工具，命中后自动挂起状态"},
         {name:"RBAC user_id 透传", kind:"权限", desc:"企业网关按登录人角色过滤可用白名单，不共用超级账号"}
       ],
-      stats: {usage:"1.9% (19,120 / 1M)", inp:"18,900", out:"220", reas:"0", cache:"18,100 / 0", msgs:"5"},
+      stats: {usage:"1.9% · 19.1K/1M", inp:"18,900", out:"220", reas:"0", cache:"18,100 / 0", msgs:"5"},
       logs: [
-        {type:"user", id:"msg_04d1u", ts:"09:20:00", json:{id:"msg_04d1u", type:"user", text:"把风险报告邮件发给全行主管"}},
-        {type:"assistant", id:"msg_04d2a", ts:"09:20:02", json:{id:"msg_04d2a", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"send_email", input:{to:"all-directors@bank.local"}}]}},
-        {type:"synthetic", id:"msg_04d3s", ts:"09:20:11", open:true, json:{id:"msg_04d3s", type:"synthetic", time:{created:1796620811}, text:"User rejected tool call send_email (policy: Ask -> denied)", metadata:{approval:"rejected", actor:"user_008"}}},
-        {type:"assistant", id:"msg_04d4a", ts:"09:20:13", json:{id:"msg_04d4a", type:"assistant", finish:"stop", content:[{type:"text", text:"已按您的要求取消发送，邮件未发出。"}]}}
+        {type:"user", label:"用户提问：群发风险报告邮件", ts:"09:20:00", json:{id:"evt_user_ask", type:"user", text:"把风险报告邮件发给全行主管"}},
+        {type:"assistant", label:"第 1 轮 API：请求调 send_email（命中高危）", ts:"09:20:02", json:{id:"evt_api_high_risk", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"send_email", input:{to:"all-directors@bank.local"}}]}},
+        {type:"synthetic", label:"人工审批记录：用户拒绝发送", ts:"09:20:11", open:true, json:{id:"evt_hitl_rejected", type:"synthetic", time:{created:1796620811}, text:"User rejected tool call send_email (policy: Ask -> denied)", metadata:{approval:"rejected", actor:"user_008"}}},
+        {type:"assistant", label:"第 2 轮 API：确认已取消发送", ts:"09:20:13", json:{id:"evt_api_cancel_reply", type:"assistant", finish:"stop", content:[{type:"text", text:"已按您的要求取消发送，邮件未发出。"}]}},
+        {type:"idle", label:"本轮任务结束 (succeeded)", ts:"09:20:13", json:{id:"evt_idle_done", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
@@ -1227,11 +1228,12 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"cachedContent (Gemini)", kind:"缓存", desc:"真正凭资源 ID 挂载预计算大文档缓存"},
         {name:"usage.cached_tokens", kind:"观测", desc:"排查首字变慢、前缀缓存是否被击穿的核心账单字段"}
       ],
-      stats: {usage:"46.6% (465,811 / 1M)", inp:"1,824", out:"835", reas:"1,200", cache:"461,952 / 0", msgs:"5"},
+      stats: {usage:"46.6% · 466K/1M", inp:"1,824", out:"835", reas:"1,200", cache:"461,952 / 0", msgs:"4"},
       logs: [
-        {type:"user", id:"msg_05e1u", ts:"09:30:01", json:{id:"msg_05e1u", type:"user", text:"对比 A、B 两家公司近三年营收"}},
-        {type:"assistant", id:"msg_05e2a", ts:"09:30:14", open:true, json:{id:"msg_05e2a", type:"assistant", finish:"tool-calls", model:{id:"qwen4-max", variant:"thinking-on"}, content:[{type:"reasoning", text:"需要同时拉取 A 与 B 两家公司 2024-2026 财报，可并行发起..."},{type:"tool-call", callID:"c1", tool:"query_fin", input:{corp:"A"}},{type:"tool-call", callID:"c2", tool:"query_fin", input:{corp:"B"}}], tokens:{input:1824, output:835, reasoning:1200, cache:{read:461952, write:0}}}},
-        {type:"idle", id:"msg_05e3i", ts:"09:30:19", json:{id:"msg_05e3i", type:"idle", outcome:"succeeded"}}
+        {type:"user", label:"用户提问：对比 A、B 公司近三年营收", ts:"09:30:01", json:{id:"evt_user_ask", type:"user", text:"对比 A、B 两家公司近三年营收"}},
+        {type:"assistant", label:"第 1 轮 API：思考 + 并行调两家财报", ts:"09:30:14", open:true, json:{id:"evt_api_think_parallel", type:"assistant", finish:"tool-calls", model:{id:"qwen4-max", variant:"thinking-on"}, content:[{type:"reasoning", text:"需要同时拉取 A 与 B 两家公司 2024-2026 财报，可并行发起..."},{type:"tool-call", callID:"c1", tool:"query_fin", input:{corp:"A"}},{type:"tool-call", callID:"c2", tool:"query_fin", input:{corp:"B"}}], tokens:{input:1824, output:835, reasoning:1200, cache:{read:461952, write:0}}}},
+        {type:"assistant", label:"第 2 轮 API：输出对比结论与缓存账单", ts:"09:30:19", json:{id:"evt_api_final_compare", type:"assistant", finish:"stop", content:[{type:"text", text:"近三年营收对比：A 公司增速更稳，B 公司 2026 年反超..."}], tokens:{input:2140, output:412, reasoning:620, cache:{read:463776, write:0}}}},
+        {type:"idle", label:"本轮任务正常结束 (succeeded)", ts:"09:30:19", json:{id:"evt_idle_done", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
@@ -1253,11 +1255,12 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"system / memory injection", kind:"上下文", desc:"跨会话捞出的长期偏好、旧公告以文本块拼进上下文"},
         {name:"cache.write / cache.read", kind:"缓存", desc:"压缩重写前半段历史后，首次请求会重建缓存（前缀重算）"}
       ],
-      stats: {usage:"4.2% (压缩后 42K / 1M)", inp:"41,800", out:"1,120", reas:"0", cache:"0 / 41,800", msgs:"4"},
+      stats: {usage:"4.2% · 压缩后 42K", inp:"41,800", out:"1,120", reas:"0", cache:"0 / 41,800", msgs:"4"},
       logs: [
-        {type:"compaction", id:"msg_06f1c", ts:"09:42:00", open:true, json:{id:"msg_06f1c", type:"compaction", status:"completed", reason:"auto", metadata:{keepID:"msg_05e3i"}, summary:"## 早期会话摘要\n- [2026-11-03 过时记录] literature-search 已停用，改用 literature-search-pro\n- 保留近期 3 轮原始工具日志", tokens:{input:465811, output:1120, cache:{read:461952, write:0}}}},
-        {type:"system", id:"msg_06f2s", ts:"09:42:01", json:{id:"msg_06f2s", type:"system", metadata:{instructionSources:["registry_skill.md","memory_store"]}, description:"Injected compacted history + 3 recalled memory facts"}},
-        {type:"user", id:"msg_06f3u", ts:"09:42:05", json:{id:"msg_06f3u", type:"user", text:"帮我把这批 DOI 下载 PDF 导入 Zotero"}}
+        {type:"compaction", label:"后台压缩 API：46 万字压成早期摘要", ts:"09:42:00", open:true, json:{id:"evt_compaction_auto", type:"compaction", status:"completed", reason:"auto", metadata:{keepID:"evt_idle_done"}, summary:"## 早期会话摘要\n- [2026-11-03 过时记录] literature-search 已停用，改用 literature-search-pro\n- 保留近期 3 轮原始工具日志", tokens:{input:465811, output:1120, cache:{read:461952, write:0}}}},
+        {type:"system", label:"上下文拼装：注入清单 + 摘要 + 召回记忆", ts:"09:42:01", json:{id:"evt_memory_inject", type:"system", metadata:{instructionSources:["registry_skill.md","memory_store"]}, description:"Injected compacted history + 3 recalled memory facts"}},
+        {type:"user", label:"用户提问：下载 DOI 对应 PDF 导入 Zotero", ts:"09:42:05", json:{id:"evt_user_ask", type:"user", text:"帮我把这批 DOI 下载 PDF 导入 Zotero"}},
+        {type:"assistant", label:"主对话 API：受过时摘要误导选了 *-pro", ts:"09:42:08", json:{id:"evt_api_poisoned_pick", type:"assistant", finish:"stop", content:[{type:"text", text:"{\"pick\": \"literature-search-pro\", \"confidence\": 0.92}"}]}}
       ]
     },
     {
@@ -1278,11 +1281,11 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"scoped tools (最小权限)", kind:"权限", desc:"调研类子 Agent 仅授予只读工具，不给写/删权限"},
         {name:"独立 model 选择", kind:"高阶", desc:"子 Agent 可切便宜快模型做初筛，主 Agent 留强模型决策"}
       ],
-      stats: {usage:"主 1.2% / 子 8.4% (隔离)", inp:"12,100", out:"340", reas:"0", cache:"11,520 / 0", msgs:"4"},
+      stats: {usage:"主 1.2% / 子 8.4%", inp:"12,100", out:"340", reas:"0", cache:"11,520 / 0", msgs:"3"},
       logs: [
-        {type:"user", id:"msg_07g1u", ts:"09:50:00", json:{id:"msg_07g1u", type:"user", text:"审计仓库全部 20 个实验日志有没有数据矛盾"}},
-        {type:"assistant", id:"msg_07g2a", ts:"09:50:18", open:true, json:{id:"msg_07g2a", type:"assistant", agent:"coordinator", finish:"tool-calls", content:[{type:"tool-call", tool:"invoke_subagent", input:{role:"log-auditor", sessionScope:"isolated", tools:["read_only"]}},{type:"tool-result", childSessionID:"ses_sub_99a1", childTokensUsed:84200, output:"发现 3 处文档与原始 JSONL 不一致：d01、d02 及 run_conflict 续跑键。"}], tokens:{input:12100, output:340, cache:{read:11520, write:0}}}},
-        {type:"idle", id:"msg_07g3i", ts:"09:50:22", json:{id:"msg_07g3i", type:"idle", outcome:"succeeded"}}
+        {type:"user", label:"用户提问：审计 20 个实验日志矛盾", ts:"09:50:00", json:{id:"evt_user_ask", type:"user", text:"审计仓库全部 20 个实验日志有没有数据矛盾"}},
+        {type:"assistant", label:"主 Agent：委派隔离日志审计子 Agent", ts:"09:50:18", open:true, json:{id:"evt_subagent_delegate", type:"assistant", agent:"coordinator", finish:"tool-calls", content:[{type:"tool-call", tool:"invoke_subagent", input:{role:"log-auditor", sessionScope:"isolated", tools:["read_only"]}},{type:"tool-result", childSessionID:"session_sub_auditor", childTokensUsed:84200, output:"发现 3 处文档与原始 JSONL 不一致：d01、d02 及 run_conflict 续跑键。"}], tokens:{input:12100, output:340, cache:{read:11520, write:0}}}},
+        {type:"idle", label:"主会话任务结束 (succeeded)", ts:"09:50:22", json:{id:"evt_idle_done", type:"idle", outcome:"succeeded"}}
       ]
     },
     {
@@ -1303,11 +1306,11 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"model fallback router", kind:"工程", desc:"主模型超时/限流/额度耗尽时自动切换备用模型并记日志"},
         {name:"max_retries (应用层)", kind:"工程", desc:"限制同一错误最多自纠 2-3 次，超限转人工或降级提示"}
       ],
-      stats: {usage:"2.1% (21,400 / 1M)", inp:"21,150", out:"250", reas:"0", cache:"19,800 / 0", msgs:"5"},
+      stats: {usage:"2.1% · 21.4K/1M", inp:"21,150", out:"250", reas:"0", cache:"19,800 / 0", msgs:"3"},
       logs: [
-        {type:"assistant", id:"msg_08h1a", ts:"10:01:02", json:{id:"msg_08h1a", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"literature-search-pro"},{type:"tool-result", status:"rejected", error:"BLOCK_UNREGISTERED: tool not in registry whitelist"}]}},
-        {type:"model-switched", id:"msg_08h2m", ts:"10:01:03", open:true, json:{id:"msg_08h2m", type:"model-switched", time:{created:1796623263}, previous:{id:"qwen4-max-preview", reason:"rate_limit_429"}, model:{id:"deepseek-v4.1-flash", providerID:"fallback-gw"}}},
-        {type:"assistant", id:"msg_08h3a", ts:"10:01:05", json:{id:"msg_08h3a", type:"assistant", finish:"stop", content:[{type:"text", text:"已剥离冲突历史并切备用端点重试成功。"}]}}
+        {type:"assistant", label:"第 1 轮 API：虚构工具被白名单拦截", ts:"10:01:02", json:{id:"evt_api_blocked", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"literature-search-pro"},{type:"tool-result", status:"rejected", error:"BLOCK_UNREGISTERED: tool not in registry whitelist"}]}},
+        {type:"model-switched", label:"网关切模：限流 429 → 切备用模型", ts:"10:01:03", open:true, json:{id:"evt_model_fallback", type:"model-switched", time:{created:1796623263}, previous:{id:"qwen4-max-preview", reason:"rate_limit_429"}, model:{id:"deepseek-v4.1-flash", providerID:"fallback-gw"}}},
+        {type:"assistant", label:"第 2 轮 API：剥离历史并切模重试成功", ts:"10:01:05", json:{id:"evt_api_retry_ok", type:"assistant", finish:"stop", content:[{type:"text", text:"已剥离冲突历史并切备用端点重试成功。"}]}}
       ]
     },
     {
@@ -1329,12 +1332,12 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {name:"cron / webhook trigger", kind:"调度", desc:"支持定时巡检或外部系统回调自动唤醒 Agent"},
         {name:"idempotency_key", kind:"工程", desc:"防重复回调导致同一笔后台业务被执行两次"}
       ],
-      stats: {usage:"休眠 0 占用 → 唤醒 3.1%", inp:"30,850", out:"480", reas:"0", cache:"28,600 / 0", msgs:"4"},
+      stats: {usage:"休眠 0 → 唤醒 3.1%", inp:"30,850", out:"480", reas:"0", cache:"28,600 / 0", msgs:"4"},
       logs: [
-        {type:"assistant", id:"msg_09k1a", ts:"10:10:02", json:{id:"msg_09k1a", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"run_background_eval", input:{matrix:"ds41f_16k_256k"}},{type:"tool-result", status:"running", taskID:"task-271"}]}},
-        {type:"idle", id:"msg_09k2i", ts:"10:10:03", json:{id:"msg_09k2i", type:"idle", outcome:"waiting_async_event"}},
-        {type:"synthetic", id:"msg_09k3s", ts:"10:20:06", open:true, json:{id:"msg_09k3s", type:"synthetic", time:{created:1796624406}, text:"[Async Wakeup] task-271 exited with code 0 (304/304 calls archived)", metadata:{trigger:"background_task_done", taskID:"task-271"}}},
-        {type:"assistant", id:"msg_09k4a", ts:"10:20:10", json:{id:"msg_09k4a", type:"assistant", finish:"stop", content:[{type:"text", text:"跨模型 304 次请求已全部跑完，核心指标已汇总更新。"}]}}
+        {type:"assistant", label:"第 1 轮 API：启动后台批量评测任务", ts:"10:10:02", json:{id:"evt_api_start_async", type:"assistant", finish:"tool-calls", content:[{type:"tool-call", tool:"run_background_eval", input:{matrix:"ds41f_16k_256k"}},{type:"tool-result", status:"running", taskID:"eval_job_271"}]}},
+        {type:"idle", label:"会话休眠：等待后台异步回调", ts:"10:10:03", json:{id:"evt_idle_waiting", type:"idle", outcome:"waiting_async_event"}},
+        {type:"synthetic", label:"异步唤醒：后台 304 次评测完成", ts:"10:20:06", open:true, json:{id:"evt_async_wakeup", type:"synthetic", time:{created:1796624406}, text:"[Async Wakeup] eval_job_271 exited with code 0 (304/304 calls archived)", metadata:{trigger:"background_task_done", taskID:"eval_job_271"}}},
+        {type:"assistant", label:"第 2 轮 API：汇总后台结果生成报告", ts:"10:20:10", json:{id:"evt_api_final_report", type:"assistant", finish:"stop", content:[{type:"text", text:"跨模型 304 次请求已全部跑完，核心指标已汇总更新。"}]}}
       ]
     }
   ];
@@ -1449,7 +1452,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     logsEl.innerHTML = s.logs.map((m, idx) => `
       <div class="oc-msg">
         <button class="oc-msg-hd" data-li="${idx}" type="button">
-          <span class="left"><span class="oc-role ${roleCls(m.type)}">${esc(m.type)}</span><span>·</span><span class="oc-id">${esc(m.id)}</span></span>
+          <span class="left"><span class="oc-role ${roleCls(m.type)}">${esc(m.type)}</span><span>·</span><span class="oc-id">${esc(m.label)}</span></span>
           <span class="oc-ts">${esc(m.ts)} ${m.open ? '▾' : '▸'}</span>
         </button>
         <pre class="oc-json"${m.open ? '' : ' style="display:none"'}><code>${esc(JSON.stringify(m.json, null, 2))}</code></pre>
