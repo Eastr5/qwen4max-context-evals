@@ -469,7 +469,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
 
       <div class="album-meta">
         <div class="meta-box">
-          <div class="mhd">这一幕生效的关键参数（基础 vs 高阶）</div>
+          <div class="mhd"><span>这一幕生效的关键参数与控制机制</span><span style="font-weight:400;color:var(--faint);font-size:12.5px;white-space:nowrap;flex-shrink:0">API 基础 / 高阶 / 应用层</span></div>
           <div class="param-list" id="slideParams"></div>
         </div>
         <div class="meta-box">
@@ -1354,10 +1354,10 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:1, to:0, label:"6. 前端逐字渲染回答", style:"dash"}
       ],
       params: [
-        {name:"model / messages", kind:"基础", desc:"指定模型快照，装入 system、历史与当前提问"},
-        {name:"tools: [{type:'web_search'}]", kind:"高阶", desc:"声明启用厂商托管的云端工具，本地无需写实现"},
-        {name:"stream: true", kind:"流式", desc:"开启 SSE 边算边推，降低用户体感等待"},
-        {name:"stream_options.include_usage", kind:"流式", desc:"强制在流末尾返回 token 与 cached_tokens 账单"}
+        {name:"model / messages", kind:"API 基础", desc:"指定模型快照，装入 system、历史与当前提问"},
+        {name:"tools: [{type:'web_search'}]", kind:"API 高阶", desc:"声明启用厂商托管的云端工具，本地无需写实现"},
+        {name:"stream: true", kind:"API 基础", desc:"开启 SSE 边算边推，降低用户体感等待"},
+        {name:"stream_options.include_usage", kind:"API 基础", desc:"强制在流末尾返回 token 与 cached_tokens 账单"}
       ],
       stats: {usage:"0.6% · 6.1K/1M", inp:"4,820", out:"312", reas:"0", cache:"4,096 / 0", msgs:"3"},
       logs: [
@@ -1381,10 +1381,10 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:2, to:0, label:"7. 经应用层流式展示：张三上月贷款余额为 50,000 元", style:"dash"}
       ],
       params: [
-        {name:"tools (JSON Schema)", kind:"基础", desc:"声明私有工具名、用途与入参 Schema"},
-        {name:"tool_choice (auto/none/required)", kind:"基础", desc:"控制本轮是否允许或强制调用工具"},
-        {name:"strict: true + enum", kind:"高阶", desc:"底模支持时用受限解码锁死合法工具名与枚举值"},
-        {name:"tool_choice.allowed_tools", kind:"高阶", desc:"OpenAI 支持：不改全量 tools（保缓存），仅限本轮子集"}
+        {name:"tools (JSON Schema)", kind:"API 基础", desc:"声明私有工具名、用途与入参 Schema"},
+        {name:"tool_choice (auto/none/required)", kind:"API 基础", desc:"控制本轮是否允许或强制调用工具"},
+        {name:"strict: true + enum", kind:"API 高阶", desc:"底模支持时用受限解码锁死合法工具名与枚举值"},
+        {name:"tool_choice.allowed_tools", kind:"API 高阶", desc:"OpenAI 支持：不改全量 tools（保缓存），仅限本轮子集"}
       ],
       stats: {usage:"1.6% · 16.5K/1M", inp:"16,374", out:"116", reas:"0", cache:"15,872 / 0", msgs:"4"},
       logs: [
@@ -1410,10 +1410,10 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:2, to:0, label:"8. finish='stop' 跳出循环，流式展示最终结果", style:"dash"}
       ],
       params: [
-        {name:"messages (逐轮累积)", kind:"基础", desc:"每多一轮都把前序对话与工具日志完整重发"},
-        {name:"max_steps (应用层)", kind:"工程", desc:"给 while 循环设步数上限（如 10），防死循环烧额度"},
-        {name:"max_completion_tokens", kind:"基础", desc:"单轮生成上限保险丝"},
-        {name:"Prompt Cache 固定前缀", kind:"缓存", desc:"开头 system 与 tools 纹丝不动才能命中 95%+ 缓存"}
+        {name:"messages (逐轮累积)", kind:"API 基础", desc:"每多一轮都把前序对话与工具日志完整重发"},
+        {name:"max_completion_tokens", kind:"API 基础", desc:"单轮生成上限保险丝"},
+        {name:"max_steps", kind:"应用层控制", desc:"给 while 循环设步数上限（如 10），防死循环烧额度"},
+        {name:"Prompt Cache 固定前缀", kind:"应用层控制", desc:"开头 system 与 tools 纹丝不动才能命中 95%+ 缓存"}
       ],
       stats: {usage:"4.8% · 48.2K/1M", inp:"47,620", out:"590", reas:"0", cache:"45,980 / 0", msgs:"5"},
       logs: [
@@ -1440,9 +1440,9 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:2, to:0, label:"8. 模型流式生成最终答复（已发送 / 已按要求取消）", style:"dash"}
       ],
       params: [
-        {name:"Deny → Ask → Allow", kind:"规则", desc:"Claude Code 权限优先级：拒绝 > 询问 > 放行"},
-        {name:"needs_approval: true", kind:"框架", desc:"OpenAI Agents SDK 标记高危工具，命中后自动挂起状态"},
-        {name:"RBAC user_id 透传", kind:"权限", desc:"企业网关按登录人角色过滤可用白名单，不共用超级账号"}
+        {name:"Deny → Ask → Allow", kind:"应用层控制", desc:"Claude Code 权限优先级：拒绝 > 询问 > 放行"},
+        {name:"needs_approval: true", kind:"应用层控制", desc:"OpenAI Agents SDK 标记高危工具，命中后自动挂起状态"},
+        {name:"RBAC user_id 透传", kind:"应用层控制", desc:"企业网关按登录人角色过滤可用白名单，不共用超级账号"}
       ],
       stats: {usage:"1.9% · 19.1K/1M", inp:"18,900", out:"220", reas:"0", cache:"18,100 / 0", msgs:"5"},
       logs: [
@@ -1468,10 +1468,10 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:2, to:1, label:"7. 流式输出结论，末尾附 usage 账单（含 cached_tokens 与 reasoning_tokens）", style:"dash"}
       ],
       params: [
-        {name:"enable_thinking / reasoning_effort", kind:"高阶", desc:"控制思考开关与推理预算（各家命名不统一）"},
-        {name:"prompt_cache_key / cache_control", kind:"缓存", desc:"分别用于 OpenAI 分流路牌 / Claude 缓存断点"},
-        {name:"cachedContent (Gemini)", kind:"缓存", desc:"真正凭资源 ID 挂载预计算大文档缓存"},
-        {name:"usage.cached_tokens", kind:"观测", desc:"排查首字变慢、前缀缓存是否被击穿的核心账单字段"}
+        {name:"enable_thinking / reasoning_effort", kind:"API 高阶", desc:"控制思考开关与推理预算（各家命名不统一）"},
+        {name:"prompt_cache_key / cache_control", kind:"API 高阶", desc:"分别用于 OpenAI 分流路牌 / Claude 缓存断点"},
+        {name:"cachedContent (Gemini)", kind:"API 高阶", desc:"真正凭资源 ID 挂载预计算大文档缓存"},
+        {name:"usage.cached_tokens (返回字段)", kind:"API 高阶", desc:"排查首字变慢、前缀缓存是否被击穿的核心账单字段"}
       ],
       stats: {usage:"46.6% · 466K/1M", inp:"1,824", out:"835", reas:"1,200", cache:"461,952 / 0", msgs:"4"},
       logs: [
@@ -1496,9 +1496,9 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:1, to:0, label:"7. 展示回复，本地落盘 compaction 与 system 节点", style:"dash"}
       ],
       params: [
-        {name:"compaction (应用层)", kind:"工程", desc:"超阈值后单独调一次 API 把早期对话压成 summary，保留 keepID 断点"},
-        {name:"system / memory injection", kind:"上下文", desc:"跨会话捞出的长期偏好、旧公告以文本块拼进上下文"},
-        {name:"cache.write / cache.read", kind:"缓存", desc:"压缩重写前半段历史后，首次请求会重建缓存（前缀重算）"}
+        {name:"compaction (自动摘要压缩)", kind:"应用层控制", desc:"超阈值后单独调一次 API 把早期对话压成 summary，保留 keepID 断点"},
+        {name:"system / memory injection", kind:"应用层控制", desc:"跨会话捞出的长期偏好、旧公告以文本块拼进上下文"},
+        {name:"cache.write / cache.read (返回字段)", kind:"API 高阶", desc:"压缩重写前半段历史后，首次请求会重建缓存（前缀重算）"}
       ],
       stats: {usage:"4.2% · 压缩后 42K", inp:"41,800", out:"1,120", reas:"0", cache:"0 / 41,800", msgs:"4"},
       logs: [
@@ -1522,9 +1522,9 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:1, to:0, label:"6. 主 Agent 调主模型汇总汇报（主上下文保持干净）", style:"dash"}
       ],
       params: [
-        {name:"subagent / handoff", kind:"框架", desc:"将重上下文任务隔离到独立 sessionID，防止主窗膨胀"},
-        {name:"scoped tools (最小权限)", kind:"权限", desc:"调研类子 Agent 仅授予只读工具，不给写/删权限"},
-        {name:"独立 model 选择", kind:"高阶", desc:"子 Agent 可切便宜快模型做初筛，主 Agent 留强模型决策"}
+        {name:"subagent / handoff", kind:"应用层控制", desc:"将重上下文任务隔离到独立 sessionID，防止主窗膨胀"},
+        {name:"scoped tools (最小权限)", kind:"应用层控制", desc:"调研类子 Agent 仅授予只读工具，不给写/删权限"},
+        {name:"独立 model 路由", kind:"应用层控制", desc:"子 Agent 可切便宜快模型做初筛，主 Agent 留强模型决策"}
       ],
       stats: {usage:"主 1.2% / 子 8.4%", inp:"12,100", out:"340", reas:"0", cache:"11,520 / 0", msgs:"3"},
       logs: [
@@ -1547,9 +1547,9 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:2, to:0, label:"6. 修正参数成功执行，向用户返回准确报表", style:"dash"}
       ],
       params: [
-        {name:"rejectContent / tool error", kind:"框架", desc:"把护栏或工具报错作为 tool 结果打回模型，触发自我修正"},
-        {name:"model fallback router", kind:"工程", desc:"主模型超时/限流/额度耗尽时自动切换备用模型并记日志"},
-        {name:"max_retries (应用层)", kind:"工程", desc:"限制同一错误最多自纠 2-3 次，超限转人工或降级提示"}
+        {name:"rejectContent / tool error", kind:"应用层控制", desc:"把护栏或工具报错作为 tool 结果打回模型，触发自我修正"},
+        {name:"model fallback router", kind:"应用层控制", desc:"主模型超时/限流/额度耗尽时自动切换备用模型并记日志"},
+        {name:"max_retries", kind:"应用层控制", desc:"限制同一错误最多自纠 2-3 次，超限转人工或降级提示"}
       ],
       stats: {usage:"2.1% · 21.4K/1M", inp:"21,150", out:"250", reas:"0", cache:"19,800 / 0", msgs:"3"},
       logs: [
@@ -1573,9 +1573,9 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:1, to:0, label:"7. 主动推送完成通知与最终分析结论", style:"dash"}
       ],
       params: [
-        {name:"session persistence (落盘)", kind:"工程", desc:"休眠期间不占显存，全靠本地/DB 会话 JSON 完整恢复状态"},
-        {name:"cron / webhook trigger", kind:"调度", desc:"支持定时巡检或外部系统回调自动唤醒 Agent"},
-        {name:"idempotency_key", kind:"工程", desc:"防重复回调导致同一笔后台业务被执行两次"}
+        {name:"session persistence (会话落盘)", kind:"应用层控制", desc:"休眠期间不占显存，全靠本地/DB 会话 JSON 完整恢复状态"},
+        {name:"cron / webhook trigger", kind:"应用层控制", desc:"支持定时巡检或外部系统回调自动唤醒 Agent"},
+        {name:"idempotency_key", kind:"应用层控制", desc:"防重复回调导致同一笔后台业务被执行两次"}
       ],
       stats: {usage:"休眠 0 → 唤醒 3.1%", inp:"30,850", out:"480", reas:"0", cache:"28,600 / 0", msgs:"4"},
       logs: [
@@ -1676,7 +1676,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     document.getElementById("slideSub").textContent = s.sub;
     document.getElementById("seqCanvas").innerHTML = renderSequenceSVG(s);
 
-    const tagCls = k => k==="高阶"?"t-blue":(k==="流式"||k==="缓存"||k==="观测"?"t-yellow":(k==="规则"||k==="权限"?"t-red":"t-gray"));
+    const tagCls = k => k==="API 高阶"?"t-blue":(k==="应用层控制"?"t-yellow":"t-gray");
     document.getElementById("slideParams").innerHTML = s.params.map(p =>
       `<div class="param-row"><div class="param-row-hd"><code>${esc(p.name)}</code><span class="tag ${tagCls(p.kind)}">${esc(p.kind)}</span></div><div class="pdesc">${esc(p.desc)}</div></div>`
     ).join("");
