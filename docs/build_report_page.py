@@ -212,71 +212,81 @@ li{margin-bottom:6px}
 
 /* ================= INTERACTIVE SEQUENCE GALLERY (ALBUM) ================= */
 .album{
-  margin:18px 0 26px;border:1px solid var(--line2);border-radius:10px;background:var(--plane);overflow:hidden;
+  margin:24px 0 32px;border:1px solid var(--line2);border-radius:12px;background:var(--plane);overflow:hidden;
+  width:min(1060px, calc(100vw - 88px));
+  margin-left:50%;transform:translateX(-50%);
+}
+@media (max-width:960px){
+  .album{width:100%;margin-left:0;transform:none}
 }
 .album-top{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg);
 }
-.album-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.album-tabs{display:flex;flex-wrap:wrap;gap:7px}
 .album-tab{
-  padding:5px 10px;border-radius:6px;border:1px solid var(--line2);background:transparent;
-  color:var(--muted);font-size:12.5px;cursor:pointer;transition:all .15s;font-family:inherit;
+  padding:6px 12px;border-radius:6px;border:1px solid var(--line2);background:transparent;
+  color:var(--muted);font-size:13.5px;line-height:1.4;cursor:pointer;transition:all .15s;font-family:inherit;
 }
 .album-tab:hover{background:var(--hover);color:var(--ink)}
 .album-tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
-.album-nav{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.album-nav{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);flex-shrink:0}
 .album-btn{
-  padding:4px 10px;border-radius:5px;border:1px solid var(--line2);background:var(--plane);
-  color:var(--ink);font-size:12.5px;cursor:pointer;font-family:inherit;
+  padding:5px 12px;border-radius:6px;border:1px solid var(--line2);background:var(--plane);
+  color:var(--ink);font-size:13.5px;cursor:pointer;font-family:inherit;
 }
 .album-btn:hover{background:var(--hover)}
 .album-btn:disabled{opacity:.38;cursor:not-allowed}
 
-.album-stage{padding:18px 18px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
-.album-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
-.album-title{font-size:16px;font-weight:600;color:var(--ink)}
-.album-sub{font-size:13px;color:var(--muted)}
-.seq-wrap{width:100%;overflow-x:auto}
-.seq-svg{width:100%;min-width:620px;height:auto;display:block}
+.album-stage{padding:22px 24px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.album-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
+.album-title{font-size:18px;font-weight:600;color:var(--ink);line-height:1.4}
+.album-sub{font-size:14px;color:var(--muted);line-height:1.5}
+.seq-wrap{width:100%;overflow-x:auto;padding-bottom:2px}
+.seq-svg{width:100%;min-width:760px;height:auto;display:block}
 
 .album-meta{
-  display:grid;grid-template-columns:1fr 1.25fr;gap:14px;padding:14px 18px 16px;
+  display:grid;grid-template-columns:1fr 1.18fr;gap:18px;padding:18px 24px 22px;
 }
-@media (max-width:780px){.album-meta{grid-template-columns:1fr}}
-.meta-box{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:12px 14px;font-size:13.5px;min-width:0}
-.meta-box .mhd{font-size:12.5px;font-weight:600;color:var(--warm);margin-bottom:8px;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
-.param-list{display:grid;gap:7px}
-.param-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;line-height:1.55}
-.param-row .pdesc{color:var(--muted);font-size:13px}
+@media (max-width:860px){.album-meta{grid-template-columns:1fr}}
+.meta-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:14.5px;min-width:0}
+.meta-box .mhd{font-size:14px;font-weight:600;color:var(--warm);margin-bottom:12px;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.param-list{display:grid;gap:10px}
+.param-row{
+  display:flex;flex-direction:column;gap:5px;
+  padding:10px 12px;border-radius:7px;background:var(--plane);border:1px solid var(--line);line-height:1.6;
+}
+.param-row-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.param-row-hd code{font-size:13.8px;font-weight:600;padding:2px 8px}
+.param-row .pdesc{color:var(--text);font-size:14px;line-height:1.6}
 
 /* OpenCode-style local persistence & raw message inspector */
 .oc-stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;
-  padding:8px 10px;border-radius:6px;background:var(--plane);border:1px solid var(--line);margin-bottom:9px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;
+  padding:12px 14px;border-radius:7px;background:var(--plane);border:1px solid var(--line);margin-bottom:12px;
 }
-@media (max-width:520px){.oc-stats{grid-template-columns:repeat(2,1fr)}}
-.oc-stat .ok{font-size:11px;color:var(--muted);line-height:1.3}
-.oc-stat .ov{font-size:12.5px;font-weight:600;color:var(--ink);font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.oc-msgs{display:grid;gap:5px}
-.oc-msg{border:1px solid var(--line);border-radius:6px;background:var(--plane);overflow:hidden}
+@media (max-width:560px){.oc-stats{grid-template-columns:repeat(2,1fr)}}
+.oc-stat .ok{font-size:12.5px;color:var(--muted);line-height:1.35;margin-bottom:2px}
+.oc-stat .ov{font-size:14px;font-weight:600;color:var(--ink);font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.oc-msgs{display:grid;gap:8px}
+.oc-msg{border:1px solid var(--line);border-radius:7px;background:var(--plane);overflow:hidden}
 .oc-msg-hd{
   width:100%;border:none;background:transparent;color:var(--text);cursor:pointer;
-  padding:6px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px;text-align:left;
+  padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:13.5px;text-align:left;
 }
 .oc-msg-hd:hover{background:var(--hover)}
-.oc-msg-hd .left{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.oc-msg-hd .left{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden}
 .oc-role{font-weight:700;color:var(--ink)}
 .oc-role.r-asst{color:var(--s1)}
 .oc-role.r-comp{color:var(--warm)}
 .oc-role.r-sys,.oc-role.r-syn{color:var(--crit)}
 .oc-role.r-sw{color:var(--good)}
 .oc-id{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.oc-ts{color:var(--faint);font-size:11px;flex-shrink:0}
+.oc-ts{color:var(--faint);font-size:12.5px;flex-shrink:0}
 .oc-json{
-  margin:0;padding:8px 10px;border-top:1px solid var(--line);background:var(--bg);
-  font-size:11.5px;line-height:1.55;max-height:210px;overflow:auto;border-radius:0;border-left:none;border-right:none;border-bottom:none;
+  margin:0;padding:11px 14px;border-top:1px solid var(--line);background:var(--bg);
+  font-size:13px;line-height:1.62;max-height:280px;overflow:auto;border-radius:0;border-left:none;border-right:none;border-bottom:none;
 }
 
 /* Tables */
@@ -495,7 +505,7 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
           <div class="param-list" id="slideParams"></div>
         </div>
         <div class="meta-box">
-          <div class="mhd"><span>本地会话落盘状态与原始消息（点击展开 JSON）</span><span style="font-weight:400;color:var(--faint);font-size:11.5px">仿 OpenCode 结构</span></div>
+          <div class="mhd"><span>本地会话落盘状态与原始消息（点击展开 JSON）</span><span style="font-weight:400;color:var(--faint);font-size:12.5px">仿 OpenCode 结构</span></div>
           <div class="oc-stats" id="slideStats"></div>
           <div class="oc-msgs" id="slideLogs"></div>
         </div>
@@ -911,63 +921,63 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
           <div class="album-sub">前端无感自救 + 高危人工确认（HITL）+ 审计回流清理</div>
         </div>
         <div class="seq-wrap">
-          <svg class="seq-svg" viewBox="0 0 820 348" xmlns="http://www.w3.org/2000/svg">
+          <svg class="seq-svg" viewBox="0 0 920 468" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <marker id="gov_m_ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker>
-              <marker id="gov_m_acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--s1)"/></marker>
-              <marker id="gov_m_warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--crit)"/></marker>
-              <marker id="gov_m_good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--good)"/></marker>
-              <marker id="gov_m_mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker>
+              <marker id="gov_m_ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker>
+              <marker id="gov_m_acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--s1)"/></marker>
+              <marker id="gov_m_warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--crit)"/></marker>
+              <marker id="gov_m_good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--good)"/></marker>
+              <marker id="gov_m_mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker>
             </defs>
             <!-- Lifelines -->
-            <line x1="95" y1="44" x2="95" y2="334" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>
-            <line x1="305" y1="44" x2="305" y2="334" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>
-            <line x1="515" y1="44" x2="515" y2="334" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>
-            <line x1="725" y1="44" x2="725" y2="334" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="112" y1="54" x2="112" y2="452" stroke="var(--line2)" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <line x1="344" y1="54" x2="344" y2="452" stroke="var(--line2)" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <line x1="576" y1="54" x2="576" y2="452" stroke="var(--line2)" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <line x1="808" y1="54" x2="808" y2="452" stroke="var(--line2)" stroke-width="1.3" stroke-dasharray="4 4"/>
             <!-- Actor boxes -->
-            <rect x="23" y="8" width="144" height="32" rx="6" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.2"/>
-            <text x="95" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">用户</text>
-            <rect x="215" y="8" width="180" height="32" rx="6" fill="var(--green-bg)" stroke="var(--good)" stroke-width="1.3"/>
-            <text x="305" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">AI 应用层（三层治理）</text>
-            <rect x="435" y="8" width="160" height="32" rx="6" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.2"/>
-            <text x="515" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">大模型云端（Cache+推理）</text>
-            <rect x="645" y="8" width="160" height="32" rx="6" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.2"/>
-            <text x="725" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">业务工具 / 审计库</text>
+            <rect x="20" y="10" width="184" height="40" rx="8" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.3"/>
+            <text x="112" y="35" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--ink)">用户</text>
+            <rect x="242" y="10" width="204" height="40" rx="8" fill="var(--green-bg)" stroke="var(--good)" stroke-width="1.5"/>
+            <text x="344" y="35" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--ink)">AI 应用层（三层治理）</text>
+            <rect x="476" y="10" width="200" height="40" rx="8" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.3"/>
+            <text x="576" y="35" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--ink)">大模型云端（Cache+推理）</text>
+            <rect x="716" y="10" width="184" height="40" rx="8" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.3"/>
+            <text x="808" y="35" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--ink)">业务工具 / 审计库</text>
 
             <!-- Step 1 -->
-            <line x1="99" y1="74" x2="299" y2="74" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#gov_m_ink)"/>
-            <rect x="128" y="53" width="142" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
-            <text x="199" y="66" text-anchor="middle" font-size="12" fill="var(--text)">1. 用户发起业务请求</text>
+            <line x1="117" y1="92" x2="337" y2="92" stroke="var(--ink)" stroke-width="2" marker-end="url(#gov_m_ink)"/>
+            <rect x="136" y="65" width="184" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>
+            <text x="228" y="81" text-anchor="middle" font-size="14" fill="var(--text)">1. 用户发起业务请求</text>
 
             <!-- Step 2 -->
-            <line x1="309" y1="116" x2="509" y2="116" stroke="var(--s1)" stroke-width="1.6" marker-end="url(#gov_m_acc)"/>
-            <rect x="250" y="95" width="320" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
-            <text x="410" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s1)">2. [第一层] 固定前缀 + 关思考 + include_usage (+ strict)</text>
+            <line x1="349" y1="148" x2="569" y2="148" stroke="var(--s1)" stroke-width="2" marker-end="url(#gov_m_acc)"/>
+            <rect x="248" y="121" width="424" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>
+            <text x="460" y="137" text-anchor="middle" font-size="14" font-weight="600" fill="var(--s1)">2. [第一层] 固定前缀 + 关思考 + include_usage (+ strict)</text>
 
             <!-- Step 3 -->
-            <line x1="511" y1="158" x2="311" y2="158" stroke="var(--crit)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#gov_m_warn)"/>
-            <rect x="275" y="137" width="272" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
-            <text x="411" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--crit)">3. 受历史污染，返回假工具 *-pro（confidence 0.92）</text>
+            <line x1="571" y1="204" x2="351" y2="204" stroke="var(--crit)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#gov_m_warn)"/>
+            <rect x="272" y="177" width="376" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>
+            <text x="460" y="193" text-anchor="middle" font-size="14" font-weight="600" fill="var(--crit)">3. 受历史污染，返回假工具 *-pro（confidence 0.92）</text>
 
             <!-- Step 4 (Intercept + Clean Retry) -->
-            <line x1="309" y1="202" x2="509" y2="202" stroke="var(--good)" stroke-width="1.6" marker-end="url(#gov_m_good)"/>
-            <rect x="242" y="181" width="336" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
-            <text x="410" y="194" text-anchor="middle" font-size="12" font-weight="600" fill="var(--good)">4. [第二层] 白名单 0.01ms 拦截 → 剥离脏历史纯净重问 (~4K)</text>
+            <line x1="349" y1="262" x2="569" y2="262" stroke="var(--good)" stroke-width="2" marker-end="url(#gov_m_good)"/>
+            <rect x="234" y="235" width="452" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>
+            <text x="460" y="251" text-anchor="middle" font-size="14" font-weight="600" fill="var(--good)">4. [第二层] 白名单 0.01ms 拦截 → 剥离脏历史纯净重问 (~4K)</text>
 
             <!-- Step 5 -->
-            <line x1="511" y1="242" x2="311" y2="242" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#gov_m_mut)"/>
-            <rect x="288" y="221" width="246" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
-            <text x="411" y="234" text-anchor="middle" font-size="12" fill="var(--text)">5. 返回合法工具（经 RBAC 白名单校验通过）</text>
+            <line x1="571" y1="318" x2="351" y2="318" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#gov_m_mut)"/>
+            <rect x="292" y="291" width="336" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>
+            <text x="460" y="307" text-anchor="middle" font-size="14" fill="var(--text)">5. 返回合法工具（经 RBAC 白名单校验通过）</text>
 
             <!-- Step 6 (HITL / Execute) -->
-            <line x1="301" y1="284" x2="101" y2="284" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#gov_m_ink)"/>
-            <rect x="108" y="263" width="184" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
-            <text x="200" y="276" text-anchor="middle" font-size="12" fill="var(--text)">6a. 高危操作弹确认卡片（HITL）</text>
+            <line x1="339" y1="374" x2="119" y2="374" stroke="var(--warm)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#gov_m_ink)"/>
+            <rect x="104" y="347" width="248" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>
+            <text x="228" y="363" text-anchor="middle" font-size="14" fill="var(--text)">6a. 高危操作弹确认卡片（HITL）</text>
 
             <!-- Step 7 (Execute + Audit) -->
-            <line x1="309" y1="322" x2="719" y2="322" stroke="var(--good)" stroke-width="1.6" marker-end="url(#gov_m_good)"/>
-            <rect x="354" y="301" width="320" height="18" rx="4" fill="var(--bg)" fill-opacity="0.92"/>
-            <text x="514" y="314" text-anchor="middle" font-size="12" font-weight="600" fill="var(--good)">6b. [第三层] 安全执行业务接口，并将拦截记录回流清理记忆</text>
+            <line x1="349" y1="430" x2="801" y2="430" stroke="var(--good)" stroke-width="2" marker-end="url(#gov_m_good)"/>
+            <rect x="358" y="403" width="436" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>
+            <text x="576" y="419" text-anchor="middle" font-size="14" font-weight="600" fill="var(--good)">6b. [第三层] 安全执行业务接口，并将拦截记录回流清理记忆</text>
           </svg>
         </div>
       </div>
@@ -1303,14 +1313,22 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
 
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
+  function estTextWidth(str, fs){
+    let w = 0;
+    for(const ch of String(str)){
+      w += /[\u2e80-\uffff]/.test(ch) ? fs * 1.04 : fs * 0.60;
+    }
+    return w;
+  }
+
   function renderSequenceSVG(slide){
-    const W = 820;
+    const W = 920;
     const cols = slide.actors.length;
-    const padX = 95;
+    const padX = 112;
     const xs = Array.from({length:cols}, (_,i)=> padX + i * ((W - padX*2)/(cols-1)));
-    const topY = 46;
-    const stepH = 42;
-    const H = topY + slide.steps.length * stepH + 32;
+    const topY = 56;
+    const stepH = 56;
+    const H = topY + slide.steps.length * stepH + 34;
 
     const strokeMap = {
       solid: "var(--ink)",
@@ -1321,35 +1339,35 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
 
     let svg = `<svg class="seq-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
     svg += `<defs>
-      <marker id="seq_m_ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker>
-      <marker id="seq_m_acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--s1)"/></marker>
-      <marker id="seq_m_warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--crit)"/></marker>
-      <marker id="seq_m_mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker>
+      <marker id="seq_m_ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker>
+      <marker id="seq_m_acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--s1)"/></marker>
+      <marker id="seq_m_warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--crit)"/></marker>
+      <marker id="seq_m_mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker>
     </defs>`;
 
     const markerMap = {solid:"url(#seq_m_ink)", accent:"url(#seq_m_acc)", warn:"url(#seq_m_warn)", dash:"url(#seq_m_mut)"};
 
     slide.actors.forEach((name, i) => {
       const x = xs[i];
-      svg += `<line x1="${x}" y1="${topY}" x2="${x}" y2="${H-14}" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-      const bw = 156, bh = 32;
-      svg += `<rect x="${x - bw/2}" y="8" width="${bw}" height="${bh}" rx="6" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.2"/>`;
-      svg += `<text x="${x}" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(name)}</text>`;
+      svg += `<line x1="${x}" y1="${topY}" x2="${x}" y2="${H-14}" stroke="var(--line2)" stroke-width="1.3" stroke-dasharray="4 4"/>`;
+      const bw = 204, bh = 40;
+      svg += `<rect x="${x - bw/2}" y="10" width="${bw}" height="${bh}" rx="8" fill="var(--plane)" stroke="var(--line2)" stroke-width="1.3"/>`;
+      svg += `<text x="${x}" y="35" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--ink)">${esc(name)}</text>`;
     });
 
     slide.steps.forEach((st, idx) => {
-      const y = topY + 26 + idx * stepH;
+      const y = topY + 36 + idx * stepH;
       const x1 = xs[st.from], x2 = xs[st.to];
       const dir = x2 > x1 ? 1 : -1;
-      const sx1 = x1 + dir * 4, sx2 = x2 - dir * 6;
+      const sx1 = x1 + dir * 5, sx2 = x2 - dir * 7;
       const col = strokeMap[st.style] || "var(--ink)";
-      const dash = st.style === "dash" ? ' stroke-dasharray="5 3"' : "";
-      svg += `<line x1="${sx1}" y1="${y}" x2="${sx2}" y2="${y}" stroke="${col}" stroke-width="1.6"${dash} marker-end="${markerMap[st.style]}"/>`;
+      const dash = st.style === "dash" ? ' stroke-dasharray="6 4"' : "";
+      svg += `<line x1="${sx1}" y1="${y}" x2="${sx2}" y2="${y}" stroke="${col}" stroke-width="2"${dash} marker-end="${markerMap[st.style]}"/>`;
       const midX = (x1 + x2) / 2;
-      const approxW = Math.min(W - 36, Math.max(120, st.label.length * 8.4 + 18));
+      const approxW = Math.min(W - 24, Math.max(150, Math.ceil(estTextWidth(st.label, 14) + 24)));
       const clampedX = Math.max(approxW/2 + 8, Math.min(W - approxW/2 - 8, midX));
-      svg += `<rect x="${clampedX - approxW/2}" y="${y - 20}" width="${approxW}" height="17" rx="4" fill="var(--bg)" fill-opacity="0.93"/>`;
-      svg += `<text x="${clampedX}" y="${y - 8}" text-anchor="middle" font-size="11.8" fill="${st.style==='warn'?'var(--crit)':(st.style==='accent'?'var(--s1)':'var(--text)')}" font-weight="${st.style==='warn'||st.style==='accent'?'600':'400'}">${esc(st.label)}</text>`;
+      svg += `<rect x="${clampedX - approxW/2}" y="${y - 27}" width="${approxW}" height="23" rx="5" fill="var(--bg)" fill-opacity="0.96"/>`;
+      svg += `<text x="${clampedX}" y="${y - 11}" text-anchor="middle" font-size="14" fill="${st.style==='warn'?'var(--crit)':(st.style==='accent'?'var(--s1)':'var(--text)')}" font-weight="${st.style==='warn'||st.style==='accent'?'600':'400'}">${esc(st.label)}</text>`;
     });
 
     svg += `</svg>`;
@@ -1382,7 +1400,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
 
     const tagCls = k => k==="高阶"?"t-blue":(k==="流式"||k==="缓存"||k==="观测"?"t-yellow":(k==="规则"||k==="权限"?"t-red":"t-gray"));
     document.getElementById("slideParams").innerHTML = s.params.map(p =>
-      `<div class="param-row"><code>${esc(p.name)}</code><span class="tag ${tagCls(p.kind)}">${esc(p.kind)}</span><span class="pdesc">${esc(p.desc)}</span></div>`
+      `<div class="param-row"><div class="param-row-hd"><code>${esc(p.name)}</code><span class="tag ${tagCls(p.kind)}">${esc(p.kind)}</span></div><div class="pdesc">${esc(p.desc)}</div></div>`
     ).join("");
 
     // Render OpenCode-style context stats
