@@ -187,9 +187,23 @@ li{margin-bottom:6px}
 .album-btn:disabled{opacity:.38;cursor:not-allowed}
 
 .album-stage{padding:22px 24px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
-.album-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
+.album-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
 .album-title{font-size:18px;font-weight:600;color:var(--ink);line-height:1.4}
 .album-sub{font-size:14px;color:var(--muted);line-height:1.5}
+.seq-legend{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;
+  padding:8px 12px;margin-bottom:14px;border-radius:7px;background:var(--plane);border:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);line-height:1.4;
+}
+.seq-legend-item{display:inline-flex;align-items:center;gap:7px}
+.seq-swatch{display:inline-block;width:22px;height:0;border-top:2.2px solid var(--ink);position:relative}
+.seq-swatch::after{content:"";position:absolute;right:-2px;top:-4.5px;border-left:5px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.seq-swatch.sw-api{border-top-color:var(--s1);color:var(--s1)}
+.seq-swatch.sw-local{border-top-color:var(--ink);color:var(--ink)}
+.seq-swatch.sw-warn{border-top-color:var(--crit);color:var(--crit)}
+.seq-swatch.sw-warn-dash{border-top-style:dashed;border-top-color:var(--crit);color:var(--crit)}
+.seq-swatch.sw-ret{border-top-style:dashed;border-top-color:var(--muted);color:var(--muted)}
+.seq-swatch.sw-good{border-top-color:var(--good);color:var(--good)}
 .seq-wrap{width:100%;overflow-x:auto;padding-bottom:2px}
 .seq-svg{width:100%;min-width:760px;height:auto;display:block}
 
@@ -443,6 +457,12 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
         <div class="album-head">
           <div class="album-title" id="slideTitle"></div>
           <div class="album-sub" id="slideSub"></div>
+        </div>
+        <div class="seq-legend" aria-label="箭头颜色图例">
+          <span class="seq-legend-item"><span class="seq-swatch sw-api"></span><strong>蓝色实线</strong> = 发起一次大模型 API 调用（POST）</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-local"></span>黑色实线 = 用户提问 / 本地执行与派发</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-warn"></span>红色实线 = 关键中断（tool_calls / 审批 / 报错 / 污染）</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-ret"></span>灰色虚线 = 结果回传 / 流式展示</span>
         </div>
         <div class="seq-wrap" id="seqCanvas"></div>
       </div>
@@ -1165,6 +1185,12 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
           <div class="album-title">改造后架构：带三层上下文治理的工具路由链路</div>
           <div class="album-sub">前端无感自救 + 高危人工确认（HITL）+ 审计回流清理</div>
         </div>
+        <div class="seq-legend" aria-label="治理架构图例">
+          <span class="seq-legend-item"><span class="seq-swatch sw-api"></span><strong>蓝色实线</strong> = 首轮大模型 API 调用</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-warn-dash"></span>红色虚线 = 受污染的错误返回</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-good"></span><strong>绿色实线</strong> = 护栏拦截后纯净重问（第 2 次 API）及安全执行</span>
+          <span class="seq-legend-item"><span class="seq-swatch sw-ret"></span>灰色虚线 = 校验通过返回</span>
+        </div>
         <div class="seq-wrap">
           <svg class="seq-svg" viewBox="0 0 920 468" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -1370,7 +1396,7 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     },
     {
       short: "3. 多步连环循环",
-      title: "场景 3：多步连环调用（Agent Loop）",
+      title: "场景 3：多步连环调用（Agent Loop，共 3 次 API 调用）",
       sub: "典型用途：查余额 → 生成 PDF → 归档文件（一轮工具干不完的任务）",
       actors: ["用户", "AI 应用层 (while 循环)", "大模型云端", "私有工具集"],
       steps: [
@@ -1379,8 +1405,9 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
         {from:2, to:1, label:"3. 返回 tool_calls：query_loan() [finish='tool-calls']", style:"warn"},
         {from:1, to:3, label:"4. 查库拿结果，追加进本地消息列表，继续循环", style:"solid"},
         {from:1, to:2, label:"5. 第 2 轮 POST（历史持续滚长）→ 返回 export_pdf()", style:"accent"},
-        {from:1, to:3, label:"6. 导出 PDF，追加结果，发起第 3 轮总结", style:"solid"},
-        {from:2, to:0, label:"7. finish='stop' 跳出循环，流式展示最终结果", style:"dash"}
+        {from:1, to:3, label:"6. 导出 PDF，将工具结果追加进本地消息列表", style:"solid"},
+        {from:1, to:2, label:"7. 第 3 轮 POST（含全部工具结果）请求最终总结", style:"accent"},
+        {from:2, to:0, label:"8. finish='stop' 跳出循环，流式展示最终结果", style:"dash"}
       ],
       params: [
         {name:"messages (逐轮累积)", kind:"基础", desc:"每多一轮都把前序对话与工具日志完整重发"},
@@ -1399,17 +1426,18 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     },
     {
       short: "4. 高危人工审批",
-      title: "场景 4：高危操作插播人工审批（HITL）",
+      title: "场景 4：高危操作插播人工审批（HITL，共 2 次 API 调用）",
       sub: "典型用途：发外部邮件、改数据库、资金交易等不可逆写操作",
       actors: ["用户", "AI 应用层 (规则引擎)", "大模型云端", "业务执行接口"],
       steps: [
         {from:0, to:1, label:"1. 提问：把风险报告邮件发给全行主管", style:"solid"},
-        {from:1, to:2, label:"2. POST：messages + tools", style:"accent"},
+        {from:1, to:2, label:"2. 第 1 轮 POST：messages + tools", style:"accent"},
         {from:2, to:1, label:"3. 返回 tool_calls：send_email(to='全行主管')", style:"warn"},
         {from:1, to:0, label:"4. 命中高危规则，挂起循环！弹窗请用户确认", style:"warn"},
         {from:0, to:1, label:"5. 用户点击「同意」或「拒绝」（写入 synthetic 记录）", style:"solid"},
         {from:1, to:3, label:"6. 仅同意时真正调用 send_email（拒绝则跳过执行）", style:"solid"},
-        {from:1, to:2, label:"7. 把结果（已发或用户拒绝）喂回模型生成最终答复", style:"dash"}
+        {from:1, to:2, label:"7. 第 2 轮 POST：把执行或拒绝结果喂回模型", style:"accent"},
+        {from:2, to:0, label:"8. 模型流式生成最终答复（已发送 / 已按要求取消）", style:"dash"}
       ],
       params: [
         {name:"Deny → Ask → Allow", kind:"规则", desc:"Claude Code 权限优先级：拒绝 > 询问 > 放行"},
@@ -1426,17 +1454,17 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     },
     {
       short: "5. 思考+并行+缓存",
-      title: "场景 5：深度思考 + 并行工具调用 + 缓存账单",
+      title: "场景 5：深度思考 + 并行工具调用 + 缓存账单（共 2 次 API 调用）",
       sub: "典型用途：一次对比多家公司财报，同步透传推理流与缓存命中指标",
       actors: ["用户", "AI 应用层", "大模型云端 (Cache+推理)", "多个外部接口"],
       steps: [
         {from:0, to:1, label:"1. 提问：对比 A、B 两家公司近三年营收", style:"solid"},
-        {from:1, to:2, label:"2. POST：enable_thinking=true + prompt_cache_key + include_usage=true", style:"accent"},
+        {from:1, to:2, label:"2. 第 1 轮 POST：enable_thinking=true + prompt_cache_key + include_usage", style:"accent"},
         {from:2, to:1, label:"3. 读 Cache 后先吐思考流：delta.reasoning_content", style:"dash"},
         {from:2, to:1, label:"4. 一次并行吐出 2 条指令：query('A') 与 query('B')", style:"warn"},
         {from:1, to:3, label:"5. 应用层并发查 A 与 B（省一半等待时间）", style:"solid"},
-        {from:1, to:2, label:"6. 一次性喂回两份 tool 结果，流式输出对比结论", style:"accent"},
-        {from:2, to:1, label:"7. 末尾吐出 usage 账单块（含 cached_tokens 与 reasoning_tokens）", style:"dash"}
+        {from:1, to:2, label:"6. 第 2 轮 POST：一次性喂回两份 tool 结果请求对比结论", style:"accent"},
+        {from:2, to:1, label:"7. 流式输出结论，末尾附 usage 账单（含 cached_tokens 与 reasoning_tokens）", style:"dash"}
       ],
       params: [
         {name:"enable_thinking / reasoning_effort", kind:"高阶", desc:"控制思考开关与推理预算（各家命名不统一）"},
@@ -1453,19 +1481,20 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     },
     {
       short: "6. 历史压缩与记忆召回",
-      title: "场景 6：历史压缩与长期记忆召回（上下文污染的主要入口）",
+      title: "场景 6：历史压缩与长期记忆召回（后台压缩 + 主对话共 2 次 API 调用）",
       sub: "典型用途：对话逼近窗口上限时自动压缩摘要，或跨会话从记忆库捞出历史结论",
-      actors: ["用户", "AI 应用层", "记忆库 / 压缩器", "大模型云端"],
+      actors: ["用户", "AI 应用层", "长期记忆库", "大模型云端"],
       steps: [
         {from:0, to:1, label:"1. 长会话第 40 轮继续提问（原历史已达 46 万 token）", style:"solid"},
-        {from:1, to:2, label:"2. 触发自动压缩（compaction）+ 召回历史记忆条目", style:"accent"},
-        {from:2, to:1, label:"3. 返回压缩摘要（可能混入未清理的过时公告或旧规则）", style:"warn"},
-        {from:1, to:3, label:"4. POST：系统指令 + 清单 + compaction 摘要 + 新提问", style:"accent"},
-        {from:3, to:1, label:"5. 模型读到摘要里的过时信息，可能覆盖开头清单", style:"warn"},
-        {from:1, to:0, label:"6. 展示回复，本地落盘一条 compaction 与 system 节点", style:"dash"}
+        {from:1, to:3, label:"2. 后台 POST（compaction）：请求大模型将早期日志压成摘要", style:"accent"},
+        {from:1, to:2, label:"3. 检索长期记忆库（按语义或标签捞出历史条目）", style:"solid"},
+        {from:2, to:1, label:"4. 返回召回条目（可能混入未清理的过时公告或旧规则）", style:"warn"},
+        {from:1, to:3, label:"5. 主对话 POST：系统指令 + 清单 + 压缩摘要 + 召回记忆 + 新提问", style:"accent"},
+        {from:3, to:1, label:"6. 模型读到摘要或记忆里的过时公告，可能覆盖开头清单", style:"warn"},
+        {from:1, to:0, label:"7. 展示回复，本地落盘 compaction 与 system 节点", style:"dash"}
       ],
       params: [
-        {name:"compaction (应用层)", kind:"工程", desc:"超阈值后把早期原始对话压成 summary，保留 keepID 断点"},
+        {name:"compaction (应用层)", kind:"工程", desc:"超阈值后单独调一次 API 把早期对话压成 summary，保留 keepID 断点"},
         {name:"system / memory injection", kind:"上下文", desc:"跨会话捞出的长期偏好、旧公告以文本块拼进上下文"},
         {name:"cache.write / cache.read", kind:"缓存", desc:"压缩重写前半段历史后，首次请求会重建缓存（前缀重算）"}
       ],
@@ -1478,16 +1507,16 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     },
     {
       short: "7. 子Agent委派隔离",
-      title: "场景 7：多 Agent 委派与上下文隔离（Subagent / Handoff）",
+      title: "场景 7：多 Agent 委派与上下文隔离（主/子各自独立调用 API）",
       sub: "典型用途：把读 50 个文件、长调研等脏活交给独立窗口的子 Agent，避免污染主会话",
       actors: ["用户", "主 Agent (协调者)", "子 Agent (独立上下文)", "代码库 / 外部工具"],
       steps: [
         {from:0, to:1, label:"1. 提问：审计仓库全部 20 个实验日志有没有数据矛盾", style:"solid"},
-        {from:1, to:2, label:"2. 派发子任务：新开干净会话窗口（不继承主会话冗长历史）", style:"accent"},
-        {from:2, to:3, label:"3. 子 Agent 独立循环读文件、跑脚本（消耗 8 万 token）", style:"solid"},
-        {from:3, to:2, label:"4. 返回全部原始日志细节", style:"dash"},
+        {from:1, to:2, label:"2. 主 Agent 调主模型决策后，派发子任务并新开隔离会话窗口", style:"solid"},
+        {from:2, to:3, label:"3. 子 Agent 在独立窗口内多轮调 API 与工具读文件（耗 8.4 万 token）", style:"solid"},
+        {from:3, to:2, label:"4. 返回全部原始日志细节（仅留在子会话，不进主上下文）", style:"dash"},
         {from:2, to:1, label:"5. 子 Agent 只回传 300 字精炼审计结论，自身上下文销毁", style:"dash"},
-        {from:1, to:0, label:"6. 主 Agent 保持干净上下文，向用户汇报结果", style:"dash"}
+        {from:1, to:0, label:"6. 主 Agent 调主模型汇总汇报（主上下文保持干净）", style:"dash"}
       ],
       params: [
         {name:"subagent / handoff", kind:"框架", desc:"将重上下文任务隔离到独立 sessionID，防止主窗膨胀"},
@@ -1503,15 +1532,15 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     },
     {
       short: "8. 报错重试与模型回退",
-      title: "场景 8：工具报错自纠与底模降级回退（Error Recovery）",
+      title: "场景 8：工具报错自纠与底模降级回退（共 2 次 API 调用）",
       sub: "典型用途：工具参数错/SQL 报错/被白名单拦截后自修正，或主模型限流时切备用模型",
       actors: ["用户", "AI 应用层 (重试与路由)", "主模型 / 备用模型", "业务工具 / 护栏"],
       steps: [
         {from:0, to:1, label:"1. 提问：统计上月各渠道转化率", style:"solid"},
-        {from:1, to:2, label:"2. 第 1 轮 POST → 主模型返回错误字段或触发 429 限流", style:"accent"},
-        {from:1, to:3, label:"3. 执行层校验失败（字段不存在 / 未注册工具）", style:"warn"},
-        {from:3, to:1, label:"4. 返回结构化报错：column 'rate' not found / BLOCK_UNREGISTERED", style:"warn"},
-        {from:1, to:2, label:"5. 把报错喂回模型自纠，或触发 model-switched 切备用模型重试", style:"accent"},
+        {from:1, to:2, label:"2. 第 1 轮 POST → 主模型返回错误工具/字段（或触发 429 限流）", style:"accent"},
+        {from:1, to:3, label:"3. 执行层校验（查注册表白名单 / 字段 Schema）", style:"solid"},
+        {from:3, to:1, label:"4. 拦截并返回结构化报错：column 'rate' not found / BLOCK_UNREGISTERED", style:"warn"},
+        {from:1, to:2, label:"5. 第 2 轮 POST：把报错喂回模型自纠（或 model-switched 切备用模型重试）", style:"accent"},
         {from:2, to:0, label:"6. 修正参数成功执行，向用户返回准确报表", style:"dash"}
       ],
       params: [
@@ -1528,16 +1557,17 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     },
     {
       short: "9. 异步长任务与唤醒",
-      title: "场景 9：异步后台长任务与事件唤醒（Async / Scheduled）",
+      title: "场景 9：异步后台长任务与事件唤醒（启动与唤醒各 1 次 API 调用）",
       sub: "典型用途：定时巡检、Webhook 邮件触发、跑 20 分钟批量评测后自动回调续跑",
       actors: ["用户", "AI 应用层 (任务调度器)", "后台 Worker / 定时触发", "大模型云端"],
       steps: [
         {from:0, to:1, label:"1. 发起耗时任务（如：跑完 304 次跨模型评测再出报告）", style:"solid"},
-        {from:1, to:2, label:"2. 启动后台异步任务并立即返回，主会话进入 idle 休眠", style:"accent"},
-        {from:1, to:0, label:"3. 提示用户“已后台启动，完成后自动通知”（用户无需干等）", style:"dash"},
-        {from:2, to:1, label:"4. 10 分钟后后台跑完，发高优事件唤醒调度器", style:"warn"},
-        {from:1, to:3, label:"5. 重新加载会话存档 + 后台汇总结果，请求模型生成报告", style:"accent"},
-        {from:1, to:0, label:"6. 主动推送完成通知与最终分析结论", style:"dash"}
+        {from:1, to:3, label:"2. 第 1 轮 POST：模型决定调用后台任务工具（run_background_eval）", style:"accent"},
+        {from:1, to:2, label:"3. 应用层启动后台 Worker，主会话落盘 idle 休眠（不占显存）", style:"solid"},
+        {from:1, to:0, label:"4. 提示用户“已后台启动，完成后自动通知”（用户无需干等）", style:"dash"},
+        {from:2, to:1, label:"5. 10 分钟后后台跑完，发高优事件（synthetic）唤醒调度器", style:"warn"},
+        {from:1, to:3, label:"6. 第 2 轮 POST：重新加载会话存档 + 后台汇总结果，请求生成报告", style:"accent"},
+        {from:1, to:0, label:"7. 主动推送完成通知与最终分析结论", style:"dash"}
       ],
       params: [
         {name:"session persistence (落盘)", kind:"工程", desc:"休眠期间不占显存，全靠本地/DB 会话 JSON 完整恢复状态"},
