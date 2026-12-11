@@ -209,11 +209,7 @@ li{margin-bottom:6px}
 .card.find .jump{margin-top:10px;font-size:12.5px;color:var(--warm);text-decoration:none;font-weight:500}
 .card.find .jump:hover{text-decoration:underline}
 
-.kpi-hd{
-  font-size:13px;font-weight:600;color:var(--muted);margin:20px 0 10px;
-  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;
-}
-.kpi-hd span.sub{font-weight:400;font-size:12.5px;color:var(--faint)}
+.kpi-hd{font-size:13.5px;font-weight:600;color:var(--muted);margin:20px 0 10px}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 24px}
 @media (max-width:760px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
 
@@ -237,7 +233,7 @@ li{margin-bottom:6px}
   padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg);
 }
 .album-top-bar{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;
 }
 .album-layer-pill{font-size:13px;color:var(--muted)}
 .album-layer-pill strong{color:var(--warm);font-weight:600}
@@ -478,31 +474,25 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
 
     <div class="tldr-flow" aria-label="全文三步逻辑顺序">
       <div class="card find">
-        <div class="n">STEP 01 · 先拆机制（第 01 章）</div>
-        <h5>现代 Agent 上下文是怎么运转的</h5>
+        <h5>Step 1 · 先拆机制：现代 Agent 上下文如何运转</h5>
         <p>说明带工具、带记忆的应用里，AI 应用层如何每轮重发历史、本地落盘 JSON 与实际 API 请求如何分离，以及前缀缓存为何对中段变动敏感。</p>
-        <a class="jump" href="#engineering">查看机制拆解 →</a>
+        <a class="jump" href="#engineering">查看第 01 章 →</a>
       </div>
       <div class="tldr-arrow" aria-hidden="true">→</div>
       <div class="card find">
-        <div class="n">STEP 02 · 再测污染（第 02–04 章）</div>
-        <h5>拆开测“长度”与“过时历史污染”</h5>
+        <h5>Step 2 · 再测污染：拆开测“长度”与“过时历史”</h5>
         <p>固定「从 54 个工具里选 1 个」的路由任务，在 Qwen4-Max（1M）与 DeepSeek-V4.1-Flash（256K）上对照纯长历史与混入 74 字过时公告的表现。</p>
-        <a class="jump" href="#design">查看评测与实证 →</a>
+        <a class="jump" href="#design">查看第 02–04 章 →</a>
       </div>
       <div class="tldr-arrow" aria-hidden="true">→</div>
       <div class="card find">
-        <div class="n">STEP 03 · 最后给治理（第 05 章）</div>
-        <h5>按成本与安全权限落地三层防护</h5>
+        <h5>Step 3 · 最后给治理：按成本与权限落地三层防护</h5>
         <p>针对实测暴露的缓存击穿、思考反作用与高权限误调用风险，给出「请求前参数 → 执行前白名单与分级审批 → 执行后记忆清理」方案与边界。</p>
-        <a class="jump" href="#governance">查看治理框架 →</a>
+        <a class="jump" href="#governance">查看第 05 章 →</a>
       </div>
     </div>
 
-    <div class="kpi-hd">
-      <span>核心实测结果一览（对应 Step 02–03）</span>
-      <span class="sub">任务：54 选 1 工具路由 · 38 题 × 双模型 2,005 条请求</span>
-    </div>
+    <div class="kpi-hd">核心实测结果（54 选 1 工具路由，38 题 × 双模型共 2,005 条请求）</div>
     <div class="kpi-grid">
       <div class="card">
         <div class="clabel">① 干净长历史（16K→900K）</div>
@@ -540,7 +530,6 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
     <div class="album" id="seqAlbum" tabindex="0" aria-label="系统顺序图交互相册">
       <div class="album-top">
         <div class="album-top-bar">
-          <div class="album-layer-pill" id="slideLayerPill"></div>
           <div class="album-nav">
             <button class="album-btn" id="btnPrevSlide">← 上一张</button>
             <span id="slideCounter">1 / 9</span>
@@ -553,7 +542,6 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       <div class="album-stage">
         <div class="album-head">
           <div class="album-title" id="slideTitle"></div>
-          <div class="album-sub" id="slideSub"></div>
         </div>
         <div class="seq-legend" aria-label="箭头颜色图例">
           <span class="seq-legend-item"><span class="seq-swatch sw-api"></span><strong>蓝色实线</strong> = 发起大模型 API 调用（POST）</span>
@@ -567,11 +555,11 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
 
       <div class="album-meta">
         <div class="meta-box">
-          <div class="mhd"><span>这一幕生效的关键参数与控制机制</span><span style="font-weight:400;color:var(--faint);font-size:12.5px;white-space:nowrap;flex-shrink:0">API 基础 / 高阶 / 应用层</span></div>
+          <div class="mhd">这一幕生效的关键参数与控制机制</div>
           <div class="param-list" id="slideParams"></div>
         </div>
         <div class="meta-box">
-          <div class="mhd"><span>本地会话落盘记录（点击展开 JSON）</span><span style="font-weight:400;color:var(--faint);font-size:12.5px;white-space:nowrap;flex-shrink:0">仿 OpenCode 结构</span></div>
+          <div class="mhd">本地会话落盘记录（仿 OpenCode 结构，点击展开 JSON）</div>
           <div class="oc-stats" id="slideStats"></div>
           <div class="oc-msgs" id="slideLogs"></div>
         </div>
@@ -655,19 +643,19 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
         </thead>
         <tbody>
           <tr>
-            <td><strong>隐式前缀匹配</strong><br><span style="color:var(--muted);font-size:12.5px">OpenAI / 千问 / DeepSeek / vLLM</span></td>
+            <td><strong>隐式前缀匹配</strong>（OpenAI / 千问 / DeepSeek / vLLM）</td>
             <td>不是</td>
             <td>从第 1 个 token 开始逐字比对前缀哈希；OpenAI 的 <code>prompt_cache_key</code> 只是把请求分流到同一台 GPU 的路牌，不是存储 ID。</td>
             <td style="color:var(--crit)">改在开头或中段，后面整段全部重算</td>
           </tr>
           <tr>
-            <td><strong>断点标记</strong><br><span style="color:var(--muted);font-size:12.5px">Anthropic Claude</span></td>
+            <td><strong>断点标记</strong>（Anthropic Claude）</td>
             <td>不是</td>
             <td>在系统提示或工具表末尾贴 <code>cache_control: {"type":"ephemeral"}</code>，相当于手动打个存档书签。</td>
             <td style="color:var(--crit)">断点前改字作废；断点后改字不影响前面</td>
           </tr>
           <tr>
-            <td><strong>显式资源 ID</strong><br><span style="color:var(--muted);font-size:12.5px">Google Gemini</span></td>
+            <td><strong>显式资源 ID</strong>（Google Gemini）</td>
             <td style="color:var(--good)"><strong>是</strong></td>
             <td>先调接口把大文档上传预计算，拿到资源 ID（<code>cachedContents/xxx</code>），后续请求直接挂这个 ID 复用（按存放时间付少量托管费）。</td>
             <td style="color:var(--good)">ID 内的静态内容固定不变，100% 命中</td>
@@ -1021,7 +1009,6 @@ footer.docfoot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)
       <div class="album-stage" style="border-bottom:none">
         <div class="album-head">
           <div class="album-title">三层治理落地顺序图：以“高权限长会话遭遇历史污染”为例</div>
-          <div class="album-sub">按生命周期从上到下依次经过：第一层（请求前）→ 第二层（执行前准入与审批）→ 第三层（执行后审计回流）</div>
         </div>
         <div class="seq-legend" aria-label="治理架构图例">
           <span class="seq-legend-item"><span class="seq-swatch sw-api"></span><strong>蓝色实线</strong> = 发起大模型 API 调用（POST）</span>
@@ -1536,13 +1523,11 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
   function renderAlbum(){
     const s = SLIDES[curSlide];
     const curGrp = GROUPS.find(g => g.id === s.group);
-    document.getElementById("slideLayerPill").innerHTML =
-      `当前层级：<strong>${esc(curGrp.title)}</strong> · ${esc(curGrp.sub)}（三层在真实系统中可叠加组合）`;
     document.getElementById("albumTabs").innerHTML = GROUPS.map(g => {
       const items = SLIDES.map((sl, idx) => ({sl, idx})).filter(x => x.sl.group === g.id);
       const isActiveGrp = g.id === s.group;
       return `<div class="album-group${isActiveGrp ? ' active-grp' : ''}">
-        <div class="album-glabel"><span>${esc(g.title)}</span><span class="gsub">${esc(g.sub)}</span></div>
+        <div class="album-glabel">${esc(g.title)}</div>
         <div class="album-tabs">${items.map(({sl, idx}) =>
           `<button class="album-tab${idx===curSlide?' on':''}" data-i="${idx}">${esc(sl.short)}</button>`
         ).join("")}</div>
@@ -1556,7 +1541,6 @@ python docs/build_report_page.py         # 重新生成本报告页 docs/index.h
     document.getElementById("btnPrevSlide").disabled = curSlide === 0;
     document.getElementById("btnNextSlide").disabled = curSlide === SLIDES.length - 1;
     document.getElementById("slideTitle").textContent = s.title;
-    document.getElementById("slideSub").textContent = s.sub;
     document.getElementById("seqCanvas").innerHTML = renderSequenceSVG(s);
 
     const tagCls = k => k==="API 高阶"?"t-blue":(k==="应用层控制"?"t-yellow":"t-gray");
